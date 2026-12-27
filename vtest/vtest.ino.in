@@ -1,0 +1,64 @@
+// Virtual test: the library hears recordings from an SD card image inside the ESP32-S3 emulator.
+#include <@CLASS@.h>
+#include "driver/sdmmc_host.h"
+#include "sdmmc_cmd.h"
+#include "esp_partition.h"
+
+static sdmmc_card_t card;
+static bool sdInit() {
+  sdmmc_host_t host = SDMMC_HOST_DEFAULT();
+  host.flags = SDMMC_HOST_FLAG_1BIT;
+  host.max_freq_khz = SDMMC_FREQ_DEFAULT;
+  sdmmc_slot_config_t slot = SDMMC_SLOT_CONFIG_DEFAULT();
+  slot.width = 1; slot.clk = GPIO_NUM_39; slot.cmd = GPIO_NUM_38; slot.d0 = GPIO_NUM_40;
+  slot.flags |= SDMMC_SLOT_FLAG_INTERNAL_PULLUP;
+  esp_err_t e = host.init(); if (e) { Serial.printf("host.init %d\n", e); return false; }
+  e = sdmmc_host_init_slot(host.slot, &slot); if (e) { Serial.printf("slot %d\n", e); return false; }
+  e = sdmmc_card_init(&host, &card); if (e) { Serial.printf("card %d\n", e); return false; }
+  return true;
+}
+#define NB 32                      // sectors per read (16 KB)
+static uint8_t *dmabuf; static uint32_t bufStart = 0xffffffff;
+static const esp_partition_t *ap = nullptr;   // audio in flash (other emulator) instead of SD
+static void readAt(uint32_t sector, uint32_t byteoff, void *out, size_t n) {
+  if (ap) { esp_partition_read(ap, (size_t)sector * 512 + byteoff, out, n); return; }
+  uint8_t *o = (uint8_t *)out; uint64_t pos = (uint64_t)sector * 512 + byteoff;
+  while (n) {
+    uint32_t s = pos / 512; uint32_t blk = s - (s % NB);
+    if (blk != bufStart) {
+      esp_err_t e = sdmmc_read_sectors(&card, dmabuf, blk, NB);
+      if (e) { Serial.printf("ERR read %u %d\n", (unsigned)blk, e); while (1) delay(1000); }
+      bufStart = blk;
+    }
+    size_t off = pos - (uint64_t)blk * 512; size_t c = min(n, (size_t)(NB * 512 - off));
+    memcpy(o, dmabuf + off, c); o += c; pos += c; n -= c;
+  }
+}
+struct Seg { uint32_t sector, n; };
+static char cfg[512];
+static String val(const char *k) {
+  String s(cfg); int i = s.indexOf(String(k) + "="); if (i < 0) return "";
+  int j = s.indexOf('\n', i); return s.substring(i + strlen(k) + 1, j < 0 ? s.length() : j);
+}
+
+@CLASS@ wake;
+void setup() {
+  Serial.begin(115200);
+  dmabuf = (uint8_t *)heap_caps_malloc(NB * 512, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
+  if (!sdInit()) { Serial.println("ERR sd"); return; }
+  uint32_t h0 = ESP.getFreeHeap(); bool ok = wake.begin();
+  Serial.printf("BEGIN %d uses %u bytes, free %u, psram %u\n", ok, (unsigned)(h0 - ESP.getFreeHeap()), (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getPsramSize());
+  readAt(0, 0, cfg, 511); int nseg = val("NSEG").toInt(); static int16_t pcm[512]; uint64_t us = 0; uint32_t steps = 0;
+  for (int s = 0; s < nseg; s++) {
+    Seg g; readAt(1, s * 8, &g, 8); float best = -99; bool hit = false;
+    for (uint32_t p = 0; p + 512 <= g.n; p += 512) {
+      readAt(g.sector, p * 2, pcm, 1024); float before = wake.score();
+      if (wake.feed(pcm, 512)) { Serial.printf("D %d %u %.3f\n", s, (unsigned)(p + 512), wake.score()); hit = true; }
+      if (wake.score() != before) { steps++; us += wake.stepMicros(); }
+      best = max(best, wake.score());
+    }
+    Serial.printf("S %d %d %.4f\n", s, hit, best);
+  }
+  Serial.printf("DONE steps=%u us=%u\n", (unsigned)steps, (unsigned)(us / (steps ? steps : 1)));
+}
+void loop() { delay(1000); }

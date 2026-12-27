@@ -1,0 +1,28 @@
+# @CLASS@
+
+Offline "@PHRASE@" wake word for ESP32-S3.
+
+1. Arduino IDE: Tools > Board > Boards Manager, install **esp32 by Espressif**, version 3.0 or newer.
+2. Sketch > Include Library > Add .ZIP Library, and choose this ZIP.
+3. File > Examples > @CLASS@ > **Listen**. Choose the board **ESP32S3 Dev Module** and upload.
+4. Open the Serial Monitor at 115200 baud and say "@PHRASE@".
+
+| INMP441 | ESP32-S3 |
+|---|---|
+| VDD | 3V3 |
+| GND, L/R | GND |
+| SCK | GPIO 4 |
+| WS | GPIO 5 |
+| SD | GPIO 6 |
+
+**Nothing is heard:** watch "loudness". If it does not jump when you speak, check the wiring. If it jumps but the word is missed, use `wake.setSensitivity(@CLASS@::SENSITIVE)` or `wake.setGain(16)`.
+
+**Wrong triggers:** use `wake.setSensitivity(@CLASS@::STRICT)`.
+
+If your sketch is too big, choose Tools > Partition Scheme > Huge APP. The model takes about 365 KB.
+
+## Test report
+
+@REPORT@
+
+The model is built from LiveKit WakeWord (Apache License 2.0), see LICENSE and NOTICE. Some training noise (ESC-50) is licensed for non-commercial use only.

@@ -1,0 +1,73 @@
+#include "@CLASS@.h"
+#include "ww_limits.h"
+#include <ESP_I2S.h>
+
+bool @CLASS@::begin() {
+  if (!ready_) { setSensitivity(NORMAL); ready_ = engine_.begin(); }
+  return ready_;
+}
+
+void @CLASS@::setSensitivity(Sensitivity s) { threshold_ = ww_limits[s]; }
+
+bool @CLASS@::heard() {
+  if (!heard_) return false;
+  heard_ = false;
+  return true;
+}
+
+bool @CLASS@::feed(const int16_t *samples, size_t count) {
+  if (!ready_) return false;
+  bool hit = false;
+  while (count) {
+    size_t n = min(count, (size_t)WW_NS::Engine::kStep - fill_);
+    memcpy(buf_ + fill_, samples, n * sizeof(int16_t));
+    fill_ += n; samples += n; count -= n;
+    if (fill_ < (size_t)WW_NS::Engine::kStep) break;
+    fill_ = 0;
+    int peak = 0;
+    for (int16_t v : buf_) peak = max(peak, abs((int)v));
+    level_ = peak;
+    uint32_t t = micros();
+    score_ = engine_.step(buf_);
+    stepUs_ = micros() - t;
+    if (hold_) hold_--;
+    else if (score_ >= threshold_) { hit = heard_ = true; hold_ = 25; }  // wait 2 seconds before the next one
+  }
+  return hit;
+}
+
+bool @CLASS@::startMic(int bclk, int ws, int sd, int core) {
+  if (!ready_ || task_) return ready_ && task_;
+  I2SClass *i2s = new I2SClass();
+  i2s->setPins(bclk, ws, -1, sd);
+  if (!i2s->begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT)) { delete i2s; return false; }
+  i2s_ = i2s; run_ = true;
+  if (xTaskCreatePinnedToCore(task, "wakeword", 6144, this, 3, &task_, core) == pdPASS) return true;
+  run_ = false; task_ = nullptr; i2s->end(); delete i2s; i2s_ = nullptr;
+  return false;
+}
+
+void @CLASS@::stopMic() {
+  run_ = false;
+  while (task_) delay(5);
+}
+
+void @CLASS@::task(void *self) { static_cast<@CLASS@ *>(self)->micLoop(); }
+
+void @CLASS@::micLoop() {
+  I2SClass *i2s = static_cast<I2SClass *>(i2s_);
+  int32_t raw[160]; int16_t pcm[160];
+  while (run_) {
+    size_t n = i2s->readBytes((char *)raw, sizeof(raw)) / sizeof(int32_t);
+    if (!n) { delay(2); continue; }
+    for (size_t i = 0; i < n; i++) {
+      float x = raw[i] * (1.0f / 65536), y = x - dcIn_ + 0.995f * dcOut_;  // remove the microphone's constant offset
+      dcIn_ = x; dcOut_ = y;
+      pcm[i] = (int16_t)constrain(y * gain_, -32767.0f, 32767.0f);
+    }
+    feed(pcm, n);
+  }
+  i2s->end(); delete i2s; i2s_ = nullptr;
+  task_ = nullptr;
+  vTaskDelete(nullptr);
+}

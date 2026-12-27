@@ -1,0 +1,7 @@
+numpy
+scipy
+soundfile
+librosa
+safetensors
+cmudict
+sherpa-onnx==1.12.40

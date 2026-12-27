@@ -1,0 +1,10 @@
+name=@CLASS@
+version=1.0.0
+author=Wake word maker
+maintainer=Wake word maker
+sentence=Offline "@PHRASE@" wake word for ESP32-S3.
+paragraph=Listens to an I2S microphone and tells your sketch when it hears "@PHRASE@". No internet needed.
+category=Signal Input/Output
+url=https://github.com/livekit/livekit-wakeword
+architectures=esp32
+includes=@CLASS@.h
