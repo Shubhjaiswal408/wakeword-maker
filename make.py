@@ -11,7 +11,7 @@ def main():
     from wwm import voices
     alike=voices.sound_alikes(low); say('sounds similar:',', '.join(dict.fromkeys(alike[:12]))); sp=voices.spellings(low)
     pos,adv,test=voices.speak([(sp,o.voices,1,'train'),(alike,900,2,'train'),(sp,300,5,'test')],o.workers); say(len(pos),'wake word clips,',len(adv),'sound-alikes,',len(test),'test clips')
-    import numpy as np, torch; from wwm.train import *; import export_c, pack
+    import numpy as np, torch, glob, export_c, pack; from wwm.train import BASE, SR, FRAME, Aug, FT, Fast, Top, events, feats, fit, limit, make, opus, stream
     torch.set_num_threads(o.workers); ix=json.load(open(BASE+'index.json')); ws=set(low.split()); one=len(ws)==1
     def neg(name):                                                          # leave out places where people really say this word
         h=feats(name); k=0; g=ix.get(name,{})

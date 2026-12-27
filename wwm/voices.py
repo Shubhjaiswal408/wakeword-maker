@@ -38,7 +38,7 @@ def dist(p,q):
         for j,b in enumerate(q,1): e.append(min(d[j]+.9,e[j-1]+.9,d[j-1]+sub(a,b)))
         d=e
     return d[-1]
-def near(word,n=60):
+def near(word,n=60,least=.6):
     """words that sound close to it; a made-up word is compared through its closest spelling in the dictionary"""
     import cmudict
     D=cmudict.dict(); common=set(json.load(open(R+'/base_small/common_words.json'))); st=lambda p:[re.sub(r'\d','',x) for x in p]
@@ -48,10 +48,10 @@ def near(word,n=60):
     for w in common:
         if w not in D or len(w)<3 or w==word or w.startswith(word) or (word.startswith(w) and len(w)>=len(word)-1): continue
         d=min(dist(a,st(q)) for a in t for q in D[w])
-        if d>=.6: out.append((round(d,2),w))
+        if d>=least: out.append((round(d,2),w))
     return [w for _,w in sorted(out)[:n]]
 def sound_alikes(phrase):
-    ws=phrase.lower().split(); N=[near(w) for w in ws]
+    ws=phrase.lower().split(); N=[near(w,least=.6 if len(ws)==1 else .95) for w in ws]   # in a phrase, one tiny change is not a fair mistake
     if len(ws)==1: return N[0][:40]*2+N[0]
     out=[]
     for i,w in enumerate(ws):

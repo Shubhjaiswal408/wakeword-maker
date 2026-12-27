@@ -1,3 +1,4 @@
+#pragma GCC optimize("O3")
 #include "ww_engine.h"
 #include "ww_model.h"
 #include <math.h>
@@ -12,7 +13,7 @@ extern "C" int dsps_dotprod_f32_aes3(const float *a, const float *b, float *out,
 #endif
 
 namespace WW_NS {
-static inline float dot(const float *a, const float *b, int n) {  // a and b 16-byte aligned, n a multiple of 4
+static inline float dot(const float *a, const float *b, int n) {  // a and b must be 16-byte aligned (3 times faster), n a multiple of 4
 #if defined(CONFIG_IDF_TARGET_ESP32S3)
   float r; dsps_dotprod_f32_aes3(a, b, &r, n); return r;
 #else
@@ -36,12 +37,12 @@ struct alignas(16) Engine::State {
   float audio[400];                         // last 25 ms
   float win[400], twr[256], twi[256];
   float mels[5][kMel]; int melPos;          // ring of the last 5 mel frames
-  float stemW[kStemCh][28];                 // first layer, unpacked once
-  float hist[6720]; uint8_t pos[kBlocks];     // what each block remembers, back to back
-  float hd[5][5 * kMaxCh]; int hdPos;
-  float emb[kCtx][kEmb]; int embPos;
-  float c1[kCtx][kHid], c2[kCtx][kHid];
-  float a[20 * kStemCh], b[20 * kStemCh], t[20 * kStemCh], row[4 * kMaxCh], re[512], im[512];
+  alignas(16) float stemW[kStemCh][28];                 // first layer, unpacked once
+  alignas(16) float hist[6720]; uint8_t pos[kBlocks];     // what each block remembers, back to back
+  alignas(16) float hd[5][5 * kMaxCh]; int hdPos;
+  alignas(16) float emb[kCtx][kEmb]; int embPos;
+  alignas(16) float c1[kCtx][kHid], c2[kCtx][kHid];
+  alignas(16) float a[20 * kStemCh], b[20 * kStemCh], t[20 * kStemCh], row[4 * kMaxCh], re[512], im[512];
 };
 
 // out[k][r] = in[k] . W[r], for n inputs. The 16-bit weights are unpacked one row at a time into fast memory.
