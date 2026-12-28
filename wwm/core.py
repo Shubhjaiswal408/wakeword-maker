@@ -15,6 +15,14 @@ def feats(name):
     out=[]
     for f in fs: q=np.load(f)['arr_0']; h=np.empty(q.shape,'float16'); [h.__setitem__(slice(a,a+20000),np.square(q[a:a+20000].astype('float32')/255)*mx) for a in range(0,len(q),20000)]; out.append(h)
     return np.concatenate(out)
+class Packed:
+    """the same features kept as 8 bit numbers in memory (half the size); slices come out as floats"""
+    def __init__(s,name):
+        s.mx=np.load(BASE+'feat_scale.npy'); fs=sorted(glob.glob(f'{BASE}{name}_*.npz'),key=lambda f:int(f.rsplit('_',1)[1][:-4])); assert fs,f'{name} is missing in {BASE}'
+        s.q=np.concatenate([np.load(f)['arr_0'] for f in fs]) if len(fs)>1 else np.load(fs[0])['arr_0']
+    def __len__(s): return len(s.q)
+    def __getitem__(s,k): return np.square(s.q[k].astype('float32')*(1/255))*s.mx
+    def __setitem__(s,k,v): assert v==0; s.q[k]=0
 def _mulaw(x):                                          # telephone quality
     T=x.shape[1]; X=torch.fft.rfft(x); X[:,X.shape[1]//2:]=0; y=torch.fft.irfft(X,T); mu=255.; q=torch.sign(y)*torch.log1p(mu*y.abs().clamp(max=1))/np.log1p(mu); q=torch.round((q+1)/2*mu)/mu*2-1; return torch.sign(q)*((1+mu)**q.abs()-1)/mu
 A.mulaw_8k=_mulaw
