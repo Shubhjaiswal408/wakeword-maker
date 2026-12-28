@@ -186,6 +186,8 @@ $('form').addEventListener('submit', e => {
   if (HELPER) return send(w);
   job = { word: w, sent: Date.now() }; store.set(job); window.open(issueUrl(w), '_blank', 'noopener'); drawWait(); next(15);
 });
+new IntersectionObserver(([e]) => document.querySelector('.top').classList.toggle('stuck', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(document.querySelector('.make'));
+document.querySelector('.cta').onclick = e => { e.preventDefault(); scrollTo({ top: 0 }); input.focus({ preventScroll: true }); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select and copy'; } setTimeout(() => $('copy').textContent = 'Copy', 1600); };
 
 if (HELPER) { $('why').textContent = 'Do I need an account?'; $('because').textContent = 'No. Type the word and wait. GitHub\'s own computers do the training for free. The words people ask for are public, but not who asked. You can make three new words a day.'; }

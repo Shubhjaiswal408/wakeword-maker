@@ -166,3 +166,23 @@ footer p{margin:0}footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
 .plainbtn{border:0;background:none;padding:.5rem 0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 #go:disabled{opacity:.7;cursor:wait}
 pre code{font:inherit}
+.compare h3{font:700 1.35rem/1.15 var(--display);margin:0 0 .5rem}
+.key{display:flex;gap:1.5rem;font-weight:600}.key span{display:inline-flex;align-items:center;gap:.5rem}.key i{width:13px;height:13px;border-radius:50%;background:#d9432d}.key .wn{border-radius:2px;background:#4a5fd0}
+.duels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem clamp(2rem,5vw,5rem);margin-bottom:3.5rem}
+.compare table{max-width:none;margin:0;font-variant-numeric:tabular-nums}.compare th,.compare td{border-color:var(--line)}.compare tbody th{color:var(--ink);font-weight:500}.compare thead th{color:var(--soft);font-weight:500;font-size:.95rem}
+.duel caption{text-align:left;font:700 1.75rem/1.15 var(--display);padding-bottom:.4rem}.duel caption span{display:block;font:400 1rem/1.5 var(--text);color:var(--soft)}
+.duel thead th:not(:first-child),.duel td:not(.plot){text-align:right;width:5.4rem}.duel tbody td:not(.plot){font-weight:600}.duel tbody th{white-space:nowrap;padding-right:1rem}.duel .wrong th{white-space:normal}
+.plot{width:100%}.plot>svg{display:block;width:100%;height:20px;min-width:84px}.ends{color:var(--soft);font-size:.875rem;white-space:nowrap}.ends span+span{float:right}.axis{stroke:var(--line);stroke-width:2}.gap{stroke:#9aa3c4;stroke-width:2}.plot .wl,.plot .wn{stroke:var(--paper);stroke-width:2}.plot .wl{fill:#d9432d}.plot .wn{fill:#4a5fd0}
+.cost{max-width:46rem;margin-bottom:3rem}.cost p{color:var(--soft);margin:.9rem 0 0}.cost td,.cost thead th{width:32%;padding-right:1rem}.cost tbody td{font-weight:600}
+.compare details{grid-column:auto}.compare details ul{margin:0 0 1rem;padding-left:1.2rem;max-width:44em}.compare details li{margin-bottom:.5rem}
+.wide{overflow-x:auto;margin:0 0 1.5rem}.all{min-width:52rem}.all td,.all thead tr:last-child th:not(:first-child){text-align:right;padding-left:.75rem}.all thead tr:first-child th{text-align:right;color:var(--ink);font-weight:600}.all td:nth-child(even){font-weight:600}
+@media (max-width:860px){.duels{grid-template-columns:minmax(0,1fr)}.duel tbody th{padding-right:.6rem}.duel thead th:not(:first-child),.duel td:not(.plot){width:4.7rem}.compare thead th{font-size:.875rem}}
+.compare .ends{padding:0 1rem 0 .4rem}.compare .plot:not(.ends){padding-right:.5rem}
+.duel thead th:not(:first-child),.duel td:not(.plot){padding-left:.75rem;box-sizing:content-box;width:auto}
+.top .cta{display:none}
+.top.stuck{position:fixed;background:var(--paper);color:var(--ink);padding-block:.55rem;border-bottom:1px solid var(--line);animation:drop .25s ease-out}
+.top.stuck .cta{display:inline-flex;align-items:center;background:var(--sunny);border-radius:10px;padding:.45rem 1rem;font:600 1rem/1.4 var(--display)}
+.top.stuck .cta:hover{background:#ffd566;text-decoration:none}
+section[id]{scroll-margin-top:3rem}
+@keyframes drop{from{transform:translateY(-100%)}}
+@media (max-width:860px){.top nav a.cta{display:none}.top.stuck nav a.cta{display:inline-flex!important}.top.stuck nav a:not(.cta){display:none}}
