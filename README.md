@@ -8,6 +8,8 @@ Open **https://shubhjaiswal408.github.io/wakeword-maker/**, type a word and send
 
 Without the website: open a new issue with the title `Wake word: hey nova`. The link appears in the issue.
 
+`helper/` is an optional small Cloudflare Worker. It lets visitors make a word without a GitHub account. Its address goes into `HELPER` in `docs/app.js`, and its GitHub token is stored only in Cloudflare.
+
 ## Make one on your own computer (Linux, Python 3.12, g++)
 
 ```

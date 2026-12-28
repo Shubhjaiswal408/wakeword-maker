@@ -1,5 +1,6 @@
 'use strict';
 const REPO = 'Shubhjaiswal408/wakeword-maker';
+const HELPER = '';   // address of helper/worker.js; empty = visitors send the request with their own GitHub account
 const API = `https://api.github.com/repos/${REPO}/`, RAW = `https://raw.githubusercontent.com/${REPO}/main/libraries/`;
 const STAGES = [['start', 'Getting a computer ready'], ['voices', 'Hundreds of voices say it'], ['mix', 'Adding rooms, noise and chatter'], ['train', 'Learning your word'], ['test', 'Taking the test']];
 const COMMON = new Set('hello hey okay yes no stop start music alarm light lights computer phone open close the and what time today please thanks'.split(' '));
@@ -110,6 +111,16 @@ async function poll() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && job && Date.now() - lastPoll > 12000) poll(); });
 
+async function send(w) {                          // no account needed: the helper opens the request
+  const b = $('go'); b.disabled = true; b.textContent = 'Sending'; let r;
+  try { const a = await fetch(HELPER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ word: w }) }); r = await a.json(); } catch { r = { error: 'The request could not be sent. Check your internet and try again.' }; }
+  b.disabled = false; b.textContent = 'Make my library';
+  if (plain(input.value) !== w && !r.number) return;
+  if (r.ready) { ready.set(libName(w), w); drawList(); return showReady(libName(w), w); }
+  if (!r.number) { hint.textContent = r.error || 'That did not work. Please try again.'; return; }
+  job = { word: w, number: r.number, sent: Date.parse(r.created) }; input.value = w; store.set(job); drawWork('start', 0); next(20);
+}
+
 /* ---------- list ---------- */
 function drawList() {
   const l = $('list'); if (!ready.size) return l.replaceChildren(el('span', { className: 'quiet' }, listed ? 'No words yet. Yours can be the first.' : 'The list could not be loaded. Please try again later.'));
@@ -131,10 +142,12 @@ $('form').addEventListener('submit', e => {
   e.preventDefault(); const j = judge(input.value), w = plain(input.value);
   if (!j.ok) { hint.textContent = j.text || 'Type a word first.'; return input.focus(); }
   if (j.have) return showReady(libName(w), w);
+  if (HELPER) return send(w);
   job = { word: w, sent: Date.now() }; store.set(job); window.open(issueUrl(w), '_blank', 'noopener'); drawWait(); next(15);
 });
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select and copy'; } setTimeout(() => $('copy').textContent = 'Copy', 1600); };
 
+if (HELPER) { $('why').textContent = 'Do I need an account?'; $('because').textContent = 'No. Type the word and wait. GitHub\'s own computers do the training for free. The words people ask for are public, but not who asked. You can make three new words a day.'; }
 $('repo').href = `https://github.com/${REPO}`;
 (async () => {
   update(); const q = new URLSearchParams(location.search).get('word'); if (q && judge(q).ok) { input.value = tidy(q); update(); }
