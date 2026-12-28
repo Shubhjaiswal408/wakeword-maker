@@ -1,0 +1,4 @@
+rp2040:rp2040:rpipico2: OK Sketch uses 374172 bytes (8%) of program storage space Global variables use 15532 bytes (2%) of dynamic memory, leaving 508756 bytes for local variables
+
+rp2040:rp2040:rpipico: OK Sketch uses 379744 bytes (18%) of program storage space Global variables use 12808 bytes (4%) of dynamic memory, leaving 249336 bytes for local variables
+
