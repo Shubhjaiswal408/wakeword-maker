@@ -49,7 +49,7 @@ def check():
         mine = [i for i in api(f'issues?creator={AUTHOR}&state=all&since={since}&per_page=100') if 'pull_request' not in i and i['created_at'] >= since]
         if len(mine) > PER_DAY:
             say('refused', f'You can make {PER_DAY} new words a day. Please try again tomorrow.'); close(False); return output('go', 'no')
-    say('start', f'Making **{w}**. This takes about 15 minutes. You can close this page, the link will appear here.'); output('go', 'yes'); output('word', w); output('name', name); output('lang', lang)
+    say('start', f'Making **{w}**. This takes about {15 if lang == "en" else 20} minutes. You can close this page, the link will appear here.'); output('go', 'yes'); output('word', w); output('name', name); output('lang', lang)
 
 def build():
     if os.path.exists(STATE): output('comment', open(STATE).read())        # the second job goes on in the same comment

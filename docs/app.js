@@ -131,7 +131,7 @@ function drawWait(note) {
 }
 function drawWork(stage, pct, note) {
   mood('learning'); $('tag').textContent = bare(job.word); const at = Math.max(0, STAGES.findIndex(s => s[0] === stage)), min = Math.max(0, Math.round((Date.now() - job.sent) / 60000));
-  show(el('h2', {}, `Learning "${bare(job.word)}"`), el('p', {}, `Started ${min < 1 ? 'just now' : min + ' min ago'}. It usually takes about 15 minutes. You can close this page and come back.`),
+  show(el('h2', {}, `Learning "${bare(job.word)}"`), el('p', {}, `Started ${min < 1 ? 'just now' : min + ' min ago'}. It usually takes about ${split(job.word)[0] === 'en' ? 15 : 20} minutes. You can close this page and come back.`),
     el('ol', { className: 'stages' }, ...STAGES.map(([, t], i) => el('li', { className: i < at ? 'ok' : i === at ? 'on' : '' }, t, el('span', {}, i === at && pct ? pct + '%' : '')))),
     note && el('p', { className: 'small' }, note), el('a', { href: `https://github.com/${REPO}/issues/${job.number}`, target: '_blank', rel: 'noopener' }, 'See the request on GitHub'));
 }
