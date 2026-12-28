@@ -15,9 +15,9 @@ def scene(rng,c,ctx,neg=False):
     if rng.random()<.12: p=ctx(rng,L); x[min(L,e+800):]+=p[min(L,e+800):]*rng.uniform(.3,1.)
     return x,e
 def make(cl,n,seed,neg,F,ctx,bs=64):
-    rng=np.random.default_rng(seed); au=Aug(seed); H=np.zeros((n,W,80,5),'float16'); E=np.zeros(n,'int64')
-    for k in range(0,n,bs):
-        b=[scene(rng,cl[int(rng.integers(len(cl)))],ctx,neg) for _ in range(min(bs,n-k))]; H[k:k+len(b)]=squeeze(F.lower(au(torch.from_numpy(np.stack([q[0] for q in b])))).numpy()); E[k:k+len(b)]=[q[1] for q in b]
+    rng=np.random.default_rng(seed); aus=[Aug(seed),Aug(seed+500,p_noise=.65,p_rir=.4,snr_db=(-3.,35.))]; H=np.zeros((n,W,80,5),'float16'); E=np.zeros(n,'int64')
+    for k in range(0,n,bs):                              # every second batch has cleaner rooms
+        b=[scene(rng,cl[int(rng.integers(len(cl)))],ctx,neg) for _ in range(min(bs,n-k))]; H[k:k+len(b)]=squeeze(F.lower(aus[k//bs%2](torch.from_numpy(np.stack([q[0] for q in b])))).numpy()); E[k:k+len(b)]=[q[1] for q in b]
     return torch.from_numpy(H),torch.from_numpy(E)
 def fit(ft,Hp,Ep,Ha,negs,steps=800,seed=0,lr=1e-3,log=100,np_=40,na=28,nn_=60,nh=36,K=24,ch=32,real=(),nr=14):
     """train the per-word half; np_ wake words, na sound-alikes, nn_ other speech per step (nh of them hard ones after mining); real: places (stream, last step) where real people say sound-alikes"""
@@ -44,3 +44,6 @@ def fit(ft,Hp,Ep,Ha,negs,steps=800,seed=0,lr=1e-3,log=100,np_=40,na=28,nn_=60,nh
             for a_,b_ in zip(ema.parameters(),ft.parameters()): a_.mul_(d).add_(b_,alpha=1-d)
         if (s+1)%log==0: print(f'  step {s+1} loss {tot:.4f} {time.time()-t0:.0f}s',flush=True)
     return ema.eval()
+def average(models):
+    """one model from several that started from the same weights: the mistakes that only one of them makes mostly cancel out"""
+    m=copy.deepcopy(models[0]); S=[x.state_dict() for x in models]; m.load_state_dict({k:(sum(s[k] for s in S)/len(S) if v.is_floating_point() else v) for k,v in S[0].items()}); return m.eval()

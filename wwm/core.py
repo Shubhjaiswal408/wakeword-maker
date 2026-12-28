@@ -20,10 +20,10 @@ def _mulaw(x):                                          # telephone quality
 A.mulaw_8k=_mulaw
 _noise=None
 class Aug:                                              # rooms, noise, other talkers, loudness, phone codecs
-    def __init__(s,seed=0):
+    def __init__(s,seed=0,**kw):
         global _noise
         if _noise is None: _noise=opus('noise').astype('float32')/32767
-        s.noise=A.GpuNoise(_noise,'cpu'); s.r=torch.from_numpy(np.load(BASE+'rir.npy').astype('float32')); s.cfg=A.robust_aug(snr_db=(-3.,28.),p_quiet=.12); s.g=torch.Generator().manual_seed(seed); torch.manual_seed(seed)
+        s.noise=A.GpuNoise(_noise,'cpu'); s.r=torch.from_numpy(np.load(BASE+'rir.npy').astype('float32')); s.cfg=A.robust_aug(**{**dict(snr_db=(-3.,28.),p_quiet=.12),**kw}); s.g=torch.Generator().manual_seed(seed); torch.manual_seed(seed)
     def __call__(s,b): return A.augment(b,s.cfg,s.noise,s.r,babble=torch.roll(b,1,0) if len(b)>1 else None,gen=s.g,noise_only=None)[0]
 def squeeze(h):                                         # the same rounding as the packed data, so training cannot tell them apart
     mx=np.load(BASE+'feat_scale.npy'); o=np.empty(h.shape,'float16')

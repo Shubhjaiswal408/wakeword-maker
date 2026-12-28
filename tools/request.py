@@ -55,13 +55,15 @@ def check():
 def build():
     if os.path.exists(STATE): output('comment', open(STATE).read())        # the second job goes on in the same comment
     w = os.environ['WORD']; p = subprocess.Popen([sys.executable, '-u', R + '/make.py', w], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={k: v for k, v in os.environ.items() if k != 'GH_TOKEN'})
-    marks = [('sounds similar', 'voices', 'Computer voices are saying the word.'), ('wake word clips', 'mix', 'Mixing the voices with rooms, noise and other people talking.'), ('shared data loaded', 'train', 'Training on the voices and 16 hours of other sounds.'), ('trained', 'test', 'Testing with voices it has never heard.')]
+    marks = [('sounds similar', 'voices', 'Computer voices are saying the word.'), ('wake word clips', 'mix', 'Mixing the voices with rooms, noise and other people talking.'), ('shared data loaded', 'train', 'Training three times on the voices and 26 hours of other sounds. The best one is kept.'), ('trained', 'test', 'Testing with voices it has never heard.')]
     def update(*a):
         try: say(*a)
         except subprocess.CalledProcessError as e: print('progress comment failed:', e.stderr)   # never stop the work for this
+    done = 0
     for l in p.stdout:
         print(l, end='', flush=True); m = re.search(r'step (\d+) loss', l)
-        if m and int(m[1]) % 200 == 0: update('train', 'Training on the voices and 16 hours of other sounds.', int(m[1]) // 8)
+        if m: done += 100                                                     # three tries of 800 steps
+        if m and done % 200 == 0: update('train', 'Training three times on the voices and 26 hours of other sounds. The best one is kept.', min(99, done // 24))
         for k, s, t in marks:
             if k in l and l.startswith('['): update(s, f'**{w}**: {t}')
     if p.wait(): sys.exit('make.py failed')
