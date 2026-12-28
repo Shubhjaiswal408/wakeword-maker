@@ -1,0 +1,30 @@
+{
+ "phrase": "hi jolly",
+ "zip": "HiJolly_WakeWord.zip",
+ "limits": [
+  1.3090966344225308,
+  0.4830501824744715,
+  -0.49985085426669684
+ ],
+ "heard": {
+  "quiet room": [
+   97.3,
+   99.3,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   97.7,
+   98.7,
+   98.7
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 383,
+ "warnings": []
+}
