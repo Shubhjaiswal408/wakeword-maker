@@ -51,8 +51,8 @@ def main():
     lim=[max(x,look[0]+.1) for x in lim]                                    # below its start the second look never spoke
     res={n:[round(float((s[1::2]>=t).mean()*100),1) for t in lim] for n,s in S.items()}
     f=f'{o.out}/ww_model.h'; size=export_c.export(F,best,f,dict(note=f'Wake word: {libname}'),export_c.calibration(test,fl),look=(look[1],look[0],WEIGHT))
-    # the C++ in the library must give nearly the same scores as the trained model (it rounds to whole numbers)
-    b=f'{o.out}/check'; subprocess.check_call(['g++','-O2','-I',R+'/engine','-I',o.out,R+'/engine/ww_engine.cpp',R+'/tools/score.cpp','-o',b]); x=np.concatenate([np.concatenate([np.zeros(8000,'int16'),c]) for c in test[:60]]+[fl[:SR*60]]); x=x[:len(x)//FRAME*FRAME]; x.tofile(b+'.pcm'); subprocess.check_call([b,b+'.pcm',b+'.f32']); c=np.fromfile(b+'.f32','float32')
+    # the C++ in the library must give nearly the same scores as the trained model (it rounds to whole numbers); the pauses let every word start a new moment
+    b=f'{o.out}/check'; subprocess.check_call(['g++','-O2','-I',R+'/engine','-I',o.out,R+'/engine/ww_engine.cpp',R+'/tools/score.cpp','-o',b]); x=np.concatenate([np.concatenate([np.zeros(28000,'int16'),c]) for c in test[:60]]+[fl[:SR*60]]); x=x[:len(x)//FRAME*FRAME]; x.tofile(b+'.pcm'); subprocess.check_call([b,b+'.pcm',b+'.f32']); c=np.fromfile(b+'.f32','float32')
     with torch.no_grad(): h=F.lower(torch.from_numpy(x.astype('float32')/32767)[None])[0].numpy()
     d=judge(stream(best,h),h,*look); d=d[-len(c):]; c=c[-len(d):]
     # the median: where the first half is close to its start, one of the two may ask for the second look and the other not
