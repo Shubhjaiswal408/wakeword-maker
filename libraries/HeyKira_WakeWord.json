@@ -1,0 +1,30 @@
+{
+ "phrase": "hey kira",
+ "zip": "HeyKira_WakeWord.zip",
+ "limits": [
+  3.1336535215632466,
+  2.470838666004056,
+  1.1193113923400233
+ ],
+ "heard": {
+  "quiet room": [
+   92.7,
+   95.0,
+   97.7
+  ],
+  "noise, echo or other voices": [
+   87.0,
+   91.0,
+   95.7
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 334,
+ "warnings": []
+}
