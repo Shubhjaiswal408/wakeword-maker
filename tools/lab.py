@@ -17,10 +17,13 @@ if __name__ == '__main__':             # the voices run in separate processes, w
     os.makedirs('out', exist_ok=True)
     N = os.cpu_count()
     torch.set_num_threads(N)
+    DEV = 'cuda' if torch.cuda.is_available() else 'cpu'      # a graphics card only trains, everything else is the same
 
     PLANS = {'old': dict(big=False), 'big': dict(big=True, scan=10**9), 'long': dict(big=True, scan=10**9, steps=1600, keep=2000),
              'hard': dict(big=True, scan=10**9, keep=3000, nn_=90, nh=56), 'longhard': dict(big=True, scan=10**9, steps=1600, keep=4000, nn_=90, nh=56),
-             'tv': dict(big=True, scan=10**9, over=.4), 'more': dict(big=True, scan=10**9, over=.4, scenes=10000, voices=2, steps=1200, np_=56)}
+             'tv': dict(big=True, scan=10**9, over=.4), 'more': dict(big=True, scan=10**9, over=.4, scenes=10000, voices=2, steps=1200, np_=56),
+             'gpu': dict(big=True, scan=10**9, over=.4, scenes=12000, voices=3, steps=4000, np_=80, na=56, nn_=200, nh=110, nr=30, keep=4000),
+             'gpulong': dict(big=True, scan=10**9, over=.5, scenes=16000, voices=4, steps=10000, np_=80, na=56, nn_=200, nh=110, nr=30, keep=8000)}
     item = sys.argv[1].split('/')                       # "jarvis/big/0": word, plan, number of the try
     low, plans, seeds = item[0], [item[1]], [int(k) for k in item[2].split('+')]
 
@@ -158,7 +161,7 @@ if __name__ == '__main__':             # the voices run in separate processes, w
         use = [n for n in names if big or 'c22' not in n]
         ns = [negs[n] for n in use]
         real = [(k, b) for k, n in enumerate(use) for w in voices.real_alikes(low) for a, b in ix.get(n, {}).get(w, []) if b - a < 60]
-        tries = [fit(FT(Top(F.enc.bake(low))), Hp, Ep, Ha, ns, steps, seed=k, real=real, **kw) for k in seeds]
+        tries = [fit(FT(Top(F.enc.bake(low))), Hp, Ep, Ha, ns, steps, seed=k, real=real, dev=DEV, ch=256 if DEV == 'cuda' else 32, **kw) for k in seeds]
         say(p, 'trained')
         for k, m in zip(seeds + ['avg'], tries + [average(tries)]):
             d = scores(m)

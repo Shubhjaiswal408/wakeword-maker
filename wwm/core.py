@@ -53,11 +53,11 @@ class Top(torch.nn.Module):
     def forward(s,h): f=s.norm(s.emb(h)); w=f.unfold(1,N_CTX,1).permute(0,1,3,2); B,k=w.shape[:2]; return s.head(w.reshape(B*k,N_CTX,-1)).reshape(B,k)
 @torch.no_grad()
 def stream(top,h,win=750,ctx=60,bs=8):
-    n=len(h); out=np.full(n,-20.,'float32'); st=list(range(0,n,win))
+    dev=next(top.parameters()).device; n=len(h); out=np.full(n,-20.,'float32'); st=list(range(0,n,win))
     for k in range(0,len(st),bs):
         b=np.zeros((len(st[k:k+bs]),win+ctx,80,5),'float32')
         for j,q in enumerate(st[k:k+bs]): a=max(0,q-ctx); e=min(n,q+win); b[j,ctx-(q-a):ctx+e-q]=h[a:e]
-        l=top(torch.from_numpy(b)).numpy()
+        l=top(torch.from_numpy(b).to(dev)).cpu().numpy()
         for j,q in enumerate(st[k:k+bs]): m=min(win,n-q); out[q:q+m]=l[j,ctx-(N_CTX-1):ctx-(N_CTX-1)+m]
     return out
 def events(lg,thr):                                     # wrong triggers, at most one per 2 seconds like the library

@@ -20,7 +20,7 @@ class Blk(nn.Module):
         if s.pr: x=torch.relu(s.pn(x@s.pw))
         p=TF.pad(x,(0,0,1,1)); x2=s.fn(p[:,:,:5]*s.fw[0]+p[:,:,1:6]*s.fw[1]+p[:,:,2:]*s.fw[2]); m=x2.mean(2); T=m.shape[1]; d=s.dil
         q=TF.pad(m,(0,0,2*d,0)); y=TF.silu(s.tn(q[:,:T]*s.tw[0]+q[:,d:T+d]*s.tw[1]+q[:,2*d:]*s.tw[2]))@s.cw
-        if s.training: y=y*(torch.rand(y.shape[0],1,y.shape[2])>.1)/.9
+        if s.training: y=y*(torch.rand(y.shape[0],1,y.shape[2],device=y.device)>.1)/.9
         return torch.relu((x2 if s.trans else x+x2)+y[:,:,None])
     def back(s,b):
         if s.pr: b.proj[0].weight.data[:,:,0,0]=s.pw.detach().t(); s.pn.back(b.proj[1])
