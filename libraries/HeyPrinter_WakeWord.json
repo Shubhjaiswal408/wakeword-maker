@@ -1,0 +1,30 @@
+{
+ "phrase": "hey printer",
+ "zip": "HeyPrinter_WakeWord.zip",
+ "limits": [
+  1.1428695321501436,
+  0.7200892865785136,
+  0.06573903936441639
+ ],
+ "heard": {
+  "quiet room": [
+   99.3,
+   99.3,
+   99.7
+  ],
+  "noise, echo or other voices": [
+   98.0,
+   98.3,
+   98.7
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 475,
+ "warnings": []
+}
