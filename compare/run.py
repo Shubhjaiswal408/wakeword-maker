@@ -120,11 +120,11 @@ def once(hits):
 
 if __name__ == '__main__':
     n, sr, qemu, out = int(sys.argv[1]), *sys.argv[2:5]
-    fresh = os.environ.get('SET') == '22'                       # the 30 untouched calls of Earnings-22, minutes 5 to 25, scored only once at the end
+    fresh = os.environ.get('SET') == '22'                       # the 30 untouched calls of Earnings-22, from minute 5 to the end, scored only once at the end
     call = json.load(open(HERE + '/calls22.json'))['final'][n] if fresh else open(HERE + '/calls.txt').read().split()[n]
     corpus = 'https://media.githubusercontent.com/media/revdotcom/speech-datasets/main/earnings22/media/' if fresh else CORPUS
     words = [w for w in os.environ.get('WORDS', '').split(',') if w]     # e.g. "jarvis": only these words
-    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', '300', '-t', os.environ.get('SECONDS_OF_CALL', '1200' if fresh else '960'), '-i',
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', '300', '-t', os.environ.get('SECONDS_OF_CALL', '7200' if fresh else '960'), '-i',
                                    os.environ.get('CORPUS', corpus) + call + '.mp3', '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-'])
     x = np.frombuffer(raw, '<i2')
     segments = [x[i:i + 480 * RATE] for i in range(0, len(x), 480 * RATE)]
