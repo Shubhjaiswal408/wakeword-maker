@@ -16,7 +16,6 @@
 #define WW_MAC16 1                          // ESP32 and ESP32-S2: one multiply and add per clock
 #endif
 #elif defined(__ARM_FEATURE_DSP)
-#include <arm_acle.h>
 #define WW_ARMDSP 1                         // Cortex-M4, M7, M33: two at once
 #endif
 
@@ -25,10 +24,8 @@
 #if defined(__XTENSA__)
 #include <xtensa/config/core-isa.h>
 #define WW_FIXED !XCHAL_HAVE_FP
-#elif defined(__riscv)
-#define WW_FIXED !defined(__riscv_flen)
-#elif defined(__arm__)
-#define WW_FIXED !defined(__ARM_FP)
+#elif (defined(__riscv) && !defined(__riscv_flen)) || (defined(__arm__) && !defined(__ARM_FP))
+#define WW_FIXED 1
 #else
 #define WW_FIXED 0
 #endif
@@ -72,7 +69,7 @@ struct alignas(16) Engine::State {
 
 // One row of weights against n inputs: out[k * step] = limit((sum of x[k * c + i] * w[i]) * scale / 2^32 + plus). c is a multiple of 16.
 // Inputs and weights are 16-byte aligned; one more block of 16 bytes may be read, not used.
-#if WW_SIMD || WW_MAC16 || WW_ARMDSP
+#if WW_SIMD || WW_MAC16
 #define WW_ROWS 1
 static inline void row(const int16_t *x, const int16_t *w, int c, int n, int32_t scale, int32_t plus, int32_t low, int16_t *out, int step) {
 #if WW_SIMD
@@ -115,12 +112,6 @@ static inline void row(const int16_t *x, const int16_t *w, int c, int n, int32_t
         "1:\n"
         "rsr.acclo %0\n"
         : "=a"(r), "+a"(p), "+a"(q) : "a"(blocks), "a"(zero) : "memory");
-    r = (int32_t)(((int64_t)r * scale) >> 32) + plus; *out = r < low ? low : r > 32767 ? 32767 : r;
-  }
-#elif WW_ARMDSP
-  for (int k = 0; k < n; k++, x += c, out += step) {
-    int32_t r = 0; const int32_t *p = (const int32_t *)x, *q = (const int32_t *)w;
-    for (int i = 0; i < c; i += 8, p += 4, q += 4) r = __smlad(p[3], q[3], __smlad(p[2], q[2], __smlad(p[1], q[1], __smlad(p[0], q[0], r))));
     r = (int32_t)(((int64_t)r * scale) >> 32) + plus; *out = r < low ? low : r > 32767 ? 32767 : r;
   }
 #endif
@@ -175,10 +166,19 @@ static void wsum(const Term *t, int terms, int shift, int16_t *out, int n, const
   }
 #else
   int32_t v[26 * 8]; n *= 8;
-  for (int j = 0; j < terms; j++) {
-    const int16_t *x = t[j].x, *w = t[j].w; const int dw = t[j].dw / 8;
-    if (j == 0) for (int i = 0; i < n; i++, w += dw) v[i] = (x[i] * *w) >> 4;
-    else for (int i = 0; i < n; i++, w += dw) v[i] += (x[i] * *w) >> 4;
+  if (!t[0].dw) {                           // a plain mean
+    for (int i = 0; i < n; i++) v[i] = t[0].x[i] + t[1].x[i];
+    for (int j = 2; j < terms; j++) { const int16_t *x = t[j].x; for (int i = 0; i < n; i++) v[i] += x[i]; }
+    const int32_t w = t[0].w[0]; for (int i = 0; i < n; i++) v[i] = v[i] * w >> 4;
+  } else {
+    int j = terms % 3; const int16_t *x = t[0].x, *w = t[0].w, *y = t[1].x, *u = t[1].w;
+    if (j == 1) for (int i = 0; i < n; i++) v[i] = (x[i] * w[i]) >> 4;
+    else if (j == 2) for (int i = 0; i < n; i++) v[i] = ((x[i] * w[i]) >> 4) + ((y[i] * u[i]) >> 4);
+    else memset(v, 0, n * sizeof(int32_t));
+    for (; j < terms; j += 3) {
+      const int16_t *x = t[j].x, *w = t[j].w, *y = t[j + 1].x, *u = t[j + 1].w, *z = t[j + 2].x, *q = t[j + 2].w;
+      for (int i = 0; i < n; i++) v[i] += ((x[i] * w[i]) >> 4) + ((y[i] * u[i]) >> 4) + ((z[i] * q[i]) >> 4);
+    }
   }
   shift -= 4; const int one = step / 8;
   for (int i = 0; i < n; i++, add += one) { const int32_t r = (v[i] >> shift) + *add; out[i] = r > 32767 ? 32767 : r < -32768 ? -32768 : r; }
@@ -192,19 +192,62 @@ static inline void relu(int16_t *x, int n) {      // n * 8 numbers
 #endif
 }
 
+#if !WW_ROWS
+// the sums of x[i] * w[i] for four rows of 8-bit weights that lie c apart
+#if WW_ARMDSP
+static inline void sums(const int16_t *x, const int8_t *w, int c, int len, int32_t *v) {
+  for (int r = 0; r < 4; r += 2, w += 2 * c) {
+    const int16_t *p = x; const int8_t *a = w, *b = w + c, *end = a + len; int32_t s = 0, t = 0, x0, x1, u, y, z;
+    asm volatile(                           // 4 inputs and 2 x 4 weights a turn
+        "1:\n"
+        "ldr %[x0], [%[p]], #4\n"
+        "ldr %[u], [%[a]], #4\n"
+        "ldr %[x1], [%[p]], #4\n"
+        "sxtb16 %[y], %[u]\n"
+        "sxtb16 %[u], %[u], ror #8\n"
+        "pkhbt %[z], %[y], %[u], lsl #16\n"
+        "pkhtb %[y], %[u], %[y], asr #16\n"
+        "ldr %[u], [%[b]], #4\n"
+        "smlad %[s], %[x0], %[z], %[s]\n"
+        "smlad %[s], %[x1], %[y], %[s]\n"
+        "sxtb16 %[y], %[u]\n"
+        "sxtb16 %[u], %[u], ror #8\n"
+        "pkhbt %[z], %[y], %[u], lsl #16\n"
+        "pkhtb %[y], %[u], %[y], asr #16\n"
+        "smlad %[t], %[x0], %[z], %[t]\n"
+        "smlad %[t], %[x1], %[y], %[t]\n"
+        "cmp %[a], %[end]\n"
+        "bne 1b\n"
+        : [p] "+r"(p), [a] "+r"(a), [b] "+r"(b), [s] "+r"(s), [t] "+r"(t), [x0] "=&r"(x0), [x1] "=&r"(x1), [u] "=&r"(u), [y] "=&r"(y), [z] "=&r"(z), [end] "+r"(end)
+        : : "cc", "memory");
+    v[r] = s; v[r + 1] = t;
+  }
+}
+#else
+static inline void sums(const int16_t *x, const int8_t *w, int c, int len, int32_t *v) {
+  const int8_t *a = w, *b = w + c, *d = b + c, *e = d + c; int32_t s = 0, t = 0, u = 0, y = 0;
+  for (const int16_t *end = x + len; x < end; x += 4, a += 4, b += 4, d += 4, e += 4) {
+    int32_t g = x[0]; s += g * a[0]; t += g * b[0]; u += g * d[0]; y += g * e[0];
+    g = x[1]; s += g * a[1]; t += g * b[1]; u += g * d[1]; y += g * e[1];
+    g = x[2]; s += g * a[2]; t += g * b[2]; u += g * d[2]; y += g * e[2];
+    g = x[3]; s += g * a[3]; t += g * b[3]; u += g * d[3]; y += g * e[3];
+  }
+  v[0] = s; v[1] = t; v[2] = u; v[3] = y;
+}
+#endif
+#endif
 // out[k][r] = in[k] . W[r] on the next scale, for n inputs
 static void mul(const Layer &L, const int16_t *in, int n, int16_t *out, int outStride, int16_t *w16, bool positive) {
   const int c = pad16(L.cols), low = positive ? 0 : -32768; const int8_t *w = ww_w8 + L.w; const int32_t *m = ww_i32 + L.m;
 #if WW_ROWS
   for (int r = 0; r < L.rows; r++, w += c, m += 2) { unpack(w, w16, c / 16); row(in, w16, c, n, m[0], m[1], low, out + r, outStride); }
 #else
-  const int len = (L.cols + 3) & ~3; (void)w16;
-  for (int r = 0; r < L.rows; r++, w += c, m += 2) {
-    const int16_t *x = in; int16_t *o = out + r; const int32_t scale = m[0], plus = m[1];
+  const int len = (L.cols + 3) & ~3; (void)w16;   // every row count is a multiple of 4: four rows share the reading of the inputs
+  for (int r = 0; r < L.rows; r += 4, w += 4 * c, m += 8) {
+    const int16_t *x = in; int16_t *o = out + r;
     for (int k = 0; k < n; k++, x += c, o += outStride) {
-      int32_t v = 0; const int16_t *p = x, *end = x + len; const int8_t *q = w;
-      for (; p < end; p += 4, q += 4) v += p[0] * q[0] + p[1] * q[1] + p[2] * q[2] + p[3] * q[3];
-      v = (int32_t)(((int64_t)v * scale) >> 32) + plus; *o = v < low ? low : v > 32767 ? 32767 : v;
+      int32_t v[4]; sums(x, w, c, len, v);
+      for (int q = 0; q < 4; q++) { const int32_t u = (int32_t)(((int64_t)v[q] * m[2 * q]) >> 32) + m[2 * q + 1]; o[q] = u < low ? low : u > 32767 ? 32767 : u; }
     }
   }
 #endif
