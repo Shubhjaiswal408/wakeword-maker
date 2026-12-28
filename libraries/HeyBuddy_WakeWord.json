@@ -1,0 +1,30 @@
+{
+ "phrase": "hey buddy",
+ "zip": "HeyBuddy_WakeWord.zip",
+ "limits": [
+  -0.4685933142536669,
+  -0.7868983447406208,
+  -1.3734480738276034
+ ],
+ "heard": {
+  "quiet room": [
+   99.7,
+   99.7,
+   99.7
+  ],
+  "noise, echo or other voices": [
+   99.0,
+   99.0,
+   99.0
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 328,
+ "warnings": []
+}
