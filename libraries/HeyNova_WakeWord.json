@@ -1,23 +1,33 @@
 {
  "phrase": "hey nova",
+ "name": "hey nova",
+ "lang": "en",
  "zip": "HeyNova_WakeWord.zip",
+ "limits": [
+  2.0546523332814104,
+  1.855470836180757,
+  0.12124091761506861
+ ],
  "heard": {
   "quiet room": [
-   94.0,
-   98.0,
-   99.0
-  ],
-  "noise, echo or other voices": [
-   92.7,
+   96.3,
    97.0,
    98.7
+  ],
+  "noise, echo or other voices": [
+   91.3,
+   92.3,
+   98.0
   ]
  },
  "wrong": [
   2,
-  4,
-  10
+  3,
+  14
  ],
- "hours": 6.7,
+ "hours": 10.073555555555556,
+ "local": null,
+ "bytes": 364628,
+ "seconds": 900,
  "warnings": []
 }
