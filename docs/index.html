@@ -35,7 +35,7 @@
     <h1>Teach your chip its name</h1>
     <p class="lead">Type a word. You get a free library for the Arduino IDE and ESP-IDF that lets an ESP32-S3 hear it, with no internet.</p>
     <form id="form" autocomplete="off" novalidate>
-      <label for="word">Wake word</label>
+      <div class="formtop"><label for="word">Wake word</label><label class="lang"><span>Language</span><select id="lang"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="es">Español (Spanish)</option><option value="de">Deutsch (German)</option><option value="fr">Français (French)</option></select></label></div>
       <div class="field">
         <input id="word" name="word" type="text" maxlength="30" placeholder="hey nova" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="hint">
         <button type="button" id="say" title="Hear it" aria-label="Hear the word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -141,7 +141,7 @@
 
 <section class="block notes">
   <h2>Good to know</h2>
-  <details><summary>Which words work best?</summary><p>Three or more syllables that you do not say by accident. "Hey" in front of a name helps. English letters and pronunciation only, for now.</p></details>
+  <details><summary>Which words work best?</summary><p>Three or more syllables that you do not say by accident. "Hey" in front of a name helps. You can choose English, Hindi, Spanish, German or French. Other languages are newer than English and have been tested less.</p></details>
   <details><summary>How accurate is it?</summary><p>Each word has its own test result. Most tests use computer voices, so real people and real rooms can score lower. The library has a strict, a normal and a sensitive setting.</p></details>
   <details><summary>What does it use on the chip?</summary><p>About 365 KB of flash, 85 KB of memory and just under half of one of the two cores. PSRAM is not needed.</p></details>
   <details><summary id="why">Why do I need a GitHub account?</summary><p id="because">GitHub's own computers do the training for free, and your request is what starts them. Requests are public. You can make four new words a day.</p></details>

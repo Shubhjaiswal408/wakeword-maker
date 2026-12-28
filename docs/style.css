@@ -186,3 +186,8 @@ pre code{font:inherit}
 section[id]{scroll-margin-top:3rem}
 @keyframes drop{from{transform:translateY(-100%)}}
 @media (max-width:860px){.top nav a.cta{display:none}.top.stuck nav a.cta{display:inline-flex!important}.top.stuck nav a:not(.cta){display:none}}
+.formtop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:100%}
+.lang{display:flex;align-items:center;gap:.5rem;font-weight:400}
+.lang select{font:500 1rem/1 var(--body);color:var(--ink);background:var(--field);border:0;border-radius:10px;height:2.5rem;padding:0 .6rem;max-width:11.5rem}
+@media(max-width:420px){.lang span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.tongue{font:500 .85rem/1 var(--body);color:var(--soft);margin-left:.5rem}
