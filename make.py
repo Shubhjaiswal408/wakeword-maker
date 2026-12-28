@@ -12,10 +12,12 @@ def main():
     alike=voices.sound_alikes(low); say('sounds similar:',', '.join(dict.fromkeys(alike[:12]))); sp=voices.spellings(low)
     pos,adv,test=voices.speak([(sp,o.voices,1,'train'),(alike,900,2,'train'),(sp,300,5,'test')],o.workers); say(len(pos),'wake word clips,',len(adv),'sound-alikes,',len(test),'test clips')
     import numpy as np, torch, glob, export_c, pack; from wwm.train import BASE, SR, FRAME, Aug, FT, Fast, Top, events, feats, fit, limit, make, opus, stream
-    torch.set_num_threads(o.workers); ix=json.load(open(BASE+'index.json')); ws=set(low.split()); one=len(ws)==1
+    torch.set_num_threads(o.workers); ix=json.load(open(BASE+'index.json')); calls=json.load(open(BASE+'calls.json')) if os.path.exists(BASE+'calls.json') else {}; ws=set(low.split()); one=len(ws)==1
     def neg(name):                                                          # leave out places where people really say this word
         h=feats(name); k=0; g=ix.get(name,{})
         for a,b in g.get(low,[]): h[max(0,a-2):b+8]=0; k+=1
+        for a,b,said in calls.get(name,[]):                                 # calls have no word times, so the whole call goes
+            if f' {low} ' in f' {said} ': h[a:b]=0; k+=1
         if k: say('left out',k,'places that contain the word in',name)
         return h
     F=Fast(); fl=opus('ctx'); ctx=lambda rng,L:(lambda a:fl[a:a+L].astype('float32')/32767)(int(rng.integers(0,len(fl)-L)))
@@ -23,7 +25,7 @@ def main():
     Hp,Ep=make(pos,4000 if o.voices>=1000 else 500,1,False,F,ctx); Ha,_=make(adv+generic,2400 if o.voices>=1000 else 300,3,True,F,ctx); say('training scenes ready')
     names=sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'tr_*.npz')}); negs=[neg(n) for n in names]; real=[(k,b) for k,n in enumerate(names) for w in voices.real_alikes(low) for a,b in ix.get(n,{}).get(w,[]) if b-a<60]; say(len(real),'places where real people say sound-alikes'); say('shared data loaded:',round(sum(map(len,negs))*.08/3600,1),'hours of other sounds')
     top=Top(F.enc.bake(low)); m=fit(FT(top),Hp,Ep,Ha,negs,o.steps,real=real); best=m.export(top).eval(); del negs; torch.save(best.state_dict(),f'{o.out}/{low.replace(" ","_")}.pt'); say('trained')
-    ln=stream(m,neg('test')); H=len(ln)*.08/3600; lim=[limit(ln,H,r) for r in(.3,.6,1.5)]
+    talk=[stream(m,neg(n)) for n in ['test']+['convtest']*('convtest' in calls)]; ln=np.concatenate(talk); H=len(ln)*.08/3600; lim=[max(limit(l,len(l)*.08/3600,r) for l in talk) for r in(.3,.6,1.5)]      # neither read sentences nor free conversation may go over the rate
     res={}; rng=np.random.default_rng(9)
     for name,au in(('quiet room',None),('noise, echo or other voices',Aug(77))):
         X=[]

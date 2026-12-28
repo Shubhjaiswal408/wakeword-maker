@@ -1,0 +1,50 @@
+name: Trial builds
+on:
+  workflow_dispatch:
+    inputs:
+      words: { description: "Words, separated by commas", required: true }
+      data: { description: "Data branch", default: data }
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs: { words: "${{ steps.w.outputs.words }}" }
+    steps:
+      - id: w
+        env: { W: "${{ inputs.words }}" }
+        run: python3 -c "import json,os;print('words='+json.dumps([w.strip() for w in os.environ['W'].split(',')]))" >> $GITHUB_OUTPUT
+  build:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { word: "${{ fromJson(needs.list.outputs.words) }}" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: "${{ inputs.data }}", path: base, persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with: { path: voices, key: voices-2 }
+      - run: ./setup.sh
+      - env: { W: "${{ matrix.word }}" }
+        run: python make.py "$W"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: "trial-${{ matrix.word }}", path: out/*.zip, retention-days: 3 }
+  save:
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { path: got, merge-multiple: true }
+      - env: { NAME: "trial-${{ github.ref_name }}" }
+        run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan "$NAME" && git rm -rq --cached . && git add -f got && git commit -qm "Trial builds" && git push -q -f origin "$NAME"

@@ -4,7 +4,7 @@ Type a word, get a library that hears it offline on an ESP32-S3. The same ZIP wo
 
 ## Make one on the website
 
-Open **https://shubhjaiswal408.github.io/wakeword-maker/**, type a word and send the request. You need a free GitHub account. The library is ready after about 15 minutes, and finished ones are in the `libraries` folder.
+Open **https://shubhjaiswal408.github.io/wakeword-maker/**, type a word and wait. No account is needed. The library is ready after about 15 minutes, and finished ones are in the `libraries` folder.
 
 Without the website: open a new issue with the title `Wake word: hey nova`. The link appears in the issue.
 
@@ -35,6 +35,13 @@ Three or more syllables, such as "hey nova" or "jarvis one". Short words cause m
 
 `vtest/` runs the finished library in the ESP32-S3 emulator.
 
+## Compared with Espressif's WakeNet
+
+`compare/` holds the test program and every result. The workflow "Compare with WakeNet" repeats the false trigger test on GitHub's computers. Waketlist is an independent project, not affiliated with Espressif. WakeNet, ESP32 and ESP-IDF are names of Espressif's products.
+
+- WakeNet models and engine: [ESP-SR](https://github.com/espressif/esp-sr), Espressif MIT License. The programs in `compare/rig` contain its engine and may only be used with Espressif chips.
+- Talking for the false trigger test: [Earnings-21](https://github.com/revdotcom/speech-datasets) by Rev ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Recordings of real people saying the words: [Picovoice wake word benchmark](https://github.com/Picovoice/wake-word-benchmark). Neither is copied into this repository.
+
 ## Credits and licences
 
 - Base model: [LiveKit WakeWord](https://github.com/livekit/livekit-wakeword), Apache License 2.0. Parts of its code are in `wwm/lkt`, changed for this project.
@@ -43,5 +50,6 @@ Three or more syllables, such as "hey nova" or "jarvis one". Short words cause m
   - FLEURS by Google ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - [Multilingual Spoken Words Corpus](https://mlcommons.org/datasets/multilingual-spoken-words/) by MLCommons ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - [ESC-50](https://github.com/karolpiczak/ESC-50) by Karol J. Piczak ([CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)). The author of every clip is listed in its [LICENSE file](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE).
+- Fonts on the website: Gabarito, Instrument Sans and Red Hat Mono ([SIL Open Font License](https://openfontlicense.org/)).
 
 **Non-commercial use only.** ESC-50 and L2-ARCTIC do not allow commercial use, so do not sell the `data` branch or anything made here. To sell, replace both and train again.
