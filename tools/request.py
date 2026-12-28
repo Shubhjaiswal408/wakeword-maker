@@ -49,20 +49,20 @@ def check():
         mine = [i for i in api(f'issues?creator={AUTHOR}&state=all&since={since}&per_page=100') if 'pull_request' not in i and i['created_at'] >= since]
         if len(mine) > PER_DAY:
             say('refused', f'You can make {PER_DAY} new words a day. Please try again tomorrow.'); close(False); return output('go', 'no')
-    say('start', f'Making **{w}**. This takes about {15 if lang == "en" else 20} minutes. You can close this page, the link will appear here.'); output('go', 'yes'); output('word', w); output('name', name); output('lang', lang)
+    say('start', f'Making **{w}**. This takes about {25 if lang == "en" else 30} minutes. You can close this page, the link will appear here.'); output('go', 'yes'); output('word', w); output('name', name); output('lang', lang)
 
 def build():
     if os.path.exists(STATE): output('comment', open(STATE).read())        # the second job goes on in the same comment
     w = os.environ['WORD']; p = subprocess.Popen([sys.executable, '-u', R + '/make.py', w, '--lang', os.environ.get('WLANG') or 'en'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={k: v for k, v in os.environ.items() if k != 'GH_TOKEN'})
-    marks = [('sounds similar', 'voices', 'Computer voices are saying the word.'), ('wake word clips', 'mix', 'Mixing the voices with rooms, noise and other people talking.'), ('shared data loaded', 'train', 'Training three times on the voices and 26 hours of other sounds. The best one is kept.'), ('trained', 'test', 'Testing with voices it has never heard.')]
+    marks = [('sounds similar', 'voices', 'Computer voices are saying the word.'), ('wake word clips', 'mix', 'Mixing the voices with rooms, noise and other people talking.'), ('shared data loaded', 'train', 'Training twice on the voices and 100 hours of other sounds.'), ('trained', 'test', 'Training the second look on the mistakes of the first, then testing with voices it has never heard.')]
     def update(*a):
         try: say(*a)
         except subprocess.CalledProcessError as e: print('progress comment failed:', e.stderr)   # never stop the work for this
     done = 0
     for l in p.stdout:
         print(l, end='', flush=True); m = re.search(r'step (\d+) loss', l)
-        if m: done += 100                                                     # three tries of 800 steps
-        if m and done % 200 == 0: update('train', 'Training three times on the voices and 26 hours of other sounds. The best one is kept.', min(99, done // 24))
+        if m: done += 100                                                     # two tries of 800 steps
+        if m and done % 200 == 0: update('train', 'Training twice on the voices and 100 hours of other sounds.', min(99, done // 16))
         for k, s, t in marks:
             if k in l and l.startswith('['): update(s, f'**{w}**: {t}')
     if p.wait(): sys.exit('make.py failed')

@@ -18,7 +18,7 @@ jobs:
   build:
     needs: list
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix: { word: "${{ fromJson(needs.list.outputs.words) }}" }
@@ -36,12 +36,17 @@ jobs:
         with: { path: voices, key: "voices-3${{ inputs.lang != 'en' && format('-{0}', inputs.lang) || '' }}" }
       - env: { L: "${{ inputs.lang }}" }
         run: ./setup.sh "$L"
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download sounds-1 -R "$GITHUB_REPOSITORY" -D base
       - env: { W: "${{ matrix.word }}", L: "${{ inputs.lang }}" }
         run: |
           if [ "$L" = en ]; then python make.py "$W"; else cp base_lang/*.npz base_lang/lang.json base/; python make.py "${W#*=}" --name "${W%%=*}" --lang "$L"; fi
-      - run: cat out/report.md
+      - run: |
+          cat out/report.md
+          n=$(basename out/*.zip .zip); mv out/report.md "out/$n.md"; mv out/report.json "out/$n.json"
+          pip install -q ziglang==0.17.1 && python tools/web.py "out/$n" "out/$n.wasm"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with: { name: "trial-${{ strategy.job-index }}", path: out/*.zip, retention-days: 3 }
+        with: { name: "trial-${{ strategy.job-index }}", path: "out/*.*", retention-days: 3 }
   save:
     needs: build
     if: always()

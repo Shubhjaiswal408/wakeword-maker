@@ -1,6 +1,6 @@
 'use strict';
 /* The library's own engine, compiled for the browser, listening through the visitor's microphone. Nothing is sent anywhere. */
-const STEP = 1280, RATE = 16000, SHOWN = 90, LOW = -9, HIGH = 10;
+const STEP = 1280, RATE = 16000, SHOWN = 90, LOW = -9, HIGH = 16;
 const TAP = 'tap.js';
 const engines = new Map(), canvas = $('trace'), pen = canvas.getContext('2d');
 let live = null, turn = 0, scores = [], marks = [], hits = 0;
@@ -35,7 +35,7 @@ function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight, d = devicePixelRatio || 1; if (!w) return;
   if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
   pen.setTransform(d, 0, 0, d, 0, 0); pen.clearRect(0, 0, w, h);
-  const y = s => h - 6 - (Math.min(HIGH, Math.max(LOW, s)) - LOW) / (HIGH - LOW) * (h - 12), gap = w / SHOWN, line = y(live ? live.limit(level) : [1.9, .7, -.2][level]);
+  const y = s => h - 6 - (Math.min(HIGH, Math.max(LOW, s)) - LOW) / (HIGH - LOW) * (h - 12), gap = w / SHOWN, line = y(live ? live.limit(level) : [6, 3.2, 2.2][level]);
   for (let i = 0; i < SHOWN; i++) {
     const s = scores[scores.length - SHOWN + i], x = i * gap, top = s === undefined ? h - 8 : Math.min(h - 8, y(s));
     pen.fillStyle = s === undefined ? '#343a80' : top <= line ? '#ffc94d' : '#8d95d8'; pen.beginPath(); pen.roundRect(x + gap * .18, top, gap * .64, h - top, 2); pen.fill();

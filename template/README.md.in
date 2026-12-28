@@ -44,7 +44,7 @@ Or start from the ready project: `cd extras/esp-idf-example`, then `idf.py set-t
 
 **"Microphone did not start"** in the Arduino IDE: set Tools > PSRAM to Disabled, the library does not need it.
 
-If your sketch is too big, in the Arduino IDE choose Tools > Partition Scheme > Huge APP. The model takes about 220 KB.
+If your sketch is too big, in the Arduino IDE choose Tools > Partition Scheme > Huge APP. The model takes about 290 KB.
 
 ## Test report
 

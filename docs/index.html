@@ -33,7 +33,7 @@
 
   <div class="make">
     <h1>Teach your chip its name</h1>
-    <p class="lead">Type a word. You get a free library for the Arduino IDE and ESP-IDF that lets an ESP32-S3 hear it, with no internet.</p>
+    <p class="lead">Type a word. You get a free library for the Arduino IDE and ESP-IDF that lets an ESP32-S3 and other boards hear it, with no internet.</p>
     <form id="form" autocomplete="off" novalidate>
       <div class="formtop"><label for="word">Wake word</label><label class="lang"><span>Language</span><select id="lang"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="de">Deutsch (German)</option><option value="fr">Français (French)</option><option value="es">Español (Spanish)</option></select></label></div>
       <div class="field">
@@ -121,12 +121,12 @@
 </section>
 
 <section class="block learn">
-  <h2>What happens in those 15 minutes</h2>
+  <h2>What happens in those 25 minutes</h2>
   <ol>
     <li><b>800 voices say it.</b> Computer voices speak your word 1,800 times, fast and slow, high and low. You record nothing.</li>
     <li><b>Then come the sound-alikes.</b> For "hey nova" that includes "bay nova" and "day nova", so your chip learns what not to answer.</li>
-    <li><b>It gets noisy.</b> Clips are mixed with echo, everyday noise and other people talking.</li>
-    <li><b>It takes a test.</b> New voices say the word, and hours of normal talking try to fool it. You see the result next to the download.</li>
+    <li><b>It gets noisy.</b> Clips are mixed with echo, everyday noise and people talking over the word. 100 hours of other sounds teach it when to stay quiet.</li>
+    <li><b>It learns to doubt.</b> A small second check studies the mistakes of the first one. Then new voices say the word and hours of phone calls try to fool it. You see the result next to the download.</li>
   </ol>
 </section>
 
@@ -134,7 +134,7 @@
   <h2>Put it on your board</h2>
   <div class="cols">
     <div>
-      <p>You need an ESP32-S3 and an INMP441 microphone. Solder the microphone's pins, loose ones are the usual reason for silence.</p>
+      <p>You need a board, such as an ESP32-S3, and an INMP441 microphone. Solder the microphone's pins, loose ones are the usual reason for silence.</p>
       <svg class="wires" viewBox="0 0 400 290" role="img" aria-label="Wiring. Microphone VDD to 3V3, GND and L/R to GND, SCK to GPIO 4, WS to GPIO 5, SD to GPIO 6.">
         <rect x="8" y="14" width="112" height="250" rx="16" class="micb"/><circle cx="34" cy="139" r="11" class="hole"/>
         <rect x="276" y="14" width="116" height="250" rx="12" class="espb"/>
@@ -161,7 +161,15 @@
   <h2>Good to know</h2>
   <details><summary>Which words work best?</summary><p>Three or more syllables that you do not say by accident. "Hey" in front of a name helps. You can choose English, Hindi, German, French or Spanish. English is tested the most. Spanish is the weakest so far, so look at the result of your word before you use it.</p></details>
   <details><summary>How accurate is it?</summary><p>Each word has its own test result. Most tests use computer voices, so real people and real rooms can score lower. The library has a strict, a normal and a sensitive setting.</p></details>
-  <details><summary>What does it use on the chip?</summary><p>About 365 KB of flash, 85 KB of memory and just under half of one of the two cores. PSRAM is not needed.</p></details>
+  <details><summary>What does it use on the chip?</summary><p>@USE@</p></details>
+  <details id="boards"><summary>Which boards work?</summary><p>The library is plain C++. On a real board we have only run it on the ESP32-S3 so far. For the others we know that the library compiles.</p>
+    <table><thead><tr><th scope="col">Board</th><th scope="col">Checked how</th><th scope="col">Microphone</th></tr></thead><tbody>
+      <tr><td>ESP32-S3</td><td>Real board</td><td>Built in</td></tr>
+      <tr><td>ESP32, ESP32-S2, C3, C5, C6, P4</td><td>Compiles, not yet run on a real board</td><td>Built in</td></tr>
+      <tr><td>Raspberry Pi Pico 2</td><td>Compiles, not yet run on a real board</td><td>Built in</td></tr>
+      <tr><td>Raspberry Pi Pico</td><td>Compiles, probably too slow</td><td>Built in</td></tr>
+      <tr><td>STM32 F4 and H7</td><td>Compiles, not yet run on a real board</td><td>Your own code hands the sound over</td></tr>
+    </tbody></table></details>
   <details><summary id="why">Why do I need a GitHub account?</summary><p id="because">GitHub's own computers do the training for free, and your request is what starts them. Requests are public. You can make four new words a day.</p></details>
   <details><summary>Can I sell a product with it?</summary><p>Not yet. Some of the training sounds are for non-commercial use only.</p></details>
 </section>

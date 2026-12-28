@@ -13,7 +13,7 @@ jobs:
   make:
     if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Wake word:')
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: read
       issues: write
@@ -50,6 +50,10 @@ jobs:
       - if: steps.check.outputs.go == 'yes'
         env: { WLANG: "${{ steps.check.outputs.lang }}" }
         run: ./setup.sh "$WLANG"
+      - name: Hours of real phone calls (Earnings-22)
+        if: steps.check.outputs.go == 'yes'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download sounds-1 -R "$GITHUB_REPOSITORY" -D base
       - name: Make the library
         id: build
         if: steps.check.outputs.go == 'yes'
