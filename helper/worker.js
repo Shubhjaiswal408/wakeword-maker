@@ -7,7 +7,7 @@ const RUDE = /fuck|bitch|nigger|nigga|faggot|pussy|hitler|chutiy|madarch|bhench|
 const RUDE_WORDS = /\b(shit|cunt|whore|slut|rape|porn|penis|vagina|dick|nazi|gaand|randi|lund|lauda|harami|cock|sex)\b/;   // as a whole word, so that "grape" is fine
 
 const name = w => w.split(' ').map(x => x[0].toUpperCase() + x.slice(1)).join('') + '_WakeWord';
-export function clean(raw) {
+function clean(raw) {
   const w = String(raw || '').trim().replace(/\s+/g, ' ');
   if (!/^[A-Za-z][A-Za-z' ]{2,29}$/.test(w) || w.split(' ').length > 3 || w.replace(/[^A-Za-z]/g, '').length < 3) return null;
   const p = w.replace(/'/g, '').toLowerCase().trim().replace(/\s+/g, ' ');
