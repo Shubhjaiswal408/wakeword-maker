@@ -1,11 +1,10 @@
 """Wake words in other languages: voices, checks and sound-alikes."""
-import glob, json, os, re, shutil, sys, unicodedata
+import glob, json, os, re, shutil, sys
 import numpy as np
-NAME = dict(hi='Hindi', es='Spanish', de='German', fr='French', pt='Portuguese', it='Italian')
+from . import scripts
+from .scripts import LATIN, LETTERS as SCRIPT, NAME, ask
 ESPEAK = dict(hi='hi', es='es-419', de='de', fr='fr', pt='pt-br', it='it')
 FLEURS = dict(hi='hi_in', es='es_419', de='de_de', fr='fr_fr', pt='pt_br', it='it_it')
-SCRIPT = dict(hi='\u0901-\u0903\u0905-\u0939\u093c\u093e-\u094d\u0950\u0958-\u095f')         # Devanagari letters and signs
-LATIN = "a-zà-öø-ÿœß'"
 # voices that speak the language themselves: (pack, model, speakers, share). The rest are the many English speakers, given the sounds of the language.
 NATIVE = dict(
     hi=[('vits-piper-hi_IN-pratham-medium', 'hi_IN-pratham-medium', 1, .15), ('vits-piper-hi_IN-priyamvada-medium', 'hi_IN-priyamvada-medium', 1, .15), ('vits-piper-hi_IN-rohan-medium', 'hi_IN-rohan-medium', 1, .15)],
@@ -18,10 +17,9 @@ KNOWN = set("ɑæʌɐəɚɛɜɪiɔʊuɒbdfhjklmnpstvwzɡŋðθʃʒɹɾːˈˌ_^$ 
 
 
 def check(p, lang):
-    if lang not in NATIVE: sys.exit('This language is not ready yet.')
-    p = unicodedata.normalize('NFC', ' '.join(p.strip().split())).lower()
-    if not re.fullmatch(f'[{SCRIPT.get(lang, LATIN)} ]{{3,40}}', p) or len(p.split()) > 3: sys.exit(f'Use at most 3 words, written in {NAME[lang]} letters.')
-    return p
+    r = ask(f'{lang}: {p}')
+    if not r or lang not in NATIVE: sys.exit('Use 3 to 30 letters of the language and at most 3 words.')
+    return r[1]
 
 
 def data(lang):

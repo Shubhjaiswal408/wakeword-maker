@@ -2,8 +2,8 @@
 import os, re, shutil, zipfile
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def cls(phrase): return ''.join(w[:1].upper()+w[1:].lower() for w in re.findall('[A-Za-z0-9]+',phrase))+'_WakeWord'
-def pack(phrase,model_h,limits,report,out):
-    c=cls(phrase); d=os.path.join(out,c); shutil.rmtree(d,ignore_errors=True); T=R+'/template'; fill=lambda s:s.replace('@CLASS@',c).replace('@PHRASE@',phrase).replace('@REPORT@',report)
+def pack(name,model_h,limits,report,out,phrase=None):
+    phrase=phrase or name; c=cls(name); d=os.path.join(out,c); shutil.rmtree(d,ignore_errors=True); T=R+'/template'; fill=lambda s:s.replace('@CLASS@',c).replace('@PHRASE@',phrase).replace('@REPORT@',report)
     for root,_,fs in os.walk(T):
         for f in fs:
             q=os.path.join(d,os.path.relpath(root,T)); os.makedirs(q,exist_ok=True); g=f[:-3] if f.endswith('.in') else f

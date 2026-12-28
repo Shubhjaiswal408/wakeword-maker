@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       word:
-        description: "Wake word, for example: hey nova"
+        description: "Wake word, for example: hey nova   or   hi: नमस्ते रोबो"
         required: true
 permissions: {}
 # Two jobs on purpose: the one that runs downloaded packages and voices cannot change the repository.
@@ -21,6 +21,7 @@ jobs:
       go: ${{ steps.check.outputs.go }}
       word: ${{ steps.check.outputs.word }}
       name: ${{ steps.check.outputs.name }}
+      lang: ${{ steps.check.outputs.lang }}
       comment: ${{ steps.build.outputs.comment }}
     env:
       ISSUE: ${{ github.event.issue.number }}
@@ -35,18 +36,24 @@ jobs:
       - if: steps.check.outputs.go == 'yes'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { ref: data, path: base, persist-credentials: false }
+      - if: steps.check.outputs.go == 'yes' && steps.check.outputs.lang != 'en'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: "lang-${{ steps.check.outputs.lang }}", path: base_lang, persist-credentials: false }
+      - if: steps.check.outputs.go == 'yes' && steps.check.outputs.lang != 'en'
+        run: cp base_lang/*.npz base_lang/lang.json base/
       - if: steps.check.outputs.go == 'yes'
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12", cache: pip }
       - if: steps.check.outputs.go == 'yes'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with: { path: voices, key: voices-2 }
+        with: { path: voices, key: "voices-3${{ steps.check.outputs.lang != 'en' && format('-{0}', steps.check.outputs.lang) || '' }}" }
       - if: steps.check.outputs.go == 'yes'
-        run: ./setup.sh
+        env: { WLANG: "${{ steps.check.outputs.lang }}" }
+        run: ./setup.sh "$WLANG"
       - name: Make the library
         id: build
         if: steps.check.outputs.go == 'yes'
-        env: { WORD: "${{ steps.check.outputs.word }}", GH_TOKEN: "${{ github.token }}" }
+        env: { WORD: "${{ steps.check.outputs.word }}", WLANG: "${{ steps.check.outputs.lang }}", GH_TOKEN: "${{ github.token }}" }
         run: python tools/request.py build
       - name: Browser version, for trying it on the website
         if: steps.check.outputs.go == 'yes'
@@ -81,6 +88,7 @@ jobs:
       ISSUE: ${{ github.event.issue.number }}
       WORD: ${{ needs.make.outputs.word }}
       NAME: ${{ needs.make.outputs.name }}
+      WLANG: ${{ needs.make.outputs.lang }}
       COMMENT: ${{ needs.make.outputs.comment }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
