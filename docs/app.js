@@ -5,7 +5,8 @@ const API = `https://api.github.com/repos/${REPO}/`, RAW = `https://raw.githubus
 const STAGES = [['start', 'Getting a computer ready'], ['voices', 'Hundreds of voices say it'], ['mix', 'Adding rooms, noise and chatter'], ['train', 'Learning your word'], ['test', 'Taking the test']];
 const COMMON = new Set('hello hey okay yes no stop start music alarm light lights computer phone open close the and what time today please thanks'.split(' '));
 const $ = id => document.getElementById(id), body = document.body, input = $('word'), panel = $('panel'), hint = $('hint');
-const store = { get() { try { return JSON.parse(localStorage.getItem('ww')); } catch { return null; } }, set(v) { try { v ? localStorage.setItem('ww', JSON.stringify(v)) : localStorage.removeItem('ww'); } catch {} } };
+const store = { get() { try { return JSON.parse(localStorage.getItem('ww')); } catch { return null; } }, set(v) { try { v ? localStorage.setItem('ww', JSON.stringify(v)) : localStorage.removeItem('ww'); } catch {} },
+  tool() { try { return +(localStorage.getItem('ww-tool') === '1'); } catch { return 0; } }, setTool(i) { try { localStorage.setItem('ww-tool', i); } catch {} } };
 const LEVELS = [['Strict', 'Fewest mistakes. You may have to say it twice.'], ['Normal', 'The best start for most rooms.'], ['Sensitive', 'Hears more, also from far away, and makes more mistakes.']];
 let level = 1, shown = '', lastReady = null; const reports = new Map(), web = new Set();
 let ready = new Map(), listed = false, job = store.get(), timer = 0, lastPoll = 0;
@@ -50,19 +51,28 @@ function say(w) { if (!w || !window.speechSynthesis) return; speechSynthesis.can
 function el(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter(k => k != null && k !== false)); return e; }
 async function get(url) { const r = await fetch(url, { headers: url.startsWith(API) ? { Accept: 'application/vnd.github+json' } : {} }); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status }); return r.json(); }
 function show(...kids) { panel.replaceChildren(...kids.filter(Boolean)); panel.hidden = false; hint.textContent = ''; body.classList.add('open-panel'); }
+const TOOLS = ['Arduino IDE', 'ESP-IDF']; let tool = store.tool();
 function code(w) {
   shown = w || '';
-  const c = w ? libName(w) : 'HeyNova_WakeWord', p = w ? plain(w) : 'hey nova';
-  $('code').textContent = `#include <${c}.h>\n\n${c} wake;\n\nvoid setup() {\n  Serial.begin(115200);\n  wake.begin();\n${level === 1 ? '' : `  wake.setSensitivity(${c}::${LEVELS[level][0].toUpperCase()});\n`}  wake.startMic(4, 5, 6);   // SCK, WS, SD\n}\n\nvoid loop() {\n  if (wake.heard()) {\n    Serial.println("Heard ${p}!");\n    // your code here\n  }\n  delay(10);\n}`;
+  const c = w ? libName(w) : 'HeyNova_WakeWord', p = w ? plain(w) : 'hey nova', set = level === 1 ? '' : `  wake.setSensitivity(${c}::${LEVELS[level][0].toUpperCase()});\n`, how = $('how'), b = t => el('b', {}, t);
+  if (tool) {
+    $('code').textContent = `#include <stdio.h>\n#include "${c}.h"\n\nstatic ${c} wake;\n\nextern "C" void app_main() {\n  wake.begin();\n${set}  wake.startMic(4, 5, 6);   // SCK, WS, SD\n\n  while (true) {\n    if (wake.heard()) {\n      printf("Heard ${p}!\\n");\n      // your code here\n    }\n    vTaskDelay(pdMS_TO_TICKS(10));\n  }\n}`;
+    how.replaceChildren('Unzip the library into the ', b('components'), ' folder of your project and add ', b(c), ' to REQUIRES in main/CMakeLists.txt. Use this code as main.cpp. A complete project is in the ZIP under ', b('extras'), '. Works with ESP-IDF 5.1 or newer.');
+  } else {
+    $('code').textContent = `#include <${c}.h>\n\n${c} wake;\n\nvoid setup() {\n  Serial.begin(115200);\n  wake.begin();\n${set}  wake.startMic(4, 5, 6);   // SCK, WS, SD\n}\n\nvoid loop() {\n  if (wake.heard()) {\n    Serial.println("Heard ${p}!");\n    // your code here\n  }\n  delay(10);\n}`;
+    how.replaceChildren('In the Arduino IDE choose ', b('Sketch > Include Library > Add .ZIP Library'), '. Then open the ', b('Listen'), ' example, or use this code.');
+  }
 }
 
 /* ---------- strict, normal, sensitive: one choice for the result, the microphone test and the code ---------- */
-function fillSeg(box) {
-  box.replaceChildren(...LEVELS.map(([t], i) => el('button', { type: 'button', role: 'radio', 'aria-checked': i === level, tabIndex: i === level ? 0 : -1, onclick: () => setLevel(i),
-    onkeydown: e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: 2, ArrowUp: 2 }[e.key]; if (d) { e.preventDefault(); setLevel((i + d) % 3); box.children[level].focus(); } } }, t)));
+function choice(box, names, at, pick) {
+  box.replaceChildren(...names.map((t, i) => el('button', { type: 'button', role: 'radio', 'aria-checked': i === at, tabIndex: i === at ? 0 : -1, onclick: () => pick(i),
+    onkeydown: e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: names.length - 1, ArrowUp: names.length - 1 }[e.key]; if (d) { e.preventDefault(); const k = (i + d) % names.length; pick(k); box.children[k].focus(); } } }, t)));
 }
+const fillSeg = box => choice(box, LEVELS.map(l => l[0]), level, setLevel);
+function setTool(i) { tool = i; store.setTool(i); choice($('tool'), TOOLS, i, setTool); code(shown); }
 function setLevel(i) {
-  level = i; document.querySelectorAll('.seg').forEach(b => [...b.children].forEach((x, k) => { x.setAttribute('aria-checked', k === i); x.tabIndex = k === i ? 0 : -1; }));
+  level = i; document.querySelectorAll('.seg:not(#tool)').forEach(b => [...b.children].forEach((x, k) => { x.setAttribute('aria-checked', k === i); x.tabIndex = k === i ? 0 : -1; }));
   document.querySelectorAll('.segnote').forEach(x => x.textContent = LEVELS[i][1]); code(shown); lastReady?.(); window.onLevel?.();
 }
 
@@ -180,7 +190,7 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('c
 
 if (HELPER) { $('why').textContent = 'Do I need an account?'; $('because').textContent = 'No. Type the word and wait. GitHub\'s own computers do the training for free. The words people ask for are public, but not who asked. You can make three new words a day.'; }
 const home = `https://github.com/${REPO}`; $('repo').href = $('src').href = home; $('lic').href = home + '#readme'; $('bug').href = home + '/issues/new';
-document.querySelectorAll('.seg').forEach(fillSeg); setLevel(1);
+document.querySelectorAll('.seg:not(#tool)').forEach(fillSeg); setTool(tool); setLevel(1);
 (async () => {
   update(); const q = new URLSearchParams(location.search).get('word'); if (q && judge(q).ok) { input.value = tidy(q); update(); }
   if (job) { input.value = job.word; job.number ? drawWork('start', 0) : drawWait(); poll(); }

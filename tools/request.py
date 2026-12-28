@@ -33,7 +33,7 @@ def clean(raw):
 
 def done_text(name):
     raw = f'https://raw.githubusercontent.com/{REPO}/main/libraries/{name}'
-    return f'**[Download {name}.zip]({raw}.zip)**\n\nIn the Arduino IDE: Sketch > Include Library > Add .ZIP Library, then open File > Examples > {name} > Listen.\n\n'
+    return f'**[Download {name}.zip]({raw}.zip)**\n\nIn the Arduino IDE: Sketch > Include Library > Add .ZIP Library, then open File > Examples > {name} > Listen.\n\nIn ESP-IDF: unzip it into the components folder of your project.\n\n'
 
 def check():
     from pack import cls

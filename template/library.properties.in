@@ -1,5 +1,5 @@
 name=@CLASS@
-version=1.0.0
+version=1.1.0
 author=Wake word maker
 maintainer=Wake word maker
 sentence=Offline "@PHRASE@" wake word for ESP32-S3.

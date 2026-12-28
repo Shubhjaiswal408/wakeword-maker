@@ -1,6 +1,6 @@
 # Wake word maker
 
-Type a word, get an Arduino library that hears it offline on an ESP32-S3.
+Type a word, get a library that hears it offline on an ESP32-S3. The same ZIP works in the Arduino IDE and in ESP-IDF (5.1 or newer).
 
 ## Make one on the website
 

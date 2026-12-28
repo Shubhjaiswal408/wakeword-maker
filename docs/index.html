@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wakeword Maker: teach your ESP32-S3 its name</title>
-<meta name="description" content="Type a word and get a free Arduino library that lets an ESP32-S3 hear it, offline.">
+<meta name="description" content="Type a word and get a free library for the Arduino IDE and ESP-IDF that lets an ESP32-S3 hear it, offline.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wakeword Maker: teach your ESP32-S3 its name">
-<meta property="og:description" content="Type a word, try it with your own microphone, download a free Arduino library. Runs offline.">
+<meta property="og:description" content="Type a word, try it with your own microphone, download a free library for Arduino and ESP-IDF. Runs offline.">
 <meta property="og:url" content="https://shubhjaiswal408.github.io/wakeword-maker/">
 <meta property="og:image" content="https://shubhjaiswal408.github.io/wakeword-maker/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
 
   <div class="make">
     <h1>Teach your chip its name</h1>
-    <p class="lead">Type a word. You get a free Arduino library that lets an ESP32-S3 hear it, with no internet.</p>
+    <p class="lead">Type a word. You get a free library for the Arduino IDE and ESP-IDF that lets an ESP32-S3 hear it, with no internet.</p>
     <form id="form" autocomplete="off" novalidate>
       <label for="word">Wake word</label>
       <div class="field">
@@ -116,9 +116,9 @@
         <thead><tr><th>Microphone</th><th>ESP32-S3</th></tr></thead>
         <tbody><tr><td>VDD</td><td>3V3</td></tr><tr><td>GND and L/R</td><td>GND</td></tr><tr><td>SCK</td><td>GPIO 4</td></tr><tr><td>WS</td><td>GPIO 5</td></tr><tr><td>SD</td><td>GPIO 6</td></tr></tbody>
       </table>
-      <p>In the Arduino IDE choose <b>Sketch &gt; Include Library &gt; Add .ZIP Library</b>. Then open the <b>Listen</b> example, or use this code.</p>
+      <p id="how"></p>
     </div>
-    <div class="code"><button type="button" id="copy">Copy</button><pre><code id="code"></code></pre></div>
+    <div class="code"><div class="codetop"><div class="seg" id="tool" role="radiogroup" aria-label="Your tool"></div><button type="button" id="copy">Copy</button></div><pre><code id="code"></code></pre></div>
   </div>
 </section>
 

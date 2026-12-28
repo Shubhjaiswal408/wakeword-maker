@@ -124,9 +124,10 @@ body:not([data-mood=asleep]) .open{display:inline}
 .cols p{max-width:32em}
 table{border-collapse:collapse;width:100%;max-width:24rem;margin:1.25rem 0}
 th,td{text-align:left;padding:.5rem 0;border-bottom:1px solid #454b86}th{font-weight:600;color:#c2c8f0}.board td:last-child{font-family:var(--mono)}
+.codetop{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem .75rem 0}#tool{grid-template-columns:repeat(2,auto);border-color:#6a72b8}#tool button{min-height:2.6rem;padding:0 1rem;font-size:1rem}#tool button+button{border-color:#6a72b8}#tool [aria-checked=true]{background:#fff;color:var(--ink)}
 .code{position:relative;background:#0e1138;border-radius:14px;align-self:start;min-width:0}
 pre{margin:0;padding:1.5rem;overflow-x:auto;font:400 .95rem/1.6 var(--mono);color:#e8ebff}
-#copy{position:absolute;right:.75rem;top:.75rem;border:0;border-radius:10px;padding:.4rem .9rem;background:#343a80;color:#fff;font-weight:500;cursor:pointer}#copy:hover{background:#4a51a3}
+#copy{border:0;border-radius:10px;padding:.4rem .9rem;background:#343a80;color:#fff;font-weight:500;cursor:pointer}#copy:hover{background:#4a51a3}
 dl{margin:1.5rem 0 0}
 .notes{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:0 2rem}.notes h2{grid-row:1/9}
 details{border-top:1px solid var(--line);grid-column:2}details:last-child{border-bottom:1px solid var(--line)}
@@ -153,7 +154,7 @@ footer p{margin:0}footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
   .lib thead{display:none}.lib tr{display:grid;grid-template-columns:1fr 1fr 1.35fr;padding:1rem 0;border-bottom:1px solid var(--line)}.lib th,.lib td{border:0;padding:0}.lib tbody th{width:auto;grid-column:1/-1;padding-bottom:.6rem}
   .lib td[data-t]::before{content:attr(data-t);display:block;font-size:.875rem;color:var(--soft)}.act{grid-column:1/-1;text-align:left!important;padding-top:.6rem!important}.act>*{margin:0 1.5rem 0 0;padding:.5rem 0;display:inline-block}
   .nametag{bottom:-2.75rem;font-size:1.1rem}
-  .chipbox,.open-panel .chipbox{margin:0}pre{padding-top:3.5rem}
+  .chipbox,.open-panel .chipbox{margin:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#rings{display:none}}
 .plainbtn{border:0;background:none;padding:.5rem 0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}

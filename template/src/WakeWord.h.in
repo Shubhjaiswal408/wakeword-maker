@@ -1,11 +1,18 @@
-// "@PHRASE@" wake word for ESP32-S3. Works offline. Made by the wake word maker.
+// "@PHRASE@" wake word for ESP32-S3. Works offline, in the Arduino IDE and in ESP-IDF. Made by the wake word maker.
 //
 //   #include <@CLASS@.h>
 //   @CLASS@ wake;
 //   setup():  wake.begin();  wake.startMic(BCLK, WS, SD);
 //   loop():   if (wake.heard()) { ... }
 #pragma once
+#include <stddef.h>
+#include <stdint.h>
+#ifdef ARDUINO
 #include <Arduino.h>
+#else
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#endif
 #include "ww_engine.h"
 
 class @CLASS@ {
@@ -39,6 +46,6 @@ class @CLASS@ {
   volatile uint32_t stepUs_ = 0;
   volatile bool heard_ = false, run_ = false;
   bool ready_ = false;
-  void *i2s_ = nullptr;
+  void *mic_ = nullptr;
   TaskHandle_t task_ = nullptr;
 };
