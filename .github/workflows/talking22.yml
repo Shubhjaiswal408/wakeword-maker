@@ -26,4 +26,4 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r requirements.txt
           python tools/talking22.py base $K $N $P
           gh release view sounds-1 > /dev/null 2>&1 || gh release create sounds-1 --prerelease --title "Shared sounds, part 1" --notes "Features of 95 company calls from Earnings-22 by Rev (CC BY-SA 4.0), used when a wake word is trained. Not needed to use a library." || sleep 5
-          gh release upload sounds-1 base/*c22s* base/*dev22s* --clobber 2>/dev/null || gh release upload sounds-1 $(ls base/*22s*) --clobber
+          gh release upload sounds-1 $(ls base/*22s*) --clobber
