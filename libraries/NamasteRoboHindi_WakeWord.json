@@ -4,39 +4,30 @@
  "lang": "hi",
  "zip": "NamasteRoboHindi_WakeWord.zip",
  "limits": [
-  2.9731169939441315,
-  2.1023749113101076,
-  1.1667736172785226
+  0.6484437287144829,
+  -0.6984146535342006,
+  -2.100000000000021
  ],
  "heard": {
   "quiet room": [
-   86.3,
-   89.7,
-   93.3
+   98.3,
+   99.3,
+   100.0
   ],
   "noise, echo or other voices": [
-   82.3,
-   87.0,
-   90.0
+   91.3,
+   96.7,
+   98.3
   ]
  },
  "wrong": [
-  3,
-  5,
+  0,
+  1,
   12
  ],
- "hours": 11.075666666666667,
- "local": {
-  "hours": 1.05,
-  "wrong": [
-   0,
-   2,
-   2
-  ]
- },
- "bytes": 364628,
- "seconds": 745,
- "warnings": [
-  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front."
- ]
+ "hours": 12.924111111111111,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1643,
+ "warnings": []
 }

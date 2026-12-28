@@ -4,7 +4,7 @@ Heard, out of 300 clips by computer-made voices that training never used. Real p
 
 | | STRICT | NORMAL | SENSITIVE |
 |---|---|---|---|
-| quiet room | 99.7% | 99.7% | 100.0% |
-| noise, echo or other voices | 97.7% | 98.3% | 98.7% |
-| Wrong triggers in 10.1 hours of talking | 2 | 4 | 7 |
+| quiet room | 100.0% | 100.0% | 100.0% |
+| noise, echo or other voices | 95.0% | 97.0% | 99.3% |
+| Wrong triggers in 12.9 hours of phone calls (also used to set the limits) | 1 | 4 | 10 |
 

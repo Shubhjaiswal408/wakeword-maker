@@ -4,31 +4,31 @@
  "lang": "en",
  "zip": "HiJoy_WakeWord.zip",
  "limits": [
-  1.4819241166424035,
-  1.4561967253757757,
-  0.2549522966364748
+  1.7809013724490796,
+  -0.4959108680122881,
+  -3.800000000000015
  ],
  "heard": {
   "quiet room": [
-   98.7,
-   98.7,
-   99.3
+   99.3,
+   100.0,
+   100.0
   ],
   "noise, echo or other voices": [
-   98.0,
-   98.0,
-   99.0
+   94.3,
+   97.0,
+   99.7
   ]
  },
  "wrong": [
-  3,
-  4,
-  13
+  1,
+  2,
+  12
  ],
- "hours": 10.073555555555556,
+ "hours": 12.924111111111111,
  "local": null,
- "bytes": 364628,
- "seconds": 548,
+ "bytes": 286400,
+ "seconds": 1069,
  "warnings": [
   "Short words cause more mistakes. Three or more syllables work best."
  ]

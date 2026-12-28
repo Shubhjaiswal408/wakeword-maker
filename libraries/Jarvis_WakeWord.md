@@ -1,12 +1,12 @@
 # jarvis
 
-Heard, out of 300 clips by computer-made voices that training never used. Real people and real rooms can score lower.
+Heard, out of 384 recordings of real people. The TV and the distance were added by computer. Some of these recordings were also used while the tool was built.
 
 | | STRICT | NORMAL | SENSITIVE |
 |---|---|---|---|
-| quiet room | 97.0% | 98.3% | 98.7% |
-| noise, echo or other voices | 91.3% | 95.7% | 97.0% |
-| Wrong triggers in 10.1 hours of talking | 3 | 6 | 14 |
+| quiet room | 96.4% | 98.4% | 98.7% |
+| with a simulated TV | 87.5% | 96.1% | 96.4% |
+| at a simulated 3 m | 83.3% | 94.5% | 96.6% |
+| Wrong triggers in 22.7 hours of talking (the limits were set on it) | 0 | 1 | 7 |
 
-**Note:** Short words cause more mistakes. Three or more syllables work best.
-
+On 28.5 more hours of phone calls that were never used for anything else, it woke up wrongly once at NORMAL.

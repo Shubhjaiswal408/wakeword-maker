@@ -2,34 +2,42 @@
  "phrase": "jarvis",
  "name": "jarvis",
  "lang": "en",
+ "source": "384 recordings of real people",
  "zip": "Jarvis_WakeWord.zip",
  "limits": [
-  2.6968804598072893,
-  1.6381102204650233,
-  0.8769392669637455
+  6.0,
+  3.2,
+  2.2
  ],
  "heard": {
   "quiet room": [
-   97.0,
-   98.3,
+   96.4,
+   98.4,
    98.7
   ],
-  "noise, echo or other voices": [
-   91.3,
-   95.7,
-   97.0
+  "with a simulated TV": [
+   87.5,
+   96.1,
+   96.4
+  ],
+  "at a simulated 3 m": [
+   83.3,
+   94.5,
+   96.6
   ]
  },
  "wrong": [
-  3,
-  6,
-  14
+  0,
+  1,
+  7
  ],
- "hours": 10.073555555555556,
+ "hours": 22.7,
+ "fresh": {
+  "hours": 28.5,
+  "wrong": 1
+ },
  "local": null,
- "bytes": 364628,
- "seconds": 597,
- "warnings": [
-  "Short words cause more mistakes. Three or more syllables work best."
- ]
+ "bytes": 286400,
+ "seconds": 0,
+ "warnings": []
 }

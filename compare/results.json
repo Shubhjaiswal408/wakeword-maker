@@ -1,6 +1,6 @@
 {
  "title": "Waketlist next to WakeNet",
- "lead": "We played the same recordings to Waketlist and to WakeNet, Espressif's own engine. WakeNet makes far fewer mistakes: its 22 English models together woke up wrongly once in 8 hours of phone calls, our 24 words 122 times. In quiet rooms and from 3 metres, Waketlist heard \"Jarvis\" and \"Computer\" more often. With a TV on, the two are close.",
+ "lead": "We played the same recordings to Waketlist and to WakeNet, Espressif's own engine. In 8 hours of phone calls our 24 English words woke up wrongly 17 times, against 122 times before December's new training. WakeNet still makes fewer mistakes: its 22 English models together woke up wrongly once. From real people in a quiet room, Waketlist heard \"Jarvis\", \"Computer\" and \"Alexa\" more often. With a TV on, WakeNet is ahead on \"Alexa\".",
  "hours": 8,
  "people": [
   {
@@ -9,16 +9,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_jarvis_tts",
    "ours": {
-    "quiet": 99.0,
-    "tv10": 97.4,
-    "far": 96.1
+    "quiet": 98.4,
+    "tv10": 96.1,
+    "far": 94.5
    },
    "wakenet": {
     "quiet": 90.4,
     "tv10": 93.5,
     "far": 89.1
    },
-   "ours_wrong": 9,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -27,16 +27,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_computer_tts",
    "ours": {
-    "quiet": 93.9,
-    "tv10": 86.4,
-    "far": 90.0
+    "quiet": 88.6,
+    "tv10": 87.8,
+    "far": 85.9
    },
    "wakenet": {
     "quiet": 81.3,
     "tv10": 84.2,
     "far": 80.8
    },
-   "ours_wrong": 13,
+   "ours_wrong": 1,
    "wakenet_wrong": 0
   },
   {
@@ -45,16 +45,16 @@
    "model": "WakeNet 10",
    "model_name": "wn10_alexa",
    "ours": {
-    "quiet": 99.4,
-    "tv10": 93.0,
-    "far": 96.8
+    "quiet": 98.7,
+    "tv10": 91.4,
+    "far": 93.7
    },
    "wakenet": {
     "quiet": 97.5,
     "tv10": 97.1,
     "far": 93.3
    },
-   "ours_wrong": 5,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -63,16 +63,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_alexa",
    "ours": {
-    "quiet": 99.4,
-    "tv10": 93.0,
-    "far": 96.8
+    "quiet": 98.7,
+    "tv10": 91.4,
+    "far": 93.7
    },
    "wakenet": {
     "quiet": 97.5,
     "tv10": 98.4,
     "far": 97.8
    },
-   "ours_wrong": 5,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   }
  ],
@@ -83,16 +83,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_astrolabe_tts",
    "ours": {
-    "quiet": 97.3,
-    "tv10": 83.0,
-    "far": 92.0
+    "quiet": 100.0,
+    "tv10": 98.2,
+    "far": 92.9
    },
    "wakenet": {
     "quiet": 82.1,
     "tv10": 76.8,
     "far": 78.6
    },
-   "ours_wrong": 0,
+   "ours_wrong": 1,
    "wakenet_wrong": 0
   },
   {
@@ -101,16 +101,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_bluechip_tts2",
    "ours": {
-    "quiet": 73.2,
-    "tv10": 80.4,
-    "far": 89.3
+    "quiet": 75.9,
+    "tv10": 87.5,
+    "far": 88.4
    },
    "wakenet": {
     "quiet": 98.2,
     "tv10": 88.4,
     "far": 94.6
    },
-   "ours_wrong": 1,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -119,16 +119,16 @@
    "model": "WakeNet 10",
    "model_name": "wn10_en_heybuddy",
    "ours": {
-    "quiet": 95.5,
-    "tv10": 85.7,
-    "far": 95.5
+    "quiet": 97.3,
+    "tv10": 89.3,
+    "far": 92.0
    },
    "wakenet": {
     "quiet": 92.9,
     "tv10": 74.1,
     "far": 77.7
    },
-   "ours_wrong": 8,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -137,16 +137,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_heyivy_tts2",
    "ours": {
-    "quiet": 92.9,
-    "tv10": 82.1,
-    "far": 88.4
+    "quiet": 87.5,
+    "tv10": 75.9,
+    "far": 72.3
    },
    "wakenet": {
     "quiet": 94.6,
     "tv10": 83.0,
     "far": 83.9
    },
-   "ours_wrong": 9,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -155,16 +155,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_heykira_tts3",
    "ours": {
-    "quiet": 96.4,
-    "tv10": 85.7,
-    "far": 88.4
+    "quiet": 92.9,
+    "tv10": 91.1,
+    "far": 86.6
    },
    "wakenet": {
     "quiet": 96.4,
     "tv10": 93.8,
     "far": 96.4
    },
-   "ours_wrong": 3,
+   "ours_wrong": 0,
    "wakenet_wrong": 1
   },
   {
@@ -173,16 +173,16 @@
    "model": "WakeNet 10",
    "model_name": "wn10_heynova",
    "ours": {
-    "quiet": 88.4,
-    "tv10": 81.2,
-    "far": 92.9
+    "quiet": 96.4,
+    "tv10": 92.9,
+    "far": 91.1
    },
    "wakenet": {
     "quiet": 100.0,
     "tv10": 96.4,
     "far": 90.2
    },
-   "ours_wrong": 2,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -191,16 +191,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_heyprinter_tts",
    "ours": {
-    "quiet": 98.2,
-    "tv10": 94.6,
-    "far": 99.1
+    "quiet": 97.3,
+    "tv10": 93.8,
+    "far": 95.5
    },
    "wakenet": {
     "quiet": 98.2,
     "tv10": 95.5,
     "far": 96.4
    },
-   "ours_wrong": 14,
+   "ours_wrong": 1,
    "wakenet_wrong": 0
   },
   {
@@ -209,16 +209,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_heywanda_tts",
    "ours": {
-    "quiet": 93.8,
-    "tv10": 78.6,
-    "far": 94.6
+    "quiet": 98.2,
+    "tv10": 89.3,
+    "far": 96.4
    },
    "wakenet": {
     "quiet": 92.9,
     "tv10": 84.8,
     "far": 86.6
    },
-   "ours_wrong": 4,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -227,16 +227,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_heywillow_tts",
    "ours": {
-    "quiet": 96.4,
-    "tv10": 86.6,
-    "far": 98.2
+    "quiet": 95.5,
+    "tv10": 85.7,
+    "far": 86.6
    },
    "wakenet": {
     "quiet": 98.2,
     "tv10": 89.3,
     "far": 90.2
    },
-   "ours_wrong": 3,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -245,16 +245,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_hiandy_tts2",
    "ours": {
-    "quiet": 97.3,
-    "tv10": 80.4,
-    "far": 95.5
+    "quiet": 100.0,
+    "tv10": 93.8,
+    "far": 92.9
    },
    "wakenet": {
     "quiet": 96.4,
     "tv10": 86.6,
     "far": 92.0
    },
-   "ours_wrong": 3,
+   "ours_wrong": 0,
    "wakenet_wrong": 0
   },
   {
@@ -263,16 +263,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_hifairy_tts2",
    "ours": {
-    "quiet": 98.2,
-    "tv10": 93.8,
-    "far": 92.9
+    "quiet": 100.0,
+    "tv10": 95.5,
+    "far": 90.2
    },
    "wakenet": {
     "quiet": 97.3,
     "tv10": 88.4,
     "far": 95.5
    },
-   "ours_wrong": 5,
+   "ours_wrong": 1,
    "wakenet_wrong": 0
   },
   {
@@ -281,9 +281,9 @@
    "model": "WakeNet 9",
    "model_name": "wn9_hijason_tts2",
    "ours": {
-    "quiet": 93.8,
-    "tv10": 83.9,
-    "far": 93.8
+    "quiet": 96.4,
+    "tv10": 94.6,
+    "far": 92.0
    },
    "wakenet": {
     "quiet": 93.8,
@@ -299,16 +299,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_hijolly_tts2",
    "ours": {
-    "quiet": 100.0,
-    "tv10": 91.1,
-    "far": 94.6
+    "quiet": 94.6,
+    "tv10": 92.0,
+    "far": 88.4
    },
    "wakenet": {
     "quiet": 97.3,
     "tv10": 90.2,
     "far": 93.8
    },
-   "ours_wrong": 9,
+   "ours_wrong": 3,
    "wakenet_wrong": 0
   },
   {
@@ -317,16 +317,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_hijoy_tts",
    "ours": {
-    "quiet": 98.2,
-    "tv10": 93.8,
-    "far": 96.4
+    "quiet": 99.1,
+    "tv10": 95.5,
+    "far": 92.9
    },
    "wakenet": {
     "quiet": 98.2,
     "tv10": 92.0,
     "far": 89.3
    },
-   "ours_wrong": 6,
+   "ours_wrong": 3,
    "wakenet_wrong": 0
   },
   {
@@ -335,16 +335,16 @@
    "model": "WakeNet 9",
    "model_name": "wn9_hitelly_tts",
    "ours": {
-    "quiet": 96.4,
-    "tv10": 90.2,
-    "far": 97.3
+    "quiet": 99.1,
+    "tv10": 89.3,
+    "far": 93.8
    },
    "wakenet": {
     "quiet": 100.0,
     "tv10": 96.4,
     "far": 97.3
    },
-   "ours_wrong": 4,
+   "ours_wrong": 1,
    "wakenet_wrong": 0
   },
   {
@@ -353,9 +353,9 @@
    "model": "WakeNet 9",
    "model_name": "wn9_mycroft_tts",
    "ours": {
-    "quiet": 81.2,
-    "tv10": 34.8,
-    "far": 66.1
+    "quiet": 87.5,
+    "tv10": 83.9,
+    "far": 72.3
    },
    "wakenet": {
     "quiet": 92.0,
@@ -371,16 +371,16 @@
    "model": "WakeNet 10",
    "model_name": "wn10_sophia",
    "ours": {
-    "quiet": 83.9,
-    "tv10": 70.5,
-    "far": 83.0
+    "quiet": 89.3,
+    "tv10": 84.8,
+    "far": 61.6
    },
    "wakenet": {
     "quiet": 97.3,
     "tv10": 89.3,
     "far": 82.1
    },
-   "ours_wrong": 6,
+   "ours_wrong": 2,
    "wakenet_wrong": 0
   },
   {
@@ -389,23 +389,24 @@
    "model": "WakeNet 9",
    "model_name": "wn9_sophia_tts",
    "ours": {
-    "quiet": 83.9,
-    "tv10": 70.5,
-    "far": 83.0
+    "quiet": 89.3,
+    "tv10": 84.8,
+    "far": 61.6
    },
    "wakenet": {
     "quiet": 83.0,
     "tv10": 76.8,
     "far": 72.3
    },
-   "ours_wrong": 6,
+   "ours_wrong": 2,
    "wakenet_wrong": 0
   }
  ],
- "voices_note": "WakeNet is ahead in quiet rooms and with a TV on, Waketlist from 3 metres (average of all rows). These recordings are 28 computer voices, each saying the word 4 times. Waketlist was not trained with these voices.",
+ "voices_note": "On average, WakeNet hears slightly more in quiet rooms and from 3 metres, Waketlist hears more with a TV on. Our weakest words are Hey Ivy, Mycroft and Sophia. These recordings are 28 computer voices, each saying the word 4 times. Waketlist was not trained with these voices.",
  "method": [
   "Recordings: \"Jarvis\", \"Computer\" and \"Alexa\" are real people from the public Picovoice benchmark. The TV and the distance of 3 metres were added by computer. No room was real.",
-  "Wrong wake-ups: 8 hours from 30 company phone calls (Earnings-21), chosen before the first test and never used for training. We did look at results on these calls while improving our training, so new recordings may give us a slightly worse result.",
+  "Wrong wake-ups: 8 hours from 30 company phone calls (Earnings-21), chosen before the first test and never used for training. We did look at results on these calls while improving our training and our normal setting, so new recordings may give us a slightly worse result.",
+  "One stricter test, for \"Jarvis\" only: 30 other calls (28.5 hours of Earnings-22) that we had never touched, scored once. Waketlist woke up wrongly once, WakeNet 9 once.",
   "Some of the public recordings were also used while we built the tool, so our side may have a small advantage on the three words above.",
   "Both engines ran at their normal setting: \"Normal\" for Waketlist, the default limit for WakeNet. A stricter setting makes fewer mistakes and hears less.",
   "WakeNet ran in Espressif's ESP32-S3 emulator, from ESP-SR at version 5233ce7, December 2026. We did not use Espressif's noise-cleaning front end, which can improve WakeNet in noisy rooms.",
