@@ -28,7 +28,7 @@ def main():
     Hp,Ep=make(pos,4000 if o.voices>=1000 else 500,1,False,F,ctx,over=.4); Ha,_=make(adv+generic,2400 if o.voices>=1000 else 300,3,True,F,ctx,over=.4); say('training scenes ready')
     names=sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'tr_*.npz')}); negs=[neg(n) for n in names]; real=[(k,b) for k,n in enumerate(names) for w in ([] if other else voices.real_alikes(low)) for a,b in ix.get(n,{}).get(w,[]) if b-a<60]; say(len(real),'places where real people say sound-alikes'); say('shared data loaded:',round(sum(map(len,negs))*.08/3600,1),'hours of other sounds')
     # talking that only sets the limits; for other languages also two hours of that language
-    dev=['test','convtest']+sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'dev22*.npz')}); groups=[([neg(n) for n in dev],(0,.05,.3))]+([([neg('langlim')],(0,.5,1.5))] if other else [])
+    dev=['test','convtest']+sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'dev22*.npz')}); groups=[([neg(n) for n in dev],(.05,.3,1))]+([([neg('langlim')],(.5,1,2))] if other else [])
     fresh=neg('langtest') if other else None; hours=lambda T:sum(map(len,T))*.08/3600; H=sum(hours(T) for T,_ in groups); rooms=(('quiet room',None),('noise, echo or other voices',77)); scenes={}
     for name,au in rooms:                                                   # the test: voices that training never used, in two kinds of rooms
         rng=np.random.default_rng(9); au=Aug(au) if au else None; X=[]
