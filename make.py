@@ -10,7 +10,7 @@ def check_name(p):
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9 ]{2,69}",p): sys.exit('The library name needs at least 3 English letters.')
     return p
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('phrase'); a.add_argument('--steps',type=int,default=800); a.add_argument('--voices',type=int,default=1800); a.add_argument('--lang',default='en',help='language of the word: en, hi, es, ...'); a.add_argument('--name',help='library name in English letters, needed when the word is written in another script'); a.add_argument('--out',default=R+'/out'); a.add_argument('--tries',type=int,default=3); a.add_argument('--workers',type=int,default=os.cpu_count()); o=a.parse_args(); from wwm import languages; other=o.lang!='en'; phrase=languages.check(o.phrase,o.lang) if other else check(o.phrase); name=check_name(o.name or (languages.scripts.library(o.lang,phrase) if other else phrase)); low=phrase.lower(); t0=time.time(); say=lambda *x:print(f'[{time.time()-t0:5.0f}s]',*x,flush=True); os.makedirs(o.out,exist_ok=True)
+    a=argparse.ArgumentParser(); a.add_argument('phrase'); a.add_argument('--steps',type=int,default=800); a.add_argument('--voices',type=int,default=1800); a.add_argument('--lang',default='en',help='language of the word: en, hi, es, ...'); a.add_argument('--name',help='library name in English letters, needed when the word is written in another script'); a.add_argument('--out',default=R+'/out'); a.add_argument('--tries',type=int,default=3); a.add_argument('--workers',type=int,default=os.cpu_count()); o=a.parse_args(); from wwm import languages; other=o.lang!='en'; phrase=languages.check(o.phrase,o.lang) if other else check(o.phrase); libname=check_name(o.name or (languages.scripts.library(o.lang,phrase) if other else phrase)); low=phrase.lower(); t0=time.time(); say=lambda *x:print(f'[{time.time()-t0:5.0f}s]',*x,flush=True); os.makedirs(o.out,exist_ok=True)
     from wwm import voices
     lx=languages.data(o.lang) if other else None; alike=languages.sound_alikes(low,lx['words']) if other else voices.sound_alikes(low); say('sounds similar:',', '.join(dict.fromkeys(alike[:12]))); sp=languages.spellings(low,o.lang) if other else voices.spellings(low)
     pos,adv,test=voices.speak([(sp,o.voices,1,'train'),(alike,900,2,'train'),(sp,600,5,'test')],o.workers,o.lang); say(len(pos),'wake word clips,',len(adv),'sound-alikes,',len(test),'test clips')
@@ -39,9 +39,9 @@ def main():
     tries=[fit(FT(Top(F.enc.bake(low))),Hp,Ep,Ha,negs,o.steps,seed=k,real=real) for k in range(o.tries)]; del negs; tries+=[average(tries)] if len(tries)>1 else []; seen=[]
     for k,t in enumerate(tries):
         r=exam(t); q=float(np.mean([(s[::2]>=th).mean() for s in r[2].values() for th in r[1][:2]])); seen.append((q,k,r)); say('try',k+1 if k<o.tries else 'average',f'{q*100:.1f}%',[round(x,2) for x in r[1]])
-    q,k,(ln,lim,S)=max(seen,key=lambda x:x[0]); m=tries[k]; best=m.export(Top(F.enc.bake(low))).eval(); torch.save(best.state_dict(),f'{o.out}/{name.lower().replace(" ","_")}.pt'); say('trained')
+    q,k,(ln,lim,S)=max(seen,key=lambda x:x[0]); m=tries[k]; best=m.export(Top(F.enc.bake(low))).eval(); torch.save(best.state_dict(),f'{o.out}/{libname.lower().replace(" ","_")}.pt'); say('trained')
     res={n:[round(float((s[1::2]>=t).mean()*100),1) for t in lim] for n,s in S.items()}
-    f=f'{o.out}/ww_model.h'; size=export_c.export(F,best,f,dict(note=f'Wake word: {name}'))
+    f=f'{o.out}/ww_model.h'; size=export_c.export(F,best,f,dict(note=f'Wake word: {libname}'))
     # the C++ in the library must give the same scores as the trained model
     b=f'{o.out}/check'; subprocess.check_call(['g++','-O2','-I',R+'/engine','-I',o.out,R+'/engine/ww_engine.cpp',R+'/tools/score.cpp','-o',b]); x=np.concatenate([np.concatenate([np.zeros(8000,'int16'),c]) for c in test[:60]]+[fl[:SR*60]]); x=x[:len(x)//FRAME*FRAME]; x.tofile(b+'.pcm'); subprocess.check_call([b,b+'.pcm',b+'.f32']); c=np.fromfile(b+'.f32','float32')
     with torch.no_grad(): d=best(F.lower(torch.from_numpy(x.astype('float32')/32767)[None]))[0].numpy()
@@ -49,9 +49,9 @@ def main():
     fa=[events(ln,t) for t in lim]; more=''; local=None
     if other: l=stream(m,fresh); fb=[events(l,t) for t in lim]; local=dict(hours=round(len(fresh)*.08/3600,2),wrong=fb); more=f'\n| Wrong triggers in {len(fresh)*.08/3600:.1f} hours of {languages.NAME[o.lang]} talking, not used for anything else | '+' | '.join(map(str,fb))+' |'
     rows='\n'.join(f'| {n} | '+' | '.join(f'{v}%' for v in r)+' |' for n,r in res.items()); rep=f'Heard, out of {len(test)//2} clips by computer-made voices that training never used. Real people and real rooms can score lower.\n\n| | STRICT | NORMAL | SENSITIVE |\n|---|---|---|---|\n{rows}\n| Wrong triggers in {H:.1f} hours of talking | '+' | '.join(map(str,fa))+' |'+more
-    z,c=pack.pack(name,f,lim,rep,o.out,phrase); os.remove(f); warn=[]
+    z,c=pack.pack(libname,f,lim,rep,o.out,phrase); os.remove(f); warn=[]
     if res['quiet room'][1]<90: warn.append('This word is hard to hear reliably. Try a longer one, or put "hey" in front.')
     if not other and len(re.sub('[^aeiouy]+',' ',low).split())<3: warn.append('Short words cause more mistakes. Three or more syllables work best.')
-    json.dump(dict(phrase=phrase,name=name,lang=o.lang,zip=os.path.basename(z),limits=lim,heard=res,wrong=fa,hours=H,local=local,bytes=size,seconds=round(time.time()-t0),warnings=warn),open(f'{o.out}/report.json','w'),indent=1)
+    json.dump(dict(phrase=phrase,name=libname,lang=o.lang,zip=os.path.basename(z),limits=lim,heard=res,wrong=fa,hours=H,local=local,bytes=size,seconds=round(time.time()-t0),warnings=warn),open(f'{o.out}/report.json','w'),indent=1)
     open(f'{o.out}/report.md','w').write(f'# {phrase}\n\n{rep}\n\n'+''.join(f'**Note:** {w}\n\n' for w in warn)); say('done:',z); print(rep); [print('NOTE:',w) for w in warn]
 if __name__=='__main__': main()
