@@ -1,5 +1,5 @@
 """Runs on GitHub: turns a "Wake word: ..." request (an issue) into a library, and reports progress in one comment.
-python request.py check | build | publish | failed"""
+python request.py check | build | publish | failed | index"""
 import json, os, re, subprocess, sys, datetime
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [R, R + '/tools']
@@ -63,17 +63,24 @@ def build():
             if k in l and l.startswith('['): update(s, f'**{w}**: {t}')
     if p.wait(): sys.exit('make.py failed')
 
+def index():
+    """the list of finished words that the website reads"""
+    d = f'{R}/libraries'; have = set(os.listdir(d))
+    json.dump([f for f in sorted(have) if f.endswith(('.zip', '.wasm'))], open(d + '/index.json', 'w'), indent=0)
+
 def publish():
-    n = os.environ['NAME']; d = f'{R}/libraries'; os.makedirs(d, exist_ok=True); git = lambda *a: subprocess.run(['git', '-C', R, *a], check=True)
-    for s, t in ((f'{n}.zip', f'{n}.zip'), ('report.md', f'{n}.md'), ('report.json', f'{n}.json')): subprocess.run(['cp', f'{R}/out/{s}', f'{d}/{t}'], check=True)
-    if os.path.exists(f'{R}/out/{n}.wasm'): subprocess.run(['cp', f'{R}/out/{n}.wasm', d], check=True)
-    git('config', 'user.name', 'github-actions[bot]'); git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'); git('add', 'libraries')
-    if subprocess.run(['git', '-C', R, 'diff', '--cached', '--quiet']).returncode: git('commit', '-m', f'Library for {n}')
-    for i in range(5):                                    # other words may be saved at the same moment
-        try: git('pull', '--rebase', 'origin', 'main'); git('push', 'origin', 'HEAD:main'); break
-        except subprocess.CalledProcessError:
-            if i == 4: raise
+    n = os.environ['NAME']; d = f'{R}/libraries'; git = lambda *a: subprocess.run(['git', '-C', R, *a], check=True)
+    git('config', 'user.name', 'github-actions[bot]'); git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
+    for i in range(5):                                    # other words may be saved at the same moment, so start from the newest list each time
+        git('fetch', 'origin', 'main'); git('reset', '--hard', 'origin/main'); os.makedirs(d, exist_ok=True)
+        for s, t in ((f'{n}.zip', f'{n}.zip'), ('report.md', f'{n}.md'), ('report.json', f'{n}.json')): subprocess.run(['cp', f'{R}/out/{s}', f'{d}/{t}'], check=True)
+        if os.path.exists(f'{R}/out/{n}.wasm'): subprocess.run(['cp', f'{R}/out/{n}.wasm', d], check=True)
+        index(); git('add', 'libraries')
+        if not subprocess.run(['git', '-C', R, 'diff', '--cached', '--quiet']).returncode: break
+        git('commit', '-m', f'Library for {n}')
+        if not subprocess.run(['git', '-C', R, 'push', 'origin', 'HEAD:main']).returncode: break
+        if i == 4: sys.exit('could not save the library')
     say('done', f'"{os.environ["WORD"]}" is ready.\n\n' + done_text(n) + open(f'{d}/{n}.md').read() + f'\n\n[Open it on the website]({SITE}?word={os.environ["WORD"].replace(" ", "+")})'); close(True)
 
 def failed(): say('failed', 'Something went wrong while making this word. It is not your fault, the log is in the Actions tab.')
-if __name__ == '__main__': {'check': check, 'build': build, 'publish': publish, 'failed': failed}[sys.argv[1]]()
+if __name__ == '__main__': {'check': check, 'build': build, 'publish': publish, 'failed': failed, 'index': index}[sys.argv[1]]()

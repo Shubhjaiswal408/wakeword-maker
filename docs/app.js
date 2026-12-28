@@ -113,7 +113,7 @@ async function poll() {
     const c = (await get(`${API}issues/${job.number}/comments?per_page=100`)).filter(x => x.user.type === 'Bot' && x.body.startsWith('<!-- ww ')).pop(); if (job !== mine) return;
     if (!c) { drawWork('start', 0); return next(30); }
     const s = JSON.parse(c.body.slice(8, c.body.indexOf(' -->')));
-    if (s.stage === 'done') { const w = job.word; job = null; store.set(null); ready.set(libName(w), plain(w)); await loadList(); return showReady(libName(w), w); }
+    if (s.stage === 'done') { const w = job.word; job = null; store.set(null); ready.set(libName(w), plain(w)); web.add(libName(w)); await loadList(); return showReady(libName(w), w); }
     if (s.stage === 'refused' || s.stage === 'failed') { drawStop(s.stage === 'failed' ? 'That did not work' : 'This request was not started', c.body.slice(c.body.indexOf('-->') + 3).trim()); store.set(null); return; }
     drawWork(s.stage, s.pct); next(75);
   } catch (e) {
@@ -153,8 +153,8 @@ function drawList(all) {
 $('find').addEventListener('input', () => drawList());
 async function loadList() {
   try {
-    for (const f of await get(API + 'contents/libraries')) {
-      const m = f.name.match(/^(\w+)_WakeWord\.(zip|wasm)$/); if (!m) continue;
+    for (const f of await get(RAW + 'index.json')) {
+      const m = f.match(/^(\w+)_WakeWord\.(zip|wasm)$/); if (!m) continue;
       if (m[2] === 'wasm') web.add(m[1] + '_WakeWord'); else if (!ready.has(m[1] + '_WakeWord')) ready.set(m[1] + '_WakeWord', m[1].replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase());
     }
     listed = true;
