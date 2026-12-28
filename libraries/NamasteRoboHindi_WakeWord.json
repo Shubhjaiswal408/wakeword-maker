@@ -1,0 +1,42 @@
+{
+ "phrase": "\u0928\u092e\u0938\u094d\u0924\u0947 \u0930\u094b\u092c\u094b",
+ "name": "namaste robo hindi",
+ "lang": "hi",
+ "zip": "NamasteRoboHindi_WakeWord.zip",
+ "limits": [
+  2.9731169939441315,
+  2.1023749113101076,
+  1.1667736172785226
+ ],
+ "heard": {
+  "quiet room": [
+   86.3,
+   89.7,
+   93.3
+  ],
+  "noise, echo or other voices": [
+   82.3,
+   87.0,
+   90.0
+  ]
+ },
+ "wrong": [
+  3,
+  5,
+  12
+ ],
+ "hours": 11.075666666666667,
+ "local": {
+  "hours": 1.05,
+  "wrong": [
+   0,
+   2,
+   2
+  ]
+ },
+ "bytes": 364628,
+ "seconds": 745,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front."
+ ]
+}
