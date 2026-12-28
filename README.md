@@ -6,7 +6,7 @@ Type a word, get an Arduino library that hears it offline on an ESP32-S3.
 
 1. Open **Actions > Make a wake word > Run workflow**.
 2. Type the word, for example `hey nova`, and press **Run workflow**.
-3. When it is done, open the run and download **arduino-library**. It holds the library ZIP and a test report.
+3. After about 15 minutes the library ZIP and its test report are in the `libraries` folder.
 
 ## Make one on your own computer (Linux, Python 3.12, g++)
 

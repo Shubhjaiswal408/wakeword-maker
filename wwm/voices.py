@@ -59,3 +59,6 @@ def sound_alikes(phrase):
     parts=[' '.join(ws[:k]) for k in range(1,len(ws))]+[' '.join(ws[k:]) for k in range(1,len(ws))]
     return out+parts*max(1,len(out)//(4*len(parts)))                       # only half of the phrase
 def spellings(phrase): W=' '.join(w.capitalize() for w in phrase.split()); return [phrase.lower(),W+'.',W+'!',W+'?',W+',']
+def real_alikes(phrase):
+    """single words to look up in the shared speech: sounds close to a word of the phrase, and for a phrase its own words said alone"""
+    ws=phrase.lower().split(); return sorted({x for w in ws for x in near(w,least=.6 if len(ws)==1 else .95)}|(set(ws) if len(ws)>1 else set()))

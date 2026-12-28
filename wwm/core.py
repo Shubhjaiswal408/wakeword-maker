@@ -11,9 +11,9 @@ def opus(name):
     fs=sorted(glob.glob(f'{BASE}{name}_*.opus'),key=lambda f:int(f.rsplit('_',1)[1][:-5])); assert fs,f'{name} is missing in {BASE}'
     return np.concatenate([sf.read(f,dtype='int16')[0] for f in fs])
 def feats(name):
-    mx=np.load(BASE+'feat_scale.npy')/255; fs=sorted(glob.glob(f'{BASE}{name}_*.npz'),key=lambda f:int(f.rsplit('_',1)[1][:-4])); assert fs,f'{name} is missing in {BASE}'
+    mx=np.load(BASE+'feat_scale.npy'); fs=sorted(glob.glob(f'{BASE}{name}_*.npz'),key=lambda f:int(f.rsplit('_',1)[1][:-4])); assert fs,f'{name} is missing in {BASE}'
     out=[]
-    for f in fs: q=np.load(f)['arr_0']; h=np.empty(q.shape,'float16'); [h.__setitem__(slice(a,a+20000),q[a:a+20000]*mx) for a in range(0,len(q),20000)]; out.append(h)
+    for f in fs: q=np.load(f)['arr_0']; h=np.empty(q.shape,'float16'); [h.__setitem__(slice(a,a+20000),np.square(q[a:a+20000].astype('float32')/255)*mx) for a in range(0,len(q),20000)]; out.append(h)
     return np.concatenate(out)
 def _mulaw(x):                                          # telephone quality
     T=x.shape[1]; X=torch.fft.rfft(x); X[:,X.shape[1]//2:]=0; y=torch.fft.irfft(X,T); mu=255.; q=torch.sign(y)*torch.log1p(mu*y.abs().clamp(max=1))/np.log1p(mu); q=torch.round((q+1)/2*mu)/mu*2-1; return torch.sign(q)*((1+mu)**q.abs()-1)/mu
@@ -25,6 +25,10 @@ class Aug:                                              # rooms, noise, other ta
         if _noise is None: _noise=opus('noise').astype('float32')/32767
         s.noise=A.GpuNoise(_noise,'cpu'); s.r=torch.from_numpy(np.load(BASE+'rir.npy').astype('float32')); s.cfg=A.robust_aug(snr_db=(-3.,28.),p_quiet=.12); s.g=torch.Generator().manual_seed(seed); torch.manual_seed(seed)
     def __call__(s,b): return A.augment(b,s.cfg,s.noise,s.r,babble=torch.roll(b,1,0) if len(b)>1 else None,gen=s.g,noise_only=None)[0]
+def squeeze(h):                                         # the same rounding as the packed data, so training cannot tell them apart
+    mx=np.load(BASE+'feat_scale.npy'); o=np.empty(h.shape,'float16')
+    for a in range(0,len(h),4000): o[a:a+4000]=np.square(np.round(np.sqrt(np.clip(np.asarray(h[a:a+4000],'float32')/mx,0,1))*255)/255)*mx
+    return o
 class Fast:
     """Sound -> features of the shared lower half, (time in 80 ms steps, 80, 5)"""
     def __init__(s):

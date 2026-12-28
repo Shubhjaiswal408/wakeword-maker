@@ -21,9 +21,9 @@ def main():
     F=Fast(); fl=opus('ctx'); ctx=lambda rng,L:(lambda a:fl[a:a+L].astype('float32')/32767)(int(rng.integers(0,len(fl)-L)))
     gen=opus('generic'); go=np.load(BASE+'generic_off.npy'); generic=[gen[go[i]:go[i+1]] for i in range(len(go)-1)]
     Hp,Ep=make(pos,4000 if o.voices>=1000 else 500,1,False,F,ctx); Ha,_=make(adv+generic,2400 if o.voices>=1000 else 300,3,True,F,ctx); say('training scenes ready')
-    names=sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'tr_*.npz')}); negs=[neg(n) for n in names]; say('shared data loaded:',round(sum(map(len,negs))*.08/3600,1),'hours of other sounds')
-    top=Top(F.enc.bake(low)); m=fit(FT(top),Hp,Ep,Ha,negs,o.steps); best=m.export(top).eval(); del negs; torch.save(best.state_dict(),f'{o.out}/{low.replace(" ","_")}.pt'); say('trained')
-    ln=stream(m,neg('test')); H=len(ln)*.08/3600; lim=[limit(ln,H,r) for r in(.15,.5,1.5)]
+    names=sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'tr_*.npz')}); negs=[neg(n) for n in names]; real=[(k,b) for k,n in enumerate(names) for w in voices.real_alikes(low) for a,b in ix.get(n,{}).get(w,[]) if b-a<60]; say(len(real),'places where real people say sound-alikes'); say('shared data loaded:',round(sum(map(len,negs))*.08/3600,1),'hours of other sounds')
+    top=Top(F.enc.bake(low)); m=fit(FT(top),Hp,Ep,Ha,negs,o.steps,real=real); best=m.export(top).eval(); del negs; torch.save(best.state_dict(),f'{o.out}/{low.replace(" ","_")}.pt'); say('trained')
+    ln=stream(m,neg('test')); H=len(ln)*.08/3600; lim=[limit(ln,H,r) for r in(.3,.6,1.5)]
     res={}; rng=np.random.default_rng(9)
     for name,au in(('quiet room',None),('noise, echo or other voices',Aug(77))):
         X=[]

@@ -6,9 +6,11 @@ on:
         description: "Wake word, for example: hey nova"
         required: true
   push:
+    branches: [main]
     paths: [word.txt]
 permissions:
-  contents: read
+  contents: write
+concurrency: make-word
 jobs:
   make:
     runs-on: ubuntu-24.04
@@ -29,6 +31,12 @@ jobs:
           [ -n "$WORD" ] || WORD="$(head -n 1 word.txt)"
           python make.py "$WORD"
           cat out/report.md >> "$GITHUB_STEP_SUMMARY"
-          mkdir result && cp out/*.zip out/report.md result/
-      - uses: actions/upload-artifact@v4
-        with: { name: arduino-library, path: result }
+      - name: Save it in the libraries folder
+        run: |
+          Z=$(basename out/*.zip .zip); mkdir -p libraries
+          cp "out/$Z.zip" libraries/ && cp out/report.md "libraries/$Z.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add libraries; git diff --cached --quiet || git commit -m "Library for $Z"
+          git pull --rebase && git push
+          echo "Download: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/raw/main/libraries/$Z.zip" >> "$GITHUB_STEP_SUMMARY"
