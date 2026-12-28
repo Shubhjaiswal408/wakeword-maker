@@ -1,5 +1,8 @@
 name: Compare with WakeNet
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      only: { description: "Test both, or only our libraries", type: choice, options: [both, ours], default: both }
 permissions:
   contents: write
 jobs:
@@ -20,7 +23,8 @@ jobs:
           git fetch -q --depth 1 --filter=blob:none origin 5233ce752c3f8391c7f0f87349402a5f4e82bbfc && git checkout -q FETCH_HEAD && cd ..
           curl -fsSL -o q.tar.xz https://github.com/espressif/qemu/releases/download/esp-develop-9.2.2-20260417/qemu-xtensa-softmmu-esp_develop_9.2.2_20260417-x86_64-linux-gnu.tar.xz
           echo "0eecb2a34a5586c0e59110f77b9343b7b336e82fdb0e1a30e1dc1bab8a547e35  q.tar.xz" | sha256sum -c && tar xf q.tar.xz
-      - run: python3 compare/run.py ${{ matrix.n }} sr qemu/bin/qemu-system-xtensa call_${{ matrix.n }}.json
+      - env: { ONLY: "${{ inputs.only }}" }
+        run: python3 compare/run.py ${{ matrix.n }} sr qemu/bin/qemu-system-xtensa call_${{ matrix.n }}.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: { name: "call_${{ matrix.n }}", path: "call_${{ matrix.n }}.json" }
   save:
@@ -29,12 +33,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { ref: main }
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: { path: got, merge-multiple: true }
       - run: |
           python3 - <<'P'
           import glob, json
           r = sorted((json.load(open(f)) for f in glob.glob('got/*.json')), key=lambda x: x['call'])
+          old = {x['call']: x for x in json.load(open('compare/talking.json'))}
+          for x in r: x['wakenet'] = x['wakenet'] or old[x['call']]['wakenet']
+          assert len(r) == 30, len(r)
           json.dump(r, open('compare/talking.json', 'w'), indent=0)
           print(len(r), 'calls', sum(x['seconds'] for x in r) / 3600, 'hours')
           P

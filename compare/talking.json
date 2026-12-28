@@ -1205,6 +1205,35 @@
 }
 },
 {
+"call": "4366302",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {}
+},
+{
 "call": "4366522",
 "seconds": 960.0,
 "wakenet": {

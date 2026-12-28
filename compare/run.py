@@ -128,6 +128,7 @@ if __name__ == '__main__':
     nine = ['wn9_' + m for m in WN9]
     groups = [[m] for m in ('wn10_' + m for m in WN10)] + [nine[i:i + 6] for i in range(0, len(nine), 6)]
     res = {'call': call, 'seconds': len(x) / RATE, 'wakenet': {}, 'ours': {}}
+    if os.environ.get('ONLY') == 'ours': groups = []           # new libraries, same WakeNet: its results stay
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         w = ex.map(wakenet, [(g, segments, sr, qemu, f'cmp{n}_{i}') for i, g in enumerate(groups)])
         o = ex.map(lambda p: ours(p, segments), sorted(glob.glob(HERE + '/../libraries/*_WakeWord.zip')))
