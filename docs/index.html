@@ -12,16 +12,18 @@
 <meta property="og:image" content="https://shubhjaiswal408.github.io/wakeword-maker/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#171b45">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='%231d2230'/%3E%3Crect x='7' y='9' width='18' height='16' rx='3' fill='%23cfd6e2'/%3E%3Ccircle cx='12.5' cy='16' r='2' fill='%231d2230'/%3E%3Ccircle cx='19.5' cy='16' r='2' fill='%231d2230'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://raw.githubusercontent.com https://wakeword-helper.jaiswalshubh408.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://shubhjaiswal408.github.io/wakeword-maker/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-sky="night" data-mood="asleep">
 <header class="top">
-  <a class="brand" href="./">Waketlist</a>
-  <nav><a href="#try">Try it</a><a href="#ready">Ready words</a><a href="#board">Your board</a><a id="repo" href="#">GitHub</a></nav>
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Waketlist</a>
+  <nav><a href="#try">Try it</a><a href="#compare">Test results</a><a href="#ready">Ready words</a><a href="#board">Your board</a><a id="repo" href="#">GitHub</a></nav>
 </header>
 
 <main>
@@ -90,6 +92,9 @@
   </div>
 </section>
 
+<!-- compare -->
+<!-- /compare -->
+
 <section id="ready" class="block">
   <h2>Ready words</h2>
   <p>Somebody already made these. Try one or download it now.</p>
@@ -112,14 +117,26 @@
   <div class="cols">
     <div>
       <p>You need an ESP32-S3 and an INMP441 microphone. Solder the microphone's pins, loose ones are the usual reason for silence.</p>
-      <table>
-        <thead><tr><th>Microphone</th><th>ESP32-S3</th></tr></thead>
-        <tbody><tr><td>VDD</td><td>3V3</td></tr><tr><td>GND and L/R</td><td>GND</td></tr><tr><td>SCK</td><td>GPIO 4</td></tr><tr><td>WS</td><td>GPIO 5</td></tr><tr><td>SD</td><td>GPIO 6</td></tr></tbody>
-      </table>
+      <svg class="wires" viewBox="0 0 400 290" role="img" aria-label="Wiring. Microphone VDD to 3V3, GND and L/R to GND, SCK to GPIO 4, WS to GPIO 5, SD to GPIO 6.">
+        <rect x="8" y="14" width="112" height="250" rx="16" class="micb"/><circle cx="34" cy="139" r="11" class="hole"/>
+        <rect x="276" y="14" width="116" height="250" rx="12" class="espb"/>
+        <g class="wire"><path d="M126 44H270" stroke="#ff6f59"/><path d="M126 82H270" stroke="#9aa3c4"/><path d="M126 120h34q8 0 8-8V82" stroke="#9aa3c4"/><circle cx="168" cy="82" r="5" fill="#9aa3c4" stroke="none"/><path d="M126 158H270" stroke="#ffc94d"/><path d="M126 196H270" stroke="#7cc8f8"/><path d="M126 234H270" stroke="#6fd39a"/></g><g class="pinname"><rect x="112" y="38" width="14" height="12" rx="2" class="pin"/><text x="102" y="49" text-anchor="end">VDD</text><rect x="270" y="38" width="14" height="12" rx="2" class="pin"/><text x="294" y="49">3V3</text><rect x="112" y="76" width="14" height="12" rx="2" class="pin"/><text x="102" y="87" text-anchor="end">GND</text><rect x="270" y="76" width="14" height="12" rx="2" class="pin"/><text x="294" y="87">GND</text><rect x="112" y="114" width="14" height="12" rx="2" class="pin"/><text x="102" y="125" text-anchor="end">L/R</text><rect x="112" y="152" width="14" height="12" rx="2" class="pin"/><text x="102" y="163" text-anchor="end">SCK</text><rect x="270" y="152" width="14" height="12" rx="2" class="pin"/><text x="294" y="163">GPIO 4</text><rect x="112" y="190" width="14" height="12" rx="2" class="pin"/><text x="102" y="201" text-anchor="end">WS</text><rect x="270" y="190" width="14" height="12" rx="2" class="pin"/><text x="294" y="201">GPIO 5</text><rect x="112" y="228" width="14" height="12" rx="2" class="pin"/><text x="102" y="239" text-anchor="end">SD</text><rect x="270" y="228" width="14" height="12" rx="2" class="pin"/><text x="294" y="239">GPIO 6</text></g>
+        <text x="64" y="284" class="cap" text-anchor="middle">INMP441</text><text x="334" y="284" class="cap" text-anchor="middle">ESP32-S3</text>
+      </svg>
       <p id="how"></p>
     </div>
     <div class="code"><div class="codetop"><div class="seg" id="tool" role="radiogroup" aria-label="Your tool"></div><button type="button" id="copy">Copy</button></div><pre><code id="code"></code></pre></div>
   </div>
+</section>
+
+<section class="block safe" id="privacy">
+  <h2>What this site knows about you</h2>
+  <ul>
+    <li><b>Your voice never leaves your device.</b> The microphone test runs inside your browser. No sound is recorded or sent.</li>
+    <li><b>No account, no cookies, no tracking.</b> There are no ads and no visitor counters on this page.</li>
+    <li><b>The word is public, you are not.</b> A new word appears on GitHub with its result. Your address is only turned into a one-day code that limits how many words one visitor can make.</li>
+    <li><b>You can read all of it.</b> The website, the training and the library are open source, and the finished library needs no internet.</li>
+  </ul>
 </section>
 
 <section class="block notes">

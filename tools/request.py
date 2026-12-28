@@ -5,7 +5,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [R, R + '/tools']
 REPO = os.environ.get('GITHUB_REPOSITORY', ''); NUM = os.environ.get('ISSUE', ''); AUTHOR = os.environ.get('AUTHOR', '')
 OWNER = REPO.split('/')[0]; SITE = f"https://{OWNER.lower()}.github.io/{REPO.split('/')[-1]}/"
-PER_DAY = 4
+PER_DAY = 4; ALL_DAY = 60                 # new words in 24 hours: one person, everybody together
 STATE = '/tmp/ww_comment'
 
 def api(path, method='GET', **body):
@@ -20,7 +20,7 @@ def say(stage, text, pct=None):
     """one comment that is edited as the work goes on; the website reads the hidden first line"""
     if not NUM: print(stage, text); return
     b = f'<!-- ww {json.dumps(dict(stage=stage, pct=pct))} -->\n{text}'
-    if os.path.exists(STATE): api('issues/comments/' + open(STATE).read(), 'PATCH', body=b)
+    if os.path.exists(STATE) or os.environ.get('COMMENT'): api('issues/comments/' + (os.environ.get('COMMENT') or open(STATE).read()), 'PATCH', body=b)
     else: open(STATE, 'w').write(str(api(f'issues/{NUM}/comments', 'POST', body=b)['id']))
 
 def close(done): 
@@ -45,12 +45,15 @@ def check():
         say('done', f'"{w}" is already made.\n\n' + done_text(name)); close(True); return output('go', 'no')
     if NUM and AUTHOR != OWNER:
         since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        if sum('pull_request' not in i and i['created_at'] >= since and i['title'].lower().startswith('wake word:') for i in api(f'issues?state=all&since={since}&per_page=100')) > ALL_DAY:
+            say('refused', 'Many people made words today, so the free computers are fully booked. Please try again tomorrow.'); close(False); return output('go', 'no')
         mine = [i for i in api(f'issues?creator={AUTHOR}&state=all&since={since}&per_page=100') if 'pull_request' not in i and i['created_at'] >= since]
         if len(mine) > PER_DAY:
             say('refused', f'You can make {PER_DAY} new words a day. Please try again tomorrow.'); close(False); return output('go', 'no')
     say('start', f'Making **{w}**. This takes about 15 minutes. You can close this page, the link will appear here.'); output('go', 'yes'); output('word', w); output('name', name)
 
 def build():
+    if os.path.exists(STATE): output('comment', open(STATE).read())        # the second job goes on in the same comment
     w = os.environ['WORD']; p = subprocess.Popen([sys.executable, '-u', R + '/make.py', w], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={k: v for k, v in os.environ.items() if k != 'GH_TOKEN'})
     marks = [('sounds similar', 'voices', 'Computer voices are saying the word.'), ('wake word clips', 'mix', 'Mixing the voices with rooms, noise and other people talking.'), ('shared data loaded', 'train', 'Training on the voices and 16 hours of other sounds.'), ('trained', 'test', 'Testing with voices it has never heard.')]
     def update(*a):

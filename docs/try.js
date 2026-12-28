@@ -1,7 +1,7 @@
 'use strict';
 /* The library's own engine, compiled for the browser, listening through the visitor's microphone. Nothing is sent anywhere. */
 const STEP = 1280, RATE = 16000, SHOWN = 90, LOW = -9, HIGH = 10;
-const TAP = URL.createObjectURL(new Blob([`registerProcessor('tap', class extends AudioWorkletProcessor { process(i) { if (i[0][0]) this.port.postMessage(i[0][0].slice()); return true; } })`], { type: 'text/javascript' }));
+const TAP = 'tap.js';
 const engines = new Map(), canvas = $('trace'), pen = canvas.getContext('2d');
 let live = null, turn = 0, scores = [], marks = [], hits = 0;
 

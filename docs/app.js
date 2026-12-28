@@ -120,7 +120,7 @@ async function poll() {
       if (!hit) { if (Date.now() - job.sent > 864e5) return cancel(); drawWait(); return next(Date.now() - job.sent < 180000 ? 15 : 90); }
       job.number = hit.number; job.sent = Date.parse(hit.created_at); store.set(job);
     }
-    const c = (await get(`${API}issues/${job.number}/comments?per_page=100`)).filter(x => x.user.type === 'Bot' && x.body.startsWith('<!-- ww ')).pop(); if (job !== mine) return;
+    const c = (await get(`${API}issues/${job.number}/comments?per_page=100`)).filter(x => x.user.login === 'github-actions[bot]' && x.body.startsWith('<!-- ww ')).pop(); if (job !== mine) return;
     if (!c) { drawWork('start', 0); return next(30); }
     const s = JSON.parse(c.body.slice(8, c.body.indexOf(' -->')));
     if (s.stage === 'done') { const w = job.word; job = null; store.set(null); ready.set(libName(w), plain(w)); web.add(libName(w)); await loadList(); return showReady(libName(w), w); }
