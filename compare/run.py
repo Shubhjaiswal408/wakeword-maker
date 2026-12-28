@@ -120,18 +120,21 @@ def once(hits):
 
 if __name__ == '__main__':
     n, sr, qemu, out = int(sys.argv[1]), *sys.argv[2:5]
-    call = open(HERE + '/calls.txt').read().split()[n]
-    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', '300', '-t', os.environ.get('SECONDS_OF_CALL', '960'), '-i',
-                                   os.environ.get('CORPUS', CORPUS) + call + '.mp3', '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-'])
+    fresh = os.environ.get('SET') == '22'                       # the 30 untouched calls of Earnings-22, minutes 5 to 25, scored only once at the end
+    call = json.load(open(HERE + '/calls22.json'))['final'][n] if fresh else open(HERE + '/calls.txt').read().split()[n]
+    corpus = 'https://media.githubusercontent.com/media/revdotcom/speech-datasets/main/earnings22/media/' if fresh else CORPUS
+    words = [w for w in os.environ.get('WORDS', '').split(',') if w]     # e.g. "jarvis": only these words
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', '300', '-t', os.environ.get('SECONDS_OF_CALL', '1200' if fresh else '960'), '-i',
+                                   os.environ.get('CORPUS', corpus) + call + '.mp3', '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-'])
     x = np.frombuffer(raw, '<i2')
     segments = [x[i:i + 480 * RATE] for i in range(0, len(x), 480 * RATE)]
-    nine = ['wn9_' + m for m in WN9]
-    groups = [[m] for m in ('wn10_' + m for m in WN10)] + [nine[i:i + 6] for i in range(0, len(nine), 6)]
+    nine, ten = ['wn9_' + m for m in WN9 if not words or m.split('_')[0] in words], ['wn10_' + m for m in WN10 if not words or m.split('_')[-1] in words]
+    groups = [[m] for m in ten] + [nine[i:i + 6] for i in range(0, len(nine), 6)]
     res = {'call': call, 'seconds': len(x) / RATE, 'wakenet': {}, 'ours': {}}
     if os.environ.get('ONLY') == 'ours': groups = []           # new libraries, same WakeNet: its results stay
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         w = ex.map(wakenet, [(g, segments, sr, qemu, f'cmp{n}_{i}') for i, g in enumerate(groups)])
-        o = ex.map(lambda p: ours(p, segments), sorted(glob.glob(HERE + '/../libraries/*_WakeWord.zip')))
+        o = ex.map(lambda p: ours(p, segments), sorted(glob.glob(os.environ.get('LIBS', HERE + '/../libraries') + '/*_WakeWord.zip')))
         for hits, took in w:
             print(took, 's', {m: len(once(h)) for m, h in hits.items()}, flush=True)
             res['wakenet'].update({m: once(h) for m, h in hits.items()})
