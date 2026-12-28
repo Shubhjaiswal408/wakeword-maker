@@ -10,7 +10,7 @@ Without the website: open a new issue with the title `Wake word: hey nova`. The 
 
 The website can also run a finished word in the browser, through the visitor's microphone. `tools/web.py` compiles the library's own engine for that (`libraries/*.wasm`).
 
-`helper/` is an optional small Cloudflare Worker. It lets visitors make a word without a GitHub account. Its address goes into `HELPER` in `docs/app.js`, and its GitHub token is stored only in Cloudflare.
+`helper/` is a small Cloudflare Worker (free plan). It lets visitors make a word without a GitHub account. Its address goes into `HELPER` in `docs/app.js`, and its GitHub token is stored only in Cloudflare.
 
 ## Make one on your own computer (Linux, Python 3.12, g++)
 

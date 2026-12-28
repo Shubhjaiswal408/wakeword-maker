@@ -1,6 +1,6 @@
 'use strict';
 const REPO = 'Shubhjaiswal408/wakeword-maker';
-const HELPER = '';   // address of helper/worker.js; empty = visitors send the request with their own GitHub account
+const HELPER = 'https://wakeword-helper.jaiswalshubh408.workers.dev';   // helper/worker.js; empty = visitors send the request with their own GitHub account
 const API = `https://api.github.com/repos/${REPO}/`, RAW = `https://raw.githubusercontent.com/${REPO}/main/libraries/`;
 const STAGES = [['start', 'Getting a computer ready'], ['voices', 'Hundreds of voices say it'], ['mix', 'Adding rooms, noise and chatter'], ['train', 'Learning your word'], ['test', 'Taking the test']];
 const COMMON = new Set('hello hey okay yes no stop start music alarm light lights computer phone open close the and what time today please thanks'.split(' '));
