@@ -15,6 +15,8 @@ NATIVE = dict(
 CLOSE = {'ʈ': 't', 'ɖ': 'd', 'ɳ': 'n', 'ɽ': 'ɾ', 'ʋ': 'v', 'ʰ': 'h', 'ʱ': 'h', '̪': '_', '̃': 'n', 'ɭ': 'l', 'ɦ': 'h', 'ʂ': 'ʃ', 'ɕ': 'ʃ', 'q': 'k', 'x': 'h', 'ç': 'ʃ', 'ɣ': 'ɡ', 'β': 'b', 'ʁ': 'ɹ', 'ʀ': 'ɹ', 'r': 'ɾ', 'ɲ': 'n', 'ʎ': 'l', 'y': 'i', 'ø': 'ɜ', 'œ': 'ɜ', 'a': 'ɑ', 'e': 'ɛ', 'o': 'ɔ', 'ɐ': 'ə', 'ʏ': 'ɪ'}
 KNOWN = set("ɑæʌɐəɚɛɜɪiɔʊuɒbdfhjklmnpstvwzɡŋðθʃʒɹɾːˈˌ_^$ .,!?")   # sounds that the English speakers learned
 
+PURE = ('es', 'fr')          # here the English speakers sound too wrong ("hola" becomes "a la"), so only voices of the language are used
+
 
 def check(p, lang):
     r = ask(f'{lang}: {p}')
@@ -93,7 +95,7 @@ def packs(lang, folder, english):
     out += [(MANY, 'mix-train', 96, .5), (MANY, 'mix-test', 20, .5)]
     left = .5 - .5 * sum(x[3] for x in NATIVE[lang])
     out = [(d, f, n, p if f.startswith('mix') else p / 2) for d, f, n, p in out]
-    many = [x for x in english if x[2] > 100]
+    many = [x for x in english if x[2] > 100 and lang not in PURE]
     for d, f, n, p in many:
         retune(folder + d, folder + d + '-' + lang, ESPEAK[lang])
         out.append((d + '-' + lang, f, n, left * p / sum(x[3] for x in many)))
@@ -142,7 +144,7 @@ def sound_alikes(low, words, lang='hi', n=40):
         cons = sorted({c for x in words[:800] for c in x if letter(c) and c.isalpha() and c not in vowel})
         for _ in range(30):                                              # one clearly different sound
             k = int(rng.integers(len(w)))
-            pool = [c for c in (sorted({c for x in words[:800] for c in x if letter(c)} & vowel) if w[k] in vowel else cons) if cost(w[k], c) >= .7 and (w[k] not in vowel or c.isalpha() == w[k].isalpha())]
+            pool = [c for c in (sorted({c for x in words[:800] for c in x if letter(c)} & vowel) if w[k] in vowel else cons) if cost(w[k], c) >= .7 and (c in vowel) == (w[k] in vowel) and c.isalpha() == w[k].isalpha()]
             if w[k].isalpha() or w[k] in vowel:
                 if pool: out.append(' '.join(ws[:i] + [w[:k] + pool[int(rng.integers(len(pool)))] + w[k + 1:]] + ws[i + 1:]))
     parts = [' '.join(ws[:k]) for k in range(1, len(ws))] + [' '.join(ws[k:]) for k in range(1, len(ws))]
