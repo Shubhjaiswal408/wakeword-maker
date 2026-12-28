@@ -39,6 +39,11 @@ jobs:
         if: steps.check.outputs.go == 'yes'
         env: { WORD: "${{ steps.check.outputs.word }}" }
         run: python tools/request.py build
+      - name: Browser version, for trying it on the website
+        if: steps.check.outputs.go == 'yes'
+        continue-on-error: true
+        env: { NAME: "${{ steps.check.outputs.name }}" }
+        run: pip install -q ziglang==0.17.1 && python tools/web.py "out/$NAME" "out/$NAME.wasm"
       - name: Save it and post the link
         if: steps.check.outputs.go == 'yes'
         env: { WORD: "${{ steps.check.outputs.word }}", NAME: "${{ steps.check.outputs.name }}" }

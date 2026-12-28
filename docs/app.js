@@ -6,6 +6,8 @@ const STAGES = [['start', 'Getting a computer ready'], ['voices', 'Hundreds of v
 const COMMON = new Set('hello hey okay yes no stop start music alarm light lights computer phone open close the and what time today please thanks'.split(' '));
 const $ = id => document.getElementById(id), body = document.body, input = $('word'), panel = $('panel'), hint = $('hint');
 const store = { get() { try { return JSON.parse(localStorage.getItem('ww')); } catch { return null; } }, set(v) { try { v ? localStorage.setItem('ww', JSON.stringify(v)) : localStorage.removeItem('ww'); } catch {} } };
+const LEVELS = [['Strict', 'Fewest mistakes. You may have to say it twice.'], ['Normal', 'The best start for most rooms.'], ['Sensitive', 'Hears more, also from far away, and makes more mistakes.']];
+let level = 1, shown = '', lastReady = null; const reports = new Map(), web = new Set();
 let ready = new Map(), listed = false, job = store.get(), timer = 0, lastPoll = 0;
 
 /* ---------- words ---------- */
@@ -45,32 +47,43 @@ function ring() {
 function say(w) { if (!w || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = 'en-US'; speechSynthesis.speak(u); for (let i = 0; i < 4; i++) setTimeout(ring, i * 160); }
 
 /* ---------- small helpers ---------- */
-function el(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter(k => k != null)); return e; }
+function el(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter(k => k != null && k !== false)); return e; }
 async function get(url) { const r = await fetch(url, { headers: url.startsWith(API) ? { Accept: 'application/vnd.github+json' } : {} }); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status }); return r.json(); }
 function show(...kids) { panel.replaceChildren(...kids.filter(Boolean)); panel.hidden = false; hint.textContent = ''; body.classList.add('open-panel'); }
 function code(w) {
+  shown = w || '';
   const c = w ? libName(w) : 'HeyNova_WakeWord', p = w ? plain(w) : 'hey nova';
-  $('code').textContent = `#include <${c}.h>\n\n${c} wake;\n\nvoid setup() {\n  Serial.begin(115200);\n  wake.begin();\n  wake.startMic(4, 5, 6);   // SCK, WS, SD\n}\n\nvoid loop() {\n  if (wake.heard()) {\n    Serial.println("Heard ${p}!");\n    // your code here\n  }\n  delay(10);\n}`;
+  $('code').textContent = `#include <${c}.h>\n\n${c} wake;\n\nvoid setup() {\n  Serial.begin(115200);\n  wake.begin();\n${level === 1 ? '' : `  wake.setSensitivity(${c}::${LEVELS[level][0].toUpperCase()});\n`}  wake.startMic(4, 5, 6);   // SCK, WS, SD\n}\n\nvoid loop() {\n  if (wake.heard()) {\n    Serial.println("Heard ${p}!");\n    // your code here\n  }\n  delay(10);\n}`;
+}
+
+/* ---------- strict, normal, sensitive: one choice for the result, the microphone test and the code ---------- */
+function fillSeg(box) {
+  box.replaceChildren(...LEVELS.map(([t], i) => el('button', { type: 'button', role: 'radio', 'aria-checked': i === level, tabIndex: i === level ? 0 : -1, onclick: () => setLevel(i),
+    onkeydown: e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: 2, ArrowUp: 2 }[e.key]; if (d) { e.preventDefault(); setLevel((i + d) % 3); box.children[level].focus(); } } }, t)));
+}
+function setLevel(i) {
+  level = i; document.querySelectorAll('.seg').forEach(b => [...b.children].forEach((x, k) => { x.setAttribute('aria-checked', k === i); x.tabIndex = k === i ? 0 : -1; }));
+  document.querySelectorAll('.segnote').forEach(x => x.textContent = LEVELS[i][1]); code(shown); lastReady?.(); window.onLevel?.();
 }
 
 /* ---------- a finished word ---------- */
 async function showReady(name, w) {
-  mood('awake'); $('tag').textContent = w; code(w); let r = null;
-  const draw = () => {
-    const kids = [el('h2', {}, `"${w}" is ready`)];
-    if (r) {
-      const dl = el('dl', { className: 'stats' });
-      for (const [k, v] of Object.entries(r.heard)) dl.append(el('div', {}, el('dt', {}, `Heard, ${k}`), el('dd', {}, `${Math.round(v[1])}%`)));
-      dl.append(el('div', {}, el('dt', {}, `Woke up by mistake in ${r.hours.toFixed(1)} hours of talking`), el('dd', {}, `${r.wrong[1]} times`)));
-      kids.push(dl, el('p', { className: 'small' }, r.source ? `Tested with ${r.source}, at the normal setting.` : 'Tested with computer voices, at the normal setting. Real people can score lower.'));
-      for (const t of r.warnings || []) kids.push(el('p', { className: 'small' }, t));
-    }
-    kids.push(el('div', { className: 'row' }, el('a', { className: 'dl', href: `${RAW}${name}.zip` }, 'Download the library'), el('a', { href: '#board' }, 'How to install it')));
-    show(...kids);
+  mood('awake'); $('go').textContent = 'Get it now'; $('tag').textContent = w; code(w); let r = reports.get(name);
+  const stats = el('div'), fill = () => {
+    if (!r) return;
+    const dl = el('dl', { className: 'stats' });
+    for (const [k, v] of Object.entries(r.heard)) dl.append(el('div', {}, el('dt', {}, `Heard, ${k}`), el('dd', {}, `${Math.round(v[level])}%`)));
+    dl.append(el('div', {}, el('dt', {}, `Woke up by mistake in ${r.hours.toFixed(1)} hours of talking`), el('dd', {}, `${r.wrong[level]} times`)));
+    stats.replaceChildren(dl, el('p', { className: 'small' }, r.source ? `Tested with ${r.source}.` : 'Tested with computer voices. Real people can score lower.'), ...(r.warnings || []).map(t => el('p', { className: 'small' }, t)));
   };
-  draw();
-  try { r = await get(`${RAW}${name}.json`); if ($('tag').textContent === w) draw(); } catch {}
+  const seg = el('div', { className: 'seg', role: 'radiogroup', 'aria-label': 'Sensitivity' }); fillSeg(seg); fill(); lastReady = fill;
+  const link = el('button', { type: 'button', className: 'plainbtn', onclick: async () => { try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}?word=${encodeURIComponent(w)}`); link.textContent = 'Link copied'; } catch { link.textContent = 'Copying is blocked here'; } } }, 'Copy link');
+  show(el('h2', {}, `"${w}" is ready`), seg, stats,
+    el('div', { className: 'row' }, el('a', { className: 'dl', href: `${RAW}${name}.zip` }, 'Download the library'), web.has(name) && el('button', { type: 'button', className: 'dl second', onclick: () => tryWord(name) }, 'Try it here')),
+    el('div', { className: 'row under' }, el('a', { href: '#board' }, 'How to install it'), link));
+  if (!r) { r = await report(name); fill(); }
 }
+async function report(name) { if (!reports.has(name)) try { reports.set(name, await get(`${RAW}${name}.json`)); } catch {} return reports.get(name); }
 
 /* ---------- a request on GitHub ---------- */
 function issueUrl(w) { return `https://github.com/${REPO}/issues/new?` + new URLSearchParams({ title: `Wake word: ${w}`, body: 'Press the green button below to start. The download link appears here after about 15 minutes.' }); }
@@ -100,7 +113,7 @@ async function poll() {
     const c = (await get(`${API}issues/${job.number}/comments?per_page=100`)).filter(x => x.user.type === 'Bot' && x.body.startsWith('<!-- ww ')).pop(); if (job !== mine) return;
     if (!c) { drawWork('start', 0); return next(30); }
     const s = JSON.parse(c.body.slice(8, c.body.indexOf(' -->')));
-    if (s.stage === 'done') { const w = job.word; job = null; store.set(null); ready.set(libName(w), plain(w)); drawList(); return showReady(libName(w), w); }
+    if (s.stage === 'done') { const w = job.word; job = null; store.set(null); ready.set(libName(w), plain(w)); await loadList(); return showReady(libName(w), w); }
     if (s.stage === 'refused' || s.stage === 'failed') { drawStop(s.stage === 'failed' ? 'That did not work' : 'This request was not started', c.body.slice(c.body.indexOf('-->') + 3).trim()); store.set(null); return; }
     drawWork(s.stage, s.pct); next(75);
   } catch (e) {
@@ -122,12 +135,30 @@ async function send(w) {                          // no account needed: the help
 }
 
 /* ---------- list ---------- */
-function drawList() {
-  const l = $('list'); if (!ready.size) return l.replaceChildren(el('span', { className: 'quiet' }, listed ? 'No words yet. Yours can be the first.' : 'The list could not be loaded. Please try again later.'));
-  l.replaceChildren(...[...ready].sort((a, b) => a[1].localeCompare(b[1])).map(([n, w]) => el('button', { type: 'button', onclick: () => { input.value = w; if (job) { job = null; store.set(null); clearTimeout(timer); } showReady(n, w); scrollTo({ top: 0 });  } }, w)));
+function pick(n, w) { input.value = w; if (job) { job = null; store.set(null); clearTimeout(timer); } showReady(n, w); scrollTo({ top: 0 }); }
+function drawList(all) {
+  const l = $('list'), q = plain($('find').value); $('find').hidden = ready.size < 9; window.onWords?.();
+  if (!ready.size) return l.replaceChildren(el('span', { className: 'quiet' }, listed ? 'No words yet. Yours can be the first.' : 'The list could not be loaded. Please try again later.'));
+  const found = [...ready].filter(([, w]) => w.includes(q)).sort((a, b) => a[1].localeCompare(b[1])), some = all ? found : found.slice(0, 12);
+  if (!found.length) return l.replaceChildren(el('span', { className: 'quiet' }, `Nobody made "${q}" yet. Type it at the top to be the first.`));
+  const rows = some.map(([n, w]) => {
+    const cell = t => el('td', { 'data-t': t }), a = cell('Quiet room'), b = cell('Noisy or far'), c = cell('Tested with');
+    report(n).then(r => { if (!r) return; const [first, ...rest] = Object.values(r.heard).map(v => v[1]); a.textContent = Math.round(first) + '%'; b.textContent = rest.length ? Math.round(Math.min(...rest)) + '%' : ''; c.textContent = r.source ? 'Real people' : 'Computer voices'; });
+    return el('tr', {}, el('th', { scope: 'row' }, el('button', { type: 'button', onclick: () => pick(n, w) }, w)), a, b, c,
+      el('td', { className: 'act' }, web.has(n) && el('button', { type: 'button', className: 'plainbtn', onclick: () => tryWord(n) }, 'Try'), el('a', { href: `${RAW}${n}.zip`, 'aria-label': `Download ${w}` }, 'Download')));
+  });
+  l.replaceChildren(el('table', { className: 'lib' }, el('thead', {}, el('tr', {}, ...['Word', 'Quiet room', 'Noisy or far', 'Tested with', ''].map(t => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...rows)));
+  if (found.length > some.length) l.append(el('button', { type: 'button', className: 'plainbtn', onclick: () => drawList(true) }, `Show all ${found.length} words`));
 }
+$('find').addEventListener('input', () => drawList());
 async function loadList() {
-  try { for (const f of await get(API + 'contents/libraries')) { const m = f.name.match(/^(\w+)_WakeWord\.zip$/); if (m) ready.set(m[1] + '_WakeWord', m[1].replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase()); } listed = true; } catch {}
+  try {
+    for (const f of await get(API + 'contents/libraries')) {
+      const m = f.name.match(/^(\w+)_WakeWord\.(zip|wasm)$/); if (!m) continue;
+      if (m[2] === 'wasm') web.add(m[1] + '_WakeWord'); else if (!ready.has(m[1] + '_WakeWord')) ready.set(m[1] + '_WakeWord', m[1].replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase());
+    }
+    listed = true;
+  } catch {}
   drawList();
 }
 
@@ -148,7 +179,8 @@ $('form').addEventListener('submit', e => {
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select and copy'; } setTimeout(() => $('copy').textContent = 'Copy', 1600); };
 
 if (HELPER) { $('why').textContent = 'Do I need an account?'; $('because').textContent = 'No. Type the word and wait. GitHub\'s own computers do the training for free. The words people ask for are public, but not who asked. You can make three new words a day.'; }
-$('repo').href = `https://github.com/${REPO}`;
+const home = `https://github.com/${REPO}`; $('repo').href = $('src').href = home; $('lic').href = home + '#readme'; $('bug').href = home + '/issues/new';
+document.querySelectorAll('.seg').forEach(fillSeg); setLevel(1);
 (async () => {
   update(); const q = new URLSearchParams(location.search).get('word'); if (q && judge(q).ok) { input.value = tidy(q); update(); }
   if (job) { input.value = job.word; job.number ? drawWork('start', 0) : drawWait(); poll(); }

@@ -5,17 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wakeword Maker: teach your ESP32-S3 its name</title>
 <meta name="description" content="Type a word and get a free Arduino library that lets an ESP32-S3 hear it, offline.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wakeword Maker: teach your ESP32-S3 its name">
+<meta property="og:description" content="Type a word, try it with your own microphone, download a free Arduino library. Runs offline.">
+<meta property="og:url" content="https://shubhjaiswal408.github.io/wakeword-maker/">
+<meta property="og:image" content="https://shubhjaiswal408.github.io/wakeword-maker/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#171b45">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='%231d2230'/%3E%3Crect x='7' y='9' width='18' height='16' rx='3' fill='%23cfd6e2'/%3E%3Ccircle cx='12.5' cy='16' r='2' fill='%231d2230'/%3E%3Ccircle cx='19.5' cy='16' r='2' fill='%231d2230'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Hind:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-sky="night" data-mood="asleep">
 <header class="top">
   <a class="brand" href="./">Wakeword Maker</a>
-  <nav><a href="#ready">Ready words</a><a href="#board">Your board</a><a id="repo" href="#">GitHub</a></nav>
+  <nav><a href="#try">Try it</a><a href="#ready">Ready words</a><a href="#board">Your board</a><a id="repo" href="#">GitHub</a></nav>
 </header>
 
 <main>
@@ -63,10 +69,32 @@
   <div id="rings" aria-hidden="true"></div>
 </section>
 
+<section id="try" class="try">
+  <div class="tryin">
+    <div class="trytext">
+      <h2>Try it before you solder anything</h2>
+      <p>This is the same code that runs on the chip, listening through your microphone. The sound stays on your device.</p>
+      <div class="pick">
+        <label for="tryword">Word</label>
+        <select id="tryword"><option>Loading</option></select>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Sensitivity"></div>
+      <p class="segnote"></p>
+      <button type="button" id="listen" class="dl">Start listening</button>
+    </div>
+    <div class="scope">
+      <div class="scopetop"><strong id="heard" aria-live="polite">Not listening</strong><span id="count"></span></div>
+      <canvas id="trace" role="img" aria-label="How sure the engine is, over the last seconds"></canvas>
+      <p id="trynote">Each bar is one 80 ms step. A bar that crosses the line wakes the chip.</p>
+    </div>
+  </div>
+</section>
+
 <section id="ready" class="block">
   <h2>Ready words</h2>
-  <p>Somebody already made these. Pick one and download it now.</p>
-  <div id="list" class="words"><span class="quiet">Loading the list</span></div>
+  <p>Somebody already made these. Try one or download it now.</p>
+  <input id="find" type="search" placeholder="Find a word" aria-label="Find a word" hidden>
+  <div id="list"><span class="quiet">Loading the list</span></div>
 </section>
 
 <section class="block learn">
@@ -96,17 +124,19 @@
 
 <section class="block notes">
   <h2>Good to know</h2>
-  <dl>
-    <dt>Which words work best?</dt><dd>Three or more syllables that you do not say by accident. "Hey" in front of a name helps. English letters and pronunciation only, for now.</dd>
-    <dt>How accurate is it?</dt><dd>Each word has its own test result. Most tests use computer voices, so real people and real rooms can score lower. The library has a strict, a normal and a sensitive setting.</dd>
-    <dt>What does it use on the chip?</dt><dd>About 365 KB of flash, 85 KB of memory and just under half of one of the two cores. PSRAM is not needed.</dd>
-    <dt id="why">Why do I need a GitHub account?</dt><dd id="because">GitHub's own computers do the training for free, and your request is what starts them. Requests are public. You can make four new words a day.</dd>
-    <dt>Can I sell a product with it?</dt><dd>Not yet. Some of the training sounds are for non-commercial use only.</dd>
-  </dl>
+  <details><summary>Which words work best?</summary><p>Three or more syllables that you do not say by accident. "Hey" in front of a name helps. English letters and pronunciation only, for now.</p></details>
+  <details><summary>How accurate is it?</summary><p>Each word has its own test result. Most tests use computer voices, so real people and real rooms can score lower. The library has a strict, a normal and a sensitive setting.</p></details>
+  <details><summary>What does it use on the chip?</summary><p>About 365 KB of flash, 85 KB of memory and just under half of one of the two cores. PSRAM is not needed.</p></details>
+  <details><summary id="why">Why do I need a GitHub account?</summary><p id="because">GitHub's own computers do the training for free, and your request is what starts them. Requests are public. You can make four new words a day.</p></details>
+  <details><summary>Can I sell a product with it?</summary><p>Not yet. Some of the training sounds are for non-commercial use only.</p></details>
 </section>
 </main>
-<footer><p>Built on LiveKit WakeWord. Runs offline on your board.</p></footer>
+<footer>
+  <p>Built on LiveKit WakeWord. Runs offline on your board.</p>
+  <nav><a id="src" href="#">Source code</a><a id="lic" href="#">Credits and licences</a><a id="bug" href="#">Report a problem</a></nav>
+</footer>
 <noscript>This page needs JavaScript.</noscript>
 <script src="app.js"></script>
+<script src="try.js"></script>
 </body>
 </html>

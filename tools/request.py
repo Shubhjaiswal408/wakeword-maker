@@ -66,6 +66,7 @@ def build():
 def publish():
     n = os.environ['NAME']; d = f'{R}/libraries'; os.makedirs(d, exist_ok=True); git = lambda *a: subprocess.run(['git', '-C', R, *a], check=True)
     for s, t in ((f'{n}.zip', f'{n}.zip'), ('report.md', f'{n}.md'), ('report.json', f'{n}.json')): subprocess.run(['cp', f'{R}/out/{s}', f'{d}/{t}'], check=True)
+    if os.path.exists(f'{R}/out/{n}.wasm'): subprocess.run(['cp', f'{R}/out/{n}.wasm', d], check=True)
     git('config', 'user.name', 'github-actions[bot]'); git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'); git('add', 'libraries')
     if subprocess.run(['git', '-C', R, 'diff', '--cached', '--quiet']).returncode: git('commit', '-m', f'Library for {n}')
     for i in range(5):                                    # other words may be saved at the same moment
