@@ -25,7 +25,7 @@ with urllib.request.urlopen(f'https://storage.googleapis.com/xtreme_translations
         if m.name.endswith('.tsv'):
             for row in csv.reader(io.StringIO(d.decode('utf8')), delimiter='\t', quoting=csv.QUOTE_NONE): text[row[1]] = row[3]
         elif m.name.endswith('.wav'):
-            x, r = sf.read(io.BytesIO(d), dtype='int16')
+            x, r = sf.read(io.BytesIO(d), dtype='float32')      # these files hold decimal numbers, reading them as whole numbers gives silence
             if r == SR and x.ndim == 1: sound[m.name.split('/')[-2]].append((m.name.split('/')[-1], x))
 print({k: round(sum(len(x) for _, x in v) / SR / 3600, 2) for k, v in sound.items()}, 'hours', flush=True)
 train, other = sorted(sound['train']), sorted(sound['dev'] + sound['test'])
@@ -45,8 +45,8 @@ calls, count = {}, Counter(w for f, _ in train + other for w in set(re.findall(r
 for name, clips in parts.items():
     x, calls[name], at = [], [], 0
     for f, c in clips:
-        c = c[:len(c) // FRAME * FRAME].astype('float32')
-        c = np.clip(c / (np.abs(c).max() + 1) * 16000, -32000, 32000).astype('int16')
+        c = c[:len(c) // FRAME * FRAME]
+        c = np.clip(c / (np.abs(c).max() + 1e-6) * 16000, -32000, 32000).astype('int16')
         calls[name].append([at, at + len(c) // FRAME, said(f)])
         at += len(c) // FRAME
         x.append(c)
@@ -58,6 +58,7 @@ for name, clips in parts.items():
     q = np.empty(h.shape, 'uint8')
     for a in range(0, len(h), 20000): q[a:a + 20000] = np.round(np.sqrt(np.clip(h[a:a + 20000].astype('float32') / mx, 0, 1)) * 255)
     for k, a in enumerate(range(0, len(q), 100000)): np.savez_compressed(f'{OUT}{"tr_lang" if name == "trlang" else name}_{k}.npz', q[a:a + 100000])
+    assert q[::50].reshape(len(q[::50]), -1).mean(1).std() > 1, 'the sound is silent'
     print(name, round(len(q) * .08 / 3600, 2), 'hours', flush=True)
 calls['tr_lang'] = calls.pop('trlang')
 json.dump(dict(code=code, calls=calls, words=[w for w, _ in count.most_common(6000)]), open(OUT + 'lang.json', 'w'), ensure_ascii=False)
