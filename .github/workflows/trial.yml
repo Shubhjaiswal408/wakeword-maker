@@ -2,7 +2,8 @@ name: Trial builds
 on:
   workflow_dispatch:
     inputs:
-      words: { description: "Words, separated by commas", required: true }
+      words: { description: "Words, separated by commas (other languages: name=word)", required: true }
+      lang: { description: "Language code", default: en }
       data: { description: "Data branch", default: data }
 permissions:
   contents: read
@@ -26,15 +27,21 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { ref: "${{ inputs.data }}", path: base, persist-credentials: false }
+      - if: inputs.lang != 'en'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: "lang-${{ inputs.lang }}", path: base_lang, persist-credentials: false }
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12", cache: pip }
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with: { path: voices, key: voices-2 }
-      - run: ./setup.sh
-      - env: { W: "${{ matrix.word }}" }
-        run: python make.py "$W"
+        with: { path: voices, key: "voices-2${{ inputs.lang != 'en' && format('-{0}', inputs.lang) || '' }}" }
+      - env: { L: "${{ inputs.lang }}" }
+        run: ./setup.sh "$L"
+      - env: { W: "${{ matrix.word }}", L: "${{ inputs.lang }}" }
+        run: |
+          if [ "$L" = en ]; then python make.py "$W"; else cp base_lang/*.npz base_lang/lang.json base/; python make.py "${W#*=}" --name "${W%%=*}" --lang "$L"; fi
+      - run: cat out/report.md
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with: { name: "trial-${{ matrix.word }}", path: out/*.zip, retention-days: 3 }
+        with: { name: "trial-${{ strategy.job-index }}", path: out/*.zip, retention-days: 3 }
   save:
     needs: build
     if: always()

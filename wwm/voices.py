@@ -2,9 +2,9 @@
 import os, re, json, difflib, numpy as np, scipy.signal as ss
 from multiprocessing import get_context
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=os.environ.get('WW_VOICES',R+'/voices').rstrip('/')+'/'
-M=[('vits-piper-en_US-libritts_r-medium','en_US-libritts_r-medium',904,.62),('vits-piper-en_GB-vctk-medium','en_GB-vctk-medium',109,.2),('vits-piper-en_US-l2arctic-medium','en_US-l2arctic-medium',24,.18)]
+M_EN=[('vits-piper-en_US-libritts_r-medium','en_US-libritts_r-medium',904,.62),('vits-piper-en_GB-vctk-medium','en_GB-vctk-medium',109,.2),('vits-piper-en_US-l2arctic-medium','en_US-l2arctic-medium',24,.18)]
 def work(a):
-    jobs,seed=a; import sherpa_onnx as so
+    jobs,M=a; import sherpa_onnx as so
     eng={}; out=[None]*len(jobs)
     for i in sorted(range(len(jobs)),key=lambda i:(jobs[i][1],jobs[i][2])):
         text,m,ns,sid,sp=jobs[i]; key=(m,ns)
@@ -15,15 +15,16 @@ def work(a):
         x=ss.resample_poly(x,320,441).astype('float32') if g.sample_rate==22050 else x
         e=np.convolve(x**2,np.ones(160)/160,'same'); k=np.flatnonzero(e>e.max()*1e-4); x=x[max(0,k[0]-160):k[-1]+240]; out[i]=(x/np.abs(x).max()*.7*32767).astype('int16')
     return out
-def speak(sets,workers):
-    """sets: list of (texts, count, seed, 'train'|'test'); every fifth voice is kept for the test"""
-    J=[]; own=[]; NS=[(.5,.6),(.667,.8),(.9,1.0)]
+def speak(sets,workers,lang='en'):
+    """sets: list of (texts, count, seed, 'train'|'test'); every fifth voice is kept for the test, packs with one speaker are for training only"""
+    from .languages import packs
+    M=packs(lang,T,M_EN); J=[]; own=[]; NS=[(.5,.6),(.667,.8),(.9,1.0)]
     for q,(tx,n,seed,part) in enumerate(sets):
-        rng=np.random.default_rng(seed)
+        rng=np.random.default_rng(seed); w=np.array([x[3]*(part!='test' or x[2]>=20) for x in M]); w=w/w.sum()
         for _ in range(n):
-            m=int(rng.choice(3,p=[x[3] for x in M])); s=int(rng.integers(M[m][2]//5))*5; s+=0 if part=='test' else int(rng.integers(1,5)); J.append((tx[int(rng.integers(len(tx)))],m,NS[int(rng.integers(3))],min(s,M[m][2]-1),float(rng.uniform(.75,1.35)))); own.append(q)
+            m=int(rng.choice(len(M),p=w)); s=int(rng.integers(max(1,M[m][2]//5)))*5; s+=0 if part=='test' else int(rng.integers(1,5)) if M[m][2]>=5 else int(rng.integers(M[m][2])); J.append((tx[int(rng.integers(len(tx)))],m,NS[int(rng.integers(3))],min(s,M[m][2]-1),float(rng.uniform(.75,1.35)))); own.append(q)
     od=sorted(range(len(J)),key=lambda i:J[i][1:3]); sp=[od[i::workers] for i in range(workers)]
-    with get_context('spawn').Pool(workers) as p: r=p.map(work,[([J[i] for i in s],k) for k,s in enumerate(sp)])
+    with get_context('spawn').Pool(workers) as p: r=p.map(work,[([J[i] for i in s],M) for s in sp])
     out=[[] for _ in sets]
     for s,q in zip(sp,r):
         for i,x in zip(s,q):

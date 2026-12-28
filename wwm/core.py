@@ -64,3 +64,19 @@ def limit(lg,hours,rate):
         if events(lg,m)/hours>rate: lo=m
         else: hi=m
     return hi
+def long(F, x, aug=None, win=375, ctx=75, bs=8):
+    """one long recording -> features; the windows overlap so that the encoder has heard what came before"""
+    n, out = len(x) // FRAME, np.zeros((len(x) // FRAME, 80, 5), 'float16')
+    starts = list(range(0, n, win))
+    for k in range(0, len(starts), bs):
+        b = np.zeros((len(starts[k:k + bs]), (win + ctx) * FRAME), 'float32')
+        for j, q in enumerate(starts[k:k + bs]):
+            y = x[max(0, q - ctx) * FRAME:min(n, q + win) * FRAME].astype('float32') / 32767
+            s = (ctx - (q - max(0, q - ctx))) * FRAME
+            b[j, s:s + len(y)] = y
+        t = torch.from_numpy(b)
+        h = F.lower(aug(t) if aug else t).numpy()
+        for j, q in enumerate(starts[k:k + bs]):
+            m = min(win, n - q)
+            out[q:q + m] = h[j, ctx:ctx + m]
+    return out

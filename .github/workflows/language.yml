@@ -1,0 +1,27 @@
+name: Prepare a language
+on:
+  workflow_dispatch:
+    inputs:
+      lang: { description: "Language code, such as hi", required: true }
+      fleurs: { description: "FLEURS code, such as hi_in", required: true }
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: { L: "${{ inputs.lang }}", C: "${{ inputs.fleurs }}" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: data, path: base, persist-credentials: false }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.12", cache: pip }
+      - run: |
+          [[ "$L" =~ ^[a-z]{2}$ ]]
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r requirements.txt soundfile
+          python tools/language.py "$C" base /tmp/out && ls -la /tmp/out
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan "lang-$L" && git rm -rq --cached . && cp /tmp/out/* .
+          printf 'Speech from FLEURS by Google (CC BY 4.0, %s), changed into features for the wake word maker.\n' "$C" > README.md
+          git add -f README.md lang.json *.npz && git commit -qm "Speech in $L" && git push -q -f origin "lang-$L"
