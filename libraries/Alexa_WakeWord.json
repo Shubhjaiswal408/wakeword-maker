@@ -1,0 +1,30 @@
+{
+ "phrase": "alexa",
+ "zip": "Alexa_WakeWord.zip",
+ "limits": [
+  2.898391366015858,
+  1.705499708696152,
+  0.6674472392023745
+ ],
+ "heard": {
+  "quiet room": [
+   99.7,
+   99.7,
+   99.7
+  ],
+  "noise, echo or other voices": [
+   92.3,
+   97.0,
+   98.7
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 452,
+ "warnings": []
+}
