@@ -1,0 +1,35 @@
+{
+ "phrase": "sophia",
+ "name": "sophia",
+ "lang": "en",
+ "zip": "Sophia_WakeWord.zip",
+ "limits": [
+  2.7951382398714486,
+  1.938038885627975,
+  0.2933401018526638
+ ],
+ "heard": {
+  "quiet room": [
+   99.7,
+   99.7,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   96.7,
+   97.3,
+   98.7
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1086,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

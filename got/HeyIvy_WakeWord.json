@@ -1,0 +1,33 @@
+{
+ "phrase": "hey ivy",
+ "name": "hey ivy",
+ "lang": "en",
+ "zip": "HeyIvy_WakeWord.zip",
+ "limits": [
+  2.116792082806569,
+  2.0011936426544708,
+  0.8630525171884074
+ ],
+ "heard": {
+  "quiet room": [
+   98.0,
+   98.3,
+   98.7
+  ],
+  "noise, echo or other voices": [
+   98.0,
+   98.0,
+   99.0
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1610,
+ "warnings": []
+}

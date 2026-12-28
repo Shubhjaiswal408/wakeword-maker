@@ -1,0 +1,33 @@
+{
+ "phrase": "hi jason",
+ "name": "hi jason",
+ "lang": "en",
+ "zip": "HiJason_WakeWord.zip",
+ "limits": [
+  4.441380262396706,
+  3.186318993612076,
+  -0.7042988240482373
+ ],
+ "heard": {
+  "quiet room": [
+   96.0,
+   98.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   90.0,
+   95.3,
+   99.3
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1543,
+ "warnings": []
+}

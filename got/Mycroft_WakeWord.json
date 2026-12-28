@@ -1,0 +1,35 @@
+{
+ "phrase": "mycroft",
+ "name": "mycroft",
+ "lang": "en",
+ "zip": "Mycroft_WakeWord.zip",
+ "limits": [
+  4.4556877613376855,
+  4.402116537112306,
+  0.1372479275050864
+ ],
+ "heard": {
+  "quiet room": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   98.3,
+   98.3,
+   99.3
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1338,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

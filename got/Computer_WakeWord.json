@@ -1,0 +1,33 @@
+{
+ "phrase": "computer",
+ "name": "computer",
+ "lang": "en",
+ "zip": "Computer_WakeWord.zip",
+ "limits": [
+  3.6520789861970115,
+  3.1701480150604766,
+  2.1312891244906496
+ ],
+ "heard": {
+  "quiet room": [
+   99.7,
+   100.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   95.7,
+   97.0,
+   98.0
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1379,
+ "warnings": []
+}

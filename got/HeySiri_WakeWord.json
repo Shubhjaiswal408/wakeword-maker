@@ -1,0 +1,33 @@
+{
+ "phrase": "hey siri",
+ "name": "hey siri",
+ "lang": "en",
+ "zip": "HeySiri_WakeWord.zip",
+ "limits": [
+  1.440753400338508,
+  0.8206849396447069,
+  -0.34242428839206696
+ ],
+ "heard": {
+  "quiet room": [
+   99.3,
+   100.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   98.3,
+   98.7,
+   99.7
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1285,
+ "warnings": []
+}

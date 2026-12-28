@@ -1,0 +1,33 @@
+{
+ "phrase": "hello robo",
+ "name": "hello robo",
+ "lang": "en",
+ "zip": "HelloRobo_WakeWord.zip",
+ "limits": [
+  4.537771940231323,
+  4.047818422332057,
+  -0.8311212956596137
+ ],
+ "heard": {
+  "quiet room": [
+   97.7,
+   98.3,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   90.3,
+   91.0,
+   99.0
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1086,
+ "warnings": []
+}

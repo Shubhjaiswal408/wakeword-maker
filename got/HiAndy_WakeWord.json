@@ -1,0 +1,33 @@
+{
+ "phrase": "hi andy",
+ "name": "hi andy",
+ "lang": "en",
+ "zip": "HiAndy_WakeWord.zip",
+ "limits": [
+  2.9407113790784933,
+  2.852702021600635,
+  0.12806164475478
+ ],
+ "heard": {
+  "quiet room": [
+   99.0,
+   99.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   96.3,
+   96.7,
+   99.7
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1164,
+ "warnings": []
+}

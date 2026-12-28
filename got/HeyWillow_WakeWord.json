@@ -1,0 +1,33 @@
+{
+ "phrase": "hey willow",
+ "name": "hey willow",
+ "lang": "en",
+ "zip": "HeyWillow_WakeWord.zip",
+ "limits": [
+  1.4343913197808433,
+  0.9697701037384832,
+  0.18888086827246298
+ ],
+ "heard": {
+  "quiet room": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   97.3,
+   97.3,
+   98.0
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1011,
+ "warnings": []
+}

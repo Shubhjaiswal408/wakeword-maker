@@ -1,0 +1,33 @@
+{
+ "phrase": "hi fairy",
+ "name": "hi fairy",
+ "lang": "en",
+ "zip": "HiFairy_WakeWord.zip",
+ "limits": [
+  1.7203813195283146,
+  0.8424690663832735,
+  -0.8359850346732856
+ ],
+ "heard": {
+  "quiet room": [
+   99.7,
+   100.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   97.0,
+   98.0,
+   99.0
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 933,
+ "warnings": []
+}

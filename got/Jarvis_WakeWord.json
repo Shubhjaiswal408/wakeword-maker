@@ -1,0 +1,35 @@
+{
+ "phrase": "jarvis",
+ "name": "jarvis",
+ "lang": "en",
+ "zip": "Jarvis_WakeWord.zip",
+ "limits": [
+  5.4440958500254055,
+  3.7625666857184115,
+  1.2332742810303898
+ ],
+ "heard": {
+  "quiet room": [
+   98.3,
+   99.7,
+   99.7
+  ],
+  "noise, echo or other voices": [
+   90.7,
+   94.0,
+   98.0
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 980,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

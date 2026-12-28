@@ -1,0 +1,33 @@
+{
+ "phrase": "alexa",
+ "name": "alexa",
+ "lang": "en",
+ "zip": "Alexa_WakeWord.zip",
+ "limits": [
+  2.257328629530093,
+  2.208980917957888,
+  0.6212582886564633
+ ],
+ "heard": {
+  "quiet room": [
+   99.7,
+   99.7,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   95.3,
+   96.0,
+   98.3
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1063,
+ "warnings": []
+}

@@ -1,0 +1,35 @@
+{
+ "phrase": "blue chip",
+ "name": "blue chip",
+ "lang": "en",
+ "zip": "BlueChip_WakeWord.zip",
+ "limits": [
+  6.504124879875235,
+  3.1307779550661508,
+  0.06594443696485541
+ ],
+ "heard": {
+  "quiet room": [
+   85.3,
+   98.3,
+   99.7
+  ],
+  "noise, echo or other voices": [
+   80.3,
+   96.7,
+   99.0
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1156,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}
