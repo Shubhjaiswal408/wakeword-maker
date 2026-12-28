@@ -33,8 +33,11 @@ Three or more syllables, such as "hey nova" or "jarvis one". Short words cause m
 
 ## Credits and licences
 
-- Base model: LiveKit WakeWord, Apache License 2.0.
-- Voices: Piper voices (LibriTTS-R, VCTK, L2-ARCTIC). L2-ARCTIC is for non-commercial use only.
-- Sounds in the `data` branch: FLEURS (CC BY 4.0), Multilingual Spoken Words Corpus (CC BY 4.0), ESC-50 (CC BY-NC 3.0). They were cut, mixed and turned into features.
+- Base model: [LiveKit WakeWord](https://github.com/livekit/livekit-wakeword), Apache License 2.0. Parts of its code are in `wwm/lkt`, changed for this project.
+- Voices, through [Piper](https://github.com/rhasspy/piper): LibriTTS-R and VCTK (CC BY 4.0), L2-ARCTIC ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).
+- The `data` branch holds sounds and features cut, mixed or calculated from:
+  - FLEURS by Google ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+  - [Multilingual Spoken Words Corpus](https://mlcommons.org/datasets/multilingual-spoken-words/) by MLCommons ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+  - [ESC-50](https://github.com/karolpiczak/ESC-50) by Karol J. Piczak ([CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)). The author of every clip is listed in its [LICENSE file](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE).
 
-ESC-50 and L2-ARCTIC are non-commercial, so replace them and train again before you sell anything made here.
+**Non-commercial use only.** ESC-50 and L2-ARCTIC do not allow commercial use, so do not sell the `data` branch or anything made here. To sell, replace both and train again.
