@@ -52,10 +52,49 @@ def retune(src, dst, voice):
     open(dst + '/ready', 'w').close()
 
 
+MANY = 'sherpa-onnx-supertonic-3-tts-int8-2026-05-11'      # one model, 31 languages, ten voices
+
+
+def mix(folder):
+    """blends its ten voices into many: voices 1 to 8 for training, the last two only for the test"""
+    b = open(folder + 'voice.bin', 'rb').read()
+    n, k = np.frombuffer(b[:48], '<i8').reshape(2, 3), 48
+    parts = []
+    for q in n:
+        size = int(np.prod(q)) * 4
+        parts.append(np.frombuffer(b[k:k + size], '<f4').reshape(q[0], -1))
+        k += size
+    for name, src, many in (('mix-train', list(range(8)), 96), ('mix-test', [8, 9], 20)):
+        rng, w = np.random.default_rng(3), np.zeros((many, 10), 'float32')
+        for r in w:
+            i, j = rng.choice(src, 2, replace=False)
+            r[i] = rng.uniform(-.15, 1.15)
+            r[j] = 1 - r[i]
+        head = np.array([[many, *q[1:]] for q in n], '<i8')
+        with open(folder + name + '.bin', 'wb') as f: f.write(head.tobytes() + b''.join((w @ p).astype('<f4').tobytes() for p in parts))
+
+
+def many(folder, name):
+    import sherpa_onnx as so
+    f = lambda x: f'{folder}{x}.int8.onnx'
+    return so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(num_threads=1, supertonic=so.OfflineTtsSupertonicModelConfig(duration_predictor=f('duration_predictor'), text_encoder=f('text_encoder'), vector_estimator=f('vector_estimator'), vocoder=f('vocoder'), tts_json=folder + 'tts.json', unicode_indexer=folder + 'unicode_indexer.bin', voice_style=folder + name + '.bin'))))
+
+
+def say(tts, text, sid, speed, lang):
+    import sherpa_onnx as so
+    c = so.GenerationConfig()
+    c.sid, c.num_steps, c.speed = sid, 5, speed
+    c.extra['lang'] = lang
+    return tts.generate(text, c)
+
+
 def packs(lang, folder, english):
     if lang == 'en': return english
     out = list(NATIVE[lang])
-    left = 1 - sum(x[3] for x in out)
+    mix(folder + MANY + '/')
+    out += [(MANY, 'mix-train', 96, .5), (MANY, 'mix-test', 20, .5)]
+    left = .5 - .5 * sum(x[3] for x in NATIVE[lang])
+    out = [(d, f, n, p if f.startswith('mix') else p / 2) for d, f, n, p in out]
     many = [x for x in english if x[2] > 100]
     for d, f, n, p in many:
         retune(folder + d, folder + d + '-' + lang, ESPEAK[lang])

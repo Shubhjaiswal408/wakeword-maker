@@ -5,7 +5,7 @@ pip install -q torch --index-url https://download.pytorch.org/whl/cpu
 pip install -q -r requirements.txt
 mkdir -p voices
 while read -r sum lang v; do
-  [ "$lang" = all ] || [ "$lang" = "$1" ] || continue
+  [ "$lang" = all ] || { [ "$lang" = other ] && [ -n "$1" ] && [ "$1" != en ]; } || [ "$lang" = "$1" ] || continue
   [ -d voices/$v ] && continue
   curl -fsSL -o voices/v.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$v.tar.bz2
   echo "$sum  voices/v.tar.bz2" | sha256sum -c --quiet      # stop if the file is not the one we know
@@ -17,6 +17,7 @@ d6cde876d7a04502c5f2cb7e2f7413c0040629bc0ba6a5c07b32f27c02c96ed0 all vits-piper-
 2084d321e1d2752f2b64ed3012ba27751df01a80da46f52920098cdcb7e35648 hi vits-piper-hi_IN-pratham-medium
 399d91cc97eb288725633261f26b715f9a971e3bf7ec4fa1d7910cd0080d37eb hi vits-piper-hi_IN-priyamvada-medium
 f0bb7781724951e9c90c49f68abfe821cffcbc198a9ae0031366d045a6ad5488 hi vits-piper-hi_IN-rohan-medium
+82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427 other sherpa-onnx-supertonic-3-tts-int8-2026-05-11
 50487d9c95fdf2191f31d2588569381063ba1591dcd4c7d4bdd30f12b2191714 de vits-piper-de_DE-thorsten-medium
 4e55e6c7ba21700b6fb71e9544e1615bb348f74114799d23395826fdb33ee6f7 de vits-piper-de_DE-thorsten_emotional-medium
 71cbf6b7f646ab74f3c51336151abef41e6c54467ac929ffdb19ed706a07dd7b es vits-piper-es_AR-daniela-high
