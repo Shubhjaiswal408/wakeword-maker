@@ -1,0 +1,30 @@
+{
+ "phrase": "astrolabe",
+ "zip": "Astrolabe_WakeWord.zip",
+ "limits": [
+  4.707287073169937,
+  3.3576220274244406,
+  1.9804700016993593
+ ],
+ "heard": {
+  "quiet room": [
+   98.0,
+   99.3,
+   99.7
+  ],
+  "noise, echo or other voices": [
+   96.0,
+   98.0,
+   98.7
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 335,
+ "warnings": []
+}

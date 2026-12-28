@@ -1,6 +1,8 @@
 [
 "Alexa_WakeWord.wasm",
 "Alexa_WakeWord.zip",
+"Astrolabe_WakeWord.wasm",
+"Astrolabe_WakeWord.zip",
 "BlueChip_WakeWord.wasm",
 "BlueChip_WakeWord.zip",
 "Computer_WakeWord.wasm",
