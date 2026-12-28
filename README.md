@@ -2,11 +2,11 @@
 
 Type a word, get an Arduino library that hears it offline on an ESP32-S3.
 
-## Make one on GitHub
+## Make one on the website
 
-1. Open **Actions > Make a wake word > Run workflow**.
-2. Type the word, for example `hey nova`, and press **Run workflow**.
-3. After about 15 minutes the library ZIP and its test report are in the `libraries` folder.
+Open **https://shubhjaiswal408.github.io/wakeword-maker/**, type a word and send the request. You need a free GitHub account. The library is ready after about 15 minutes, and finished ones are in the `libraries` folder.
+
+Without the website: open a new issue with the title `Wake word: hey nova`. The link appears in the issue.
 
 ## Make one on your own computer (Linux, Python 3.12, g++)
 
@@ -31,4 +31,10 @@ Three or more syllables, such as "hey nova" or "jarvis one". Short words cause m
 
 `vtest/` runs the finished library in the ESP32-S3 emulator.
 
-The base model is LiveKit WakeWord (Apache License 2.0). The noise recordings (ESC-50) are for non-commercial use only, so replace them before selling anything made here.
+## Credits and licences
+
+- Base model: LiveKit WakeWord, Apache License 2.0.
+- Voices: Piper voices (LibriTTS-R, VCTK, L2-ARCTIC). L2-ARCTIC is for non-commercial use only.
+- Sounds in the `data` branch: FLEURS (CC BY 4.0), Multilingual Spoken Words Corpus (CC BY 4.0), ESC-50 (CC BY-NC 3.0). They were cut, mixed and turned into features.
+
+ESC-50 and L2-ARCTIC are non-commercial, so replace them and train again before you sell anything made here.

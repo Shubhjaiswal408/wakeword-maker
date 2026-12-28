@@ -1,0 +1,29 @@
+{
+ "phrase": "jarvis",
+ "zip": "Jarvis_WakeWord.zip",
+ "source": "384 recordings of real people",
+ "heard": {
+  "quiet room": [
+   98.7,
+   98.7,
+   99.5
+  ],
+  "TV playing": [
+   97.9,
+   98.2,
+   98.7
+  ],
+  "3 metres away": [
+   93.8,
+   95.6,
+   96.9
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.7,
+ "warnings": []
+}

@@ -1,0 +1,7 @@
+name: New wake word
+description: Type a word and get an Arduino library for the ESP32-S3
+title: "Wake word: "
+body:
+  - type: markdown
+    attributes:
+      value: "Put the word in the title after `Wake word:`, for example `Wake word: hey nova`. Then press the green button. The download link appears here after about 15 minutes."

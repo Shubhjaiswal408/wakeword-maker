@@ -1,0 +1,23 @@
+{
+ "phrase": "hey nova",
+ "zip": "HeyNova_WakeWord.zip",
+ "heard": {
+  "quiet room": [
+   94.0,
+   98.0,
+   99.0
+  ],
+  "noise, echo or other voices": [
+   92.7,
+   97.0,
+   98.7
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.7,
+ "warnings": []
+}

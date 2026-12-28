@@ -19,6 +19,8 @@ Offline "@PHRASE@" wake word for ESP32-S3.
 
 **Wrong triggers:** use `wake.setSensitivity(@CLASS@::STRICT)`.
 
+**"Microphone did not start":** set Tools > PSRAM to Disabled, the library does not need it.
+
 If your sketch is too big, choose Tools > Partition Scheme > Huge APP. The model takes about 365 KB.
 
 ## Test report
