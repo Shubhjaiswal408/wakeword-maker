@@ -56,10 +56,14 @@ struct alignas(16) Engine::State {
   int16_t mels[5][kMel]; int melPos;        // ring of the last 5 mel frames
   int16_t silu[2][1026];                    // x * sigmoid(x) as a table, for -16..16 and for -128..128
   uint8_t pos[kBlocks]; int hdPos, embPos;
+#if WW_SECOND                               // the second look, a small net that follows the sound all the time; its answer is only used when the first score is high
+  alignas(16) int16_t s1[3][160], s2[5][64], s3[5][64], s4[14][32];
+  int sPos, wait, since; float peak, bonus; // steps until the answer counts, steps since the first score was last high
+#endif
   alignas(16) int16_t hist[7200];           // what each block remembers, back to back
   alignas(16) int16_t hd[5][5 * kMaxCh];
   alignas(16) int16_t emb[kCtx][kEmb], c1[kCtx][kHid], c2[kCtx][kHid];
-  alignas(16) int16_t a[20 * kStemCh], b[20 * kStemCh], t[20 * kStemCh], u[kMaxCh], y[208], w16[208 + 8];
+  alignas(16) int16_t a[20 * kStemCh], b[20 * kStemCh], t[20 * kStemCh], u[kMaxCh], y[208], w16[480 + 8];
 #if WW_FIXED
   int32_t re[256], im[256]; uint64_t pw[260];
 #else
@@ -257,6 +261,10 @@ static void mul(const Layer &L, const int16_t *in, int n, int16_t *out, int outS
 static constexpr int kUp = 22, kDrop = 20;  // the loudest sample is brought to 2^21..2^22; low bits of the 64-bit powers that are dropped
 #endif
 
+#if WW_SECOND
+static constexpr int kGap = 12, kAfter = 2;  // steps: a longer pause starts a new moment; the second look also hears this much after the word
+#endif
+
 bool Engine::begin() {
   if (s_) return true;
 #if defined(ESP_PLATFORM)
@@ -298,6 +306,10 @@ void Engine::reset() {
   memset(S.audio, 0, sizeof(S.audio)); memset(S.mels, 0, sizeof(S.mels)); memset(S.hist, 0, sizeof(S.hist)); memset(S.pos, 0, sizeof(S.pos));
   memset(S.hd, 0, sizeof(S.hd)); memset(S.emb, 0, sizeof(S.emb)); memset(S.c1, 0, sizeof(S.c1)); memset(S.c2, 0, sizeof(S.c2));
   S.melPos = S.hdPos = S.embPos = 0;
+#if WW_SECOND
+  memset(S.s1, 0, sizeof(S.s1)); memset(S.s2, 0, sizeof(S.s2)); memset(S.s3, 0, sizeof(S.s3)); memset(S.s4, 0, sizeof(S.s4));
+  S.sPos = S.wait = 0; S.since = kGap + 1; S.peak = S.bonus = 0;
+#endif
   static const int16_t quiet[kStep] = {0};
   for (int i = 0; i < 40; i++) step(quiet);  // settle on silence
 }
@@ -459,6 +471,38 @@ float Engine::classify(const int16_t *emb) {  // two small convolutions over the
   return r / kCtx + ww_lin[kHid];
 }
 
+#if WW_SECOND
+void Engine::follow(const int16_t *in) {     // one step of the small net: four layers over the last 24 steps, only the newest place of each is calculated
+  State &S = *s_; const int n = S.sPos; S.sPos = n == 209 ? 0 : n + 1;             // 210 = 3 * 5 * 14
+  int16_t *g = S.b;
+  for (int f = 0; f < 5; f++) mul(ww_look[f], in + f * 80, 1, S.s1[n % 3] + f * 32, 32, S.w16, true);
+  for (int i = 0; i < 3; i++) memcpy(g + i * 160, S.s1[(n + 1 + i) % 3], sizeof(S.s1[0]));
+  mul(ww_look[5], g, 1, S.s2[n % 5], 64, S.w16, true);
+  for (int i = 0; i < 3; i++) memcpy(g + i * 64, S.s2[(n + 1 + 2 * i) % 5], sizeof(S.s2[0]));
+  mul(ww_look[6], g, 1, S.s3[n % 5], 64, S.w16, true);
+  for (int i = 0; i < 3; i++) memcpy(g + i * 64, S.s3[(n + 1 + 2 * i) % 5], sizeof(S.s3[0]));
+  mul(ww_look[7], g, 1, S.s4[n % 14], 32, S.w16, true);
+}
+
+float Engine::judge(float first) {           // the first score, corrected by the second look once that has heard the end of the word
+  State &S = *s_;
+  if (first >= ww_look_from) {
+    if (S.since > kGap) { S.wait = kAfter + 1; S.peak = first; }
+    S.since = 0;
+  } else if (S.since <= kGap) S.since++;
+  if (S.since > kGap) return first;
+  if (S.wait) {
+    if (first > S.peak) S.peak = first;
+    if (--S.wait) return ww_look_from;
+    float v = ww_look_lin[14 * 32]; const float *w = ww_look_lin;
+    for (int i = 0; i < 14; i++) { const int16_t *x = S.s4[(S.sPos + i) % 14]; for (int k = 0; k < 32; k++) v += x[k] * *w++; }
+    S.bonus = ww_look_weight * (v > 15 ? 15 : v < -15 ? -15 : v);
+    first = S.peak;
+  }
+  return first + S.bonus;
+}
+#endif
+
 float Engine::step(const int16_t *pcm) {
   State &S = *s_; int16_t *x = S.a; alignas(16) int16_t emb[kEmb];
   for (int m = 0; m < 8; m++) {
@@ -467,9 +511,17 @@ float Engine::step(const int16_t *pcm) {
     stem(x); block(0, x, x); block(1, x, x);
     bool on2 = (m & 3) == 3; block(2, x, on2 ? x : nullptr); if (!on2) continue;
     block(3, x, x); block(4, x, m == 7 ? x : nullptr); if (m != 7) continue;
-    for (int i = 5; i < kBlocks; i++) block(i, x, x);
+    for (int i = 5; i < 8; i++) block(i, x, x);
+#if WW_SECOND
+    follow(x);
+#endif
+    for (int i = 8; i < kBlocks; i++) block(i, x, x);
     headStep(x, emb);
   }
+#if WW_SECOND
+  return judge(classify(emb));
+#else
   return classify(emb);
+#endif
 }
 }  // namespace

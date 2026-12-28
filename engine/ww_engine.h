@@ -25,5 +25,7 @@ class Engine {
   void block(int i, const int16_t *in, int16_t *out);
   void headStep(const int16_t *in, int16_t *emb);
   float classify(const int16_t *emb);
+  void follow(const int16_t *in);           // the second look, only in models that have one
+  float judge(float first);
 };
 }  // namespace
