@@ -1,0 +1,2803 @@
+[
+{
+"call": "4320211",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [
+[
+0,
+171.84
+],
+[
+0,
+370.08
+]
+],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+0,
+290.64
+],
+[
+1,
+383.6
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [
+[
+1,
+26.96
+]
+],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4330115",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [
+[
+1,
+452.96
+]
+],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [
+[
+1,
+132.0
+]
+],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4341191",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+0,
+88.24
+],
+[
+1,
+370.32
+],
+[
+1,
+468.8
+]
+],
+"HelloRobo": [],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [
+[
+1,
+246.96
+]
+],
+"HeyLuna": [
+[
+0,
+477.28
+]
+],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+299.36
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [
+[
+1,
+195.76
+]
+],
+"HiJoy": [
+[
+0,
+454.08
+]
+],
+"HiTelly": [
+[
+1,
+64.4
+]
+],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": [
+[
+0,
+457.84
+],
+[
+1,
+131.92
+],
+[
+1,
+213.84
+],
+[
+1,
+325.52
+]
+]
+}
+},
+{
+"call": "4344338",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+1,
+382.88
+]
+],
+"HelloRobo": [
+[
+1,
+217.04
+]
+],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+0,
+424.16
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [
+[
+1,
+436.8
+]
+],
+"HiJason": [
+[
+0,
+23.52
+]
+],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4344866",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+1,
+237.12
+],
+[
+1,
+400.08
+]
+],
+"HelloRobo": [],
+"HeyBuddy": [],
+"HeyIvy": [
+[
+0,
+263.84
+]
+],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+0,
+258.96
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [
+[
+0,
+178.24
+]
+],
+"HiJason": [],
+"HiJolly": [
+[
+0,
+197.84
+],
+[
+0,
+433.76
+]
+],
+"HiJoy": [
+[
+0,
+433.76
+],
+[
+1,
+28.8
+],
+[
+1,
+144.08
+],
+[
+1,
+240.0
+]
+],
+"HiTelly": [
+[
+1,
+369.6
+],
+[
+1,
+470.56
+]
+],
+"Jarvis": [
+[
+0,
+84.48
+]
+],
+"Mycroft": [],
+"Sophia": [
+[
+0,
+103.6
+],
+[
+1,
+237.12
+]
+]
+}
+},
+{
+"call": "4346923",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [
+[
+0,
+59.76
+]
+],
+"Astrolabe": [],
+"BlueChip": [
+[
+1,
+28.56
+]
+],
+"Computer": [
+[
+1,
+28.56
+],
+[
+1,
+266.48
+]
+],
+"HelloRobo": [
+[
+1,
+338.16
+]
+],
+"HeyBuddy": [
+[
+1,
+132.4
+]
+],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [
+[
+1,
+338.24
+]
+],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [
+[
+0,
+49.52
+]
+],
+"Mycroft": [
+[
+1,
+156.32
+]
+],
+"Sophia": [
+[
+1,
+28.48
+]
+]
+}
+},
+{
+"call": "4359971",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [
+[
+1,
+209.2
+],
+[
+1,
+401.2
+],
+[
+1,
+426.88
+]
+],
+"HeyIvy": [
+[
+0,
+338.48
+],
+[
+0,
+372.0
+]
+],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+0,
+198.72
+]
+],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+196.8
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [
+[
+1,
+338.4
+]
+],
+"Mycroft": [],
+"Sophia": [
+[
+0,
+269.44
+]
+]
+}
+},
+{
+"call": "4360366",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+0,
+454.08
+]
+],
+"HelloRobo": [
+[
+1,
+394.08
+]
+],
+"HeyBuddy": [
+[
+1,
+431.84
+]
+],
+"HeyIvy": [
+[
+0,
+252.64
+]
+],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [
+[
+0,
+220.0
+]
+],
+"HiTelly": [
+[
+0,
+440.48
+]
+],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": [
+[
+0,
+440.48
+]
+]
+}
+},
+{
+"call": "4360674",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [
+[
+0,
+172.08
+]
+],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [
+[
+0,
+474.48
+]
+],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4360717",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [
+[
+0,
+411.44
+]
+],
+"Computer": [
+[
+0,
+411.12
+],
+[
+0,
+474.72
+],
+[
+1,
+171.2
+]
+],
+"HelloRobo": [],
+"HeyBuddy": [
+[
+0,
+304.88
+],
+[
+1,
+31.92
+],
+[
+1,
+239.04
+],
+[
+1,
+406.72
+]
+],
+"HeyIvy": [],
+"HeyKira": [
+[
+0,
+474.64
+]
+],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+1,
+238.48
+]
+],
+"HeyRobin": [],
+"HeySiri": [
+[
+1,
+212.72
+]
+],
+"HeyWanda": [
+[
+1,
+242.32
+]
+],
+"HeyWillow": [],
+"HiAndy": [
+[
+0,
+415.04
+],
+[
+1,
+142.48
+]
+],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [
+[
+1,
+227.52
+]
+],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [
+[
+1,
+387.6
+]
+],
+"Sophia": [
+[
+0,
+474.64
+]
+]
+}
+},
+{
+"call": "4361631",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [],
+"HeyIvy": [
+[
+0,
+200.88
+]
+],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [
+[
+1,
+446.4
+]
+],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [
+[
+1,
+427.12
+]
+],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4364366",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [
+[
+0,
+299.12
+]
+],
+"HeyIvy": [],
+"HeyKira": [
+[
+1,
+205.36
+]
+],
+"HeyLuna": [
+[
+1,
+87.2
+]
+],
+"HeyNova": [
+[
+1,
+201.12
+]
+],
+"HeyPrinter": [],
+"HeyRobin": [
+[
+1,
+370.56
+]
+],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+277.84
+],
+[
+1,
+370.32
+],
+[
+1,
+410.08
+],
+[
+1,
+434.16
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [
+[
+1,
+63.6
+]
+],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [
+[
+1,
+281.52
+]
+],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": [
+[
+0,
+67.68
+]
+]
+}
+},
+{
+"call": "4365948",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [
+[
+1,
+290.32
+]
+],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [
+[
+1,
+174.8
+]
+],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+0,
+29.36
+]
+],
+"HeyWillow": [
+[
+1,
+174.88
+]
+],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [
+[
+0,
+239.28
+]
+],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4366522",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [
+[
+1,
+0.8
+],
+[
+1,
+70.96
+]
+],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [
+[
+0,
+361.84
+]
+],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+393.28
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [
+[
+1,
+253.2
+],
+[
+1,
+278.16
+]
+],
+"HiJoy": [
+[
+0,
+233.92
+],
+[
+1,
+278.24
+]
+],
+"HiTelly": [
+[
+1,
+253.2
+],
+[
+1,
+398.32
+]
+],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4366893",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [
+[
+1,
+47.92
+],
+[
+1,
+147.12
+]
+],
+"BlueChip": [],
+"Computer": [
+[
+0,
+112.16
+]
+],
+"HelloRobo": [
+[
+1,
+359.68
+]
+],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+1,
+358.8
+]
+],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [
+[
+0,
+254.88
+]
+],
+"Mycroft": [
+[
+0,
+116.48
+],
+[
+0,
+197.44
+]
+],
+"Sophia": [
+[
+1,
+395.68
+]
+]
+}
+},
+{
+"call": "4367318",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [
+[
+1,
+459.28
+]
+],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+0,
+0.8
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4367535",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+0,
+207.52
+],
+[
+1,
+110.08
+]
+],
+"HelloRobo": [
+[
+1,
+405.6
+]
+],
+"HeyBuddy": [
+[
+0,
+1.12
+],
+[
+0,
+158.56
+],
+[
+1,
+202.8
+],
+[
+1,
+279.12
+],
+[
+1,
+282.64
+],
+[
+1,
+466.72
+]
+],
+"HeyIvy": [
+[
+1,
+205.12
+]
+],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [
+[
+1,
+340.8
+]
+],
+"HeyPrinter": [
+[
+0,
+138.08
+],
+[
+1,
+229.36
+]
+],
+"HeyRobin": [
+[
+1,
+40.72
+]
+],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+40.64
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [
+[
+0,
+438.48
+]
+],
+"HiJoy": [
+[
+0,
+464.88
+]
+],
+"HiTelly": [
+[
+0,
+438.4
+]
+],
+"Jarvis": [
+[
+0,
+244.48
+]
+],
+"Mycroft": [],
+"Sophia": [
+[
+1,
+7.36
+],
+[
+1,
+110.64
+]
+]
+}
+},
+{
+"call": "4368670",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+1,
+333.76
+]
+],
+"HelloRobo": [
+[
+0,
+153.36
+]
+],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+1,
+67.92
+]
+],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+0.88
+]
+],
+"HeyWillow": [],
+"HiAndy": [
+[
+0,
+367.28
+],
+[
+0,
+442.4
+],
+[
+1,
+285.84
+]
+],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [
+[
+1,
+436.56
+]
+],
+"HiTelly": [
+[
+0,
+367.28
+],
+[
+1,
+84.0
+]
+],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": [
+[
+1,
+9.36
+]
+]
+}
+},
+{
+"call": "4383161",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [
+[
+0,
+49.68
+],
+[
+0,
+404.56
+],
+[
+1,
+26.32
+],
+[
+1,
+104.08
+],
+[
+1,
+323.44
+]
+],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [
+[
+1,
+132.48
+]
+],
+"Sophia": [
+[
+0,
+412.4
+],
+[
+1,
+191.76
+]
+]
+}
+},
+{
+"call": "4384744",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+0,
+325.28
+]
+],
+"HelloRobo": [
+[
+0,
+46.08
+]
+],
+"HeyBuddy": [
+[
+0,
+433.6
+]
+],
+"HeyIvy": [],
+"HeyKira": [
+[
+1,
+174.8
+]
+],
+"HeyLuna": [],
+"HeyNova": [
+[
+1,
+19.76
+]
+],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [
+[
+1,
+174.72
+],
+[
+1,
+225.92
+],
+[
+1,
+449.44
+]
+],
+"HeyWanda": [
+[
+0,
+304.16
+]
+],
+"HeyWillow": [
+[
+0,
+129.04
+]
+],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [
+[
+1,
+37.04
+]
+],
+"Mycroft": [
+[
+1,
+269.04
+]
+],
+"Sophia": []
+}
+},
+{
+"call": "4384964",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [
+[
+1,
+462.05
+]
+],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+0,
+173.12
+],
+[
+0,
+304.64
+]
+],
+"HelloRobo": [],
+"HeyBuddy": [
+[
+0,
+317.68
+],
+[
+1,
+61.6
+],
+[
+1,
+287.84
+]
+],
+"HeyIvy": [
+[
+0,
+160.8
+],
+[
+0,
+285.28
+]
+],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [
+[
+1,
+287.84
+]
+],
+"HeyPrinter": [
+[
+0,
+146.32
+],
+[
+0,
+431.12
+]
+],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+0,
+359.92
+]
+],
+"HeyWillow": [
+[
+0,
+54.32
+]
+],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [
+[
+0,
+390.48
+],
+[
+1,
+229.68
+]
+],
+"HiJoy": [],
+"HiTelly": [
+[
+0,
+42.56
+]
+],
+"Jarvis": [
+[
+1,
+149.68
+]
+],
+"Mycroft": [],
+"Sophia": [
+[
+0,
+251.04
+],
+[
+0,
+317.28
+],
+[
+1,
+124.48
+]
+]
+}
+},
+{
+"call": "4385072",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [
+[
+1,
+39.2
+]
+],
+"Computer": [],
+"HelloRobo": [
+[
+1,
+263.68
+]
+],
+"HeyBuddy": [
+[
+0,
+342.96
+],
+[
+0,
+361.2
+],
+[
+0,
+419.04
+],
+[
+1,
+133.84
+]
+],
+"HeyIvy": [
+[
+1,
+408.16
+]
+],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+0,
+4.08
+],
+[
+0,
+185.92
+]
+],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+0,
+111.68
+],
+[
+1,
+257.84
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [
+[
+1,
+34.72
+]
+],
+"HiJoy": [],
+"HiTelly": [
+[
+1,
+34.72
+]
+],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": [
+[
+1,
+121.12
+],
+[
+1,
+181.04
+]
+]
+}
+},
+{
+"call": "4385388",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [
+[
+0,
+470.24
+]
+],
+"HeyBuddy": [
+[
+0,
+135.92
+],
+[
+1,
+441.28
+]
+],
+"HeyIvy": [],
+"HeyKira": [
+[
+1,
+372.56
+]
+],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [
+[
+0,
+422.4
+]
+],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+367.84
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4386541",
+"seconds": 797.1,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [
+[
+0,
+11.68
+],
+[
+1,
+58.64
+],
+[
+1,
+302.48
+]
+],
+"HeyIvy": [
+[
+1,
+133.12
+]
+],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+1,
+58.64
+]
+],
+"HeyRobin": [],
+"HeySiri": [
+[
+1,
+268.4
+]
+],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [
+[
+0,
+135.2
+]
+],
+"HiTelly": [
+[
+0,
+134.88
+]
+],
+"Jarvis": [
+[
+1,
+297.2
+]
+],
+"Mycroft": [
+[
+1,
+59.44
+],
+[
+1,
+269.76
+]
+],
+"Sophia": [
+[
+0,
+256.0
+]
+]
+}
+},
+{
+"call": "4387332",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+1,
+319.52
+]
+],
+"HelloRobo": [
+[
+0,
+332.08
+]
+],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+0,
+345.92
+]
+],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+323.12
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4387383",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+1,
+442.16
+]
+],
+"HelloRobo": [
+[
+0,
+27.12
+],
+[
+1,
+0.96
+]
+],
+"HeyBuddy": [
+[
+0,
+150.48
+],
+[
+0,
+312.64
+],
+[
+0,
+450.88
+]
+],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4389907",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [
+[
+0,
+25.68
+]
+],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+0,
+417.76
+]
+],
+"HelloRobo": [
+[
+0,
+132.0
+],
+[
+1,
+414.96
+]
+],
+"HeyBuddy": [
+[
+0,
+78.08
+],
+[
+0,
+188.32
+],
+[
+0,
+299.2
+],
+[
+1,
+38.56
+],
+[
+1,
+51.36
+]
+],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [
+[
+1,
+211.28
+]
+],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [
+[
+1,
+5.76
+],
+[
+1,
+420.48
+]
+],
+"Jarvis": [
+[
+0,
+282.48
+],
+[
+1,
+48.08
+],
+[
+1,
+463.84
+]
+],
+"Mycroft": [],
+"Sophia": []
+}
+},
+{
+"call": "4392809",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+1,
+409.92
+]
+],
+"HelloRobo": [],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+1,
+368.24
+]
+],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [
+[
+1,
+301.2
+]
+],
+"Mycroft": [],
+"Sophia": [
+[
+1,
+409.52
+]
+]
+}
+},
+{
+"call": "4397800",
+"seconds": 960.0,
+"wakenet": {
+"wn10_alexa": [],
+"wn10_heynova": [],
+"wn10_en_heybuddy": [],
+"wn10_sophia": [],
+"wn9_alexa": [],
+"wn9_jarvis_tts": [],
+"wn9_computer_tts": [],
+"wn9_sophia_tts": [],
+"wn9_heywillow_tts": [],
+"wn9_heywanda_tts": [],
+"wn9_hijason_tts2": [],
+"wn9_hijoy_tts": [],
+"wn9_heyivy_tts2": [],
+"wn9_heyprinter_tts": [],
+"wn9_astrolabe_tts": [],
+"wn9_bluechip_tts2": [],
+"wn9_hifairy_tts2": [],
+"wn9_heykira_tts3": [],
+"wn9_hiandy_tts2": [],
+"wn9_hijolly_tts2": [],
+"wn9_hitelly_tts": [],
+"wn9_mycroft_tts": []
+},
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [
+[
+0,
+373.28
+]
+],
+"HelloRobo": [],
+"HeyBuddy": [
+[
+0,
+291.92
+]
+],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
+}
+]
