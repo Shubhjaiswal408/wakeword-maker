@@ -1,0 +1,32 @@
+{
+ "phrase": "hi joy",
+ "zip": "HiJoy_WakeWord.zip",
+ "limits": [
+  1.8399569392204285,
+  1.2933738827814523,
+  0.22373930367393768
+ ],
+ "heard": {
+  "quiet room": [
+   96.3,
+   97.7,
+   99.0
+  ],
+  "noise, echo or other voices": [
+   94.7,
+   96.0,
+   98.0
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 269,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}
