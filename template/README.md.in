@@ -12,7 +12,7 @@ Offline "@PHRASE@" wake word for ESP32-S3. The same ZIP works in the Arduino IDE
 ## ESP-IDF (5.1 or newer)
 
 1. Unzip it into the `components` folder of your project, so that you have `components/@CLASS@/CMakeLists.txt`.
-2. Add `@CLASS@` to `REQUIRES` in `main/CMakeLists.txt`, and rename `main.c` to `main.cpp` if you have one. The build downloads Espressif's `esp-dsp` by itself.
+2. Add `@CLASS@` to `REQUIRES` in `main/CMakeLists.txt`, and rename `main.c` to `main.cpp` if you have one.
 3. In `idf.py menuconfig` set the CPU frequency to 240 MHz.
 
 Or start from the ready project: `cd extras/esp-idf-example`, then `idf.py set-target esp32s3` and `idf.py flash monitor`. The code is in `main/main.cpp`.
@@ -33,7 +33,7 @@ Or start from the ready project: `cd extras/esp-idf-example`, then `idf.py set-t
 
 **"Microphone did not start"** in the Arduino IDE: set Tools > PSRAM to Disabled, the library does not need it.
 
-If your sketch is too big, in the Arduino IDE choose Tools > Partition Scheme > Huge APP. The model takes about 365 KB.
+If your sketch is too big, in the Arduino IDE choose Tools > Partition Scheme > Huge APP. The model takes about 220 KB.
 
 ## Test report
 

@@ -169,7 +169,7 @@ for p in plans:
     torch.save(best.state_dict(), f'out/{name}_{p}.pt')
     os.makedirs('out/' + p, exist_ok=True)
     f = f'out/{p}/ww_model.h'
-    export_c.export(F, best, f, dict(note=f'Wake word: {low}'))
+    export_c.export(F, best, f, dict(note=f'Wake word: {low}'), export_c.calibration(test, fl))
     pack.pack(low, f, t[:3], 'experiment', 'out/' + p, low)
     os.remove(f)
     say(p, 'done')
