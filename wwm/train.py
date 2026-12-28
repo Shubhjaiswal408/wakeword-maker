@@ -15,7 +15,7 @@ def scene(rng,c,ctx,neg=False):
     if rng.random()<.12: p=ctx(rng,L); x[min(L,e+800):]+=p[min(L,e+800):]*rng.uniform(.3,1.)
     return x,e
 def make(cl,n,seed,neg,F,ctx,bs=64):
-    rng=np.random.default_rng(seed); au=Aug(seed); H=np.zeros((n,W,80,5),'float16'); E=np.zeros(n,'int64')
+    rng=np.random.default_rng(seed); au=Aug(seed,p_noise=.65,p_rir=.4,snr_db=(-3.,35.)); H=np.zeros((n,W,80,5),'float16'); E=np.zeros(n,'int64')
     for k in range(0,n,bs):
         b=[scene(rng,cl[int(rng.integers(len(cl)))],ctx,neg) for _ in range(min(bs,n-k))]; H[k:k+len(b)]=squeeze(F.lower(au(torch.from_numpy(np.stack([q[0] for q in b])))).numpy()); E[k:k+len(b)]=[q[1] for q in b]
     return torch.from_numpy(H),torch.from_numpy(E)

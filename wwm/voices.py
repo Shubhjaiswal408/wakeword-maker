@@ -58,7 +58,8 @@ def sound_alikes(phrase):
         out+=[' '.join(ws[:i]+[x]+ws[i+1:]) for x in N[i][:40]]          # one word swapped
     parts=[' '.join(ws[:k]) for k in range(1,len(ws))]+[' '.join(ws[k:]) for k in range(1,len(ws))]
     return out+parts*max(1,len(out)//(4*len(parts)))                       # only half of the phrase
-def spellings(phrase): W=' '.join(w.capitalize() for w in phrase.split()); return [phrase.lower(),W+'.',W+'!',W+'?',W+',']
+SAY={'mycroft':'my croft'}                                # words that the voices read wrongly, written the way they sound
+def spellings(phrase): phrase=' '.join(SAY.get(w,w) for w in phrase.lower().split()); W=' '.join(w.capitalize() for w in phrase.split()); return [phrase.lower(),W+'.',W+'!',W+'?',W+',']
 def real_alikes(phrase):
     """single words to look up in the shared speech: sounds close to a word of the phrase, and for a phrase its own words said alone"""
     ws=phrase.lower().split(); return sorted({x for w in ws for x in near(w,least=.6 if len(ws)==1 else .95)}|(set(ws) if len(ws)>1 else set()))
