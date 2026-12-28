@@ -35,6 +35,7 @@ function roman(p) {
     return s;
   }).filter(Boolean).join(' ');
 }
+const times = n => n === 1 ? 'once' : `${n} times`;
 const split = w => { const m = /^([a-z]{2}): (.*)$/.exec(w); return m ? [m[1], m[2]] : ['en', w]; }, bare = w => split(w)[1];
 const full = s => $('lang').value === 'en' ? plain(s) : `${$('lang').value}: ${plain(s)}`;
 const libName = w => { const [l, p] = split(tidy(w)); return (l === 'en' ? plain(p) : `${roman(plain(p))} ${TONGUES[l].toLowerCase()}`).split(' ').map(x => x[0].toUpperCase() + x.slice(1)).join('') + '_WakeWord'; };
@@ -108,8 +109,8 @@ async function showReady(name, w) {
     if (!r) return;
     const dl = el('dl', { className: 'stats' });
     for (const [k, v] of Object.entries(r.heard)) dl.append(el('div', {}, el('dt', {}, `Heard, ${k}`), el('dd', {}, `${Math.round(v[level])}%`)));
-    dl.append(el('div', {}, el('dt', {}, `Woke up by mistake in ${r.hours.toFixed(1)} hours of talking`), el('dd', {}, `${r.wrong[level]} times`)));
-    if (r.local) dl.append(el('div', {}, el('dt', {}, `In ${r.local.hours.toFixed(1)} hours of ${TONGUES[r.lang]} talking it never met before`), el('dd', {}, `${r.local.wrong[level]} times`)));
+    dl.append(el('div', {}, el('dt', {}, `Woke up by mistake in ${r.hours.toFixed(1)} hours of talking`), el('dd', {}, times(r.wrong[level]))));
+    if (r.local) dl.append(el('div', {}, el('dt', {}, `In ${r.local.hours.toFixed(1)} hours of ${TONGUES[r.lang]} talking it never met before`), el('dd', {}, times(r.local.wrong[level]))));
     stats.replaceChildren(dl, el('p', { className: 'small' }, r.source ? `Tested with ${r.source}.` : 'Tested with computer voices. Real people can score lower.'), ...(r.warnings || []).map(t => el('p', { className: 'small' }, t)));
   };
   const seg = el('div', { className: 'seg', role: 'radiogroup', 'aria-label': 'Sensitivity' }); fillSeg(seg); fill(); lastReady = fill;

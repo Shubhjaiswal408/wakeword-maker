@@ -22,16 +22,26 @@ python make.py "hey nova"
 
 The library is then in `out/`. No graphics card is needed.
 
+For Hindi (`hi`), Spanish (`es`), German (`de`) or French (`fr`):
+
+```
+git clone --branch lang-hi --depth 1 <this repository> lang && cp lang/*.npz lang/lang.json base/
+./setup.sh hi
+python make.py "नमस्ते रोबो" --lang hi
+```
+
 ## Good words
 
-Three or more syllables, such as "hey nova" or "jarvis one". Short words cause more mistakes. English pronunciation only for now.
+Three or more syllables, such as "hey nova" or "jarvis one". Short words cause more mistakes. Languages other than English are newer and less tested.
 
 ## How it works
 
 1. `wwm/voices.py` speaks the word 1,800 times with about 800 computer voices, plus 900 sound-alikes such as "hey lava".
-2. `wwm/train.py` mixes them with rooms, noise and other talkers, and trains only the last part of a free model made by LiveKit.
+2. `wwm/train.py` mixes them with rooms, noise and other talkers, and trains only the last part of a free model made by LiveKit. It does this three times and keeps the best result, or the average of the three.
 3. `make.py` tests it with voices it never heard and with hours of normal talking, and picks the three limits.
 4. `tools/` writes the model as C++ and packs it with the engine in `engine/`.
+
+For other languages, `wwm/languages.py` picks the voices and the sound-alikes. `tools/language.py` prepares hours of real talking in that language (branches `lang-..`).
 
 `vtest/` runs the finished library in the ESP32-S3 emulator.
 
@@ -46,10 +56,13 @@ Three or more syllables, such as "hey nova" or "jarvis one". Short words cause m
 
 - Base model: [LiveKit WakeWord](https://github.com/livekit/livekit-wakeword), Apache License 2.0. Parts of its code are in `wwm/lkt`, changed for this project.
 - Voices, through [Piper](https://github.com/rhasspy/piper): LibriTTS-R and VCTK (CC BY 4.0), L2-ARCTIC ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).
+- Voices for other languages: [Supertonic 3](https://github.com/supertone-inc/supertonic) by Supertone (code MIT, model OpenRAIL-M). Piper voices: Pratham and Priyamvada ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)), Rohan (IndicTTS, IIT Madras), Sharvard (CC BY 3.0), Claude (Apache 2.0), Ald (Unlicense), Daniela (CC BY-SA 4.0), Thorsten (CC0), UPMC (CC BY-SA 4.0), SIWIS (CC BY 4.0).
+- The `lang-..` branches hold features calculated from FLEURS by Google (CC BY 4.0).
 - The `data` branch holds sounds and features cut, mixed or calculated from:
+  - [Earnings-21](https://github.com/revdotcom/speech-datasets) by Rev ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)): 14 calls, none of them used in the comparison.
   - FLEURS by Google ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - [Multilingual Spoken Words Corpus](https://mlcommons.org/datasets/multilingual-spoken-words/) by MLCommons ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - [ESC-50](https://github.com/karolpiczak/ESC-50) by Karol J. Piczak ([CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)). The author of every clip is listed in its [LICENSE file](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE).
 - Fonts on the website: Gabarito, Instrument Sans and Red Hat Mono ([SIL Open Font License](https://openfontlicense.org/)).
 
-**Non-commercial use only.** ESC-50 and L2-ARCTIC do not allow commercial use, so do not sell the `data` branch or anything made here. To sell, replace both and train again.
+**Non-commercial use only.** ESC-50, L2-ARCTIC and two Hindi voices do not allow commercial use, so do not sell the `data` branch or anything made here. To sell, replace them and train again.
