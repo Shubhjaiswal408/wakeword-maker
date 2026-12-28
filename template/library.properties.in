@@ -1,7 +1,7 @@
 name=@CLASS@
 version=1.1.0
-author=Wake word maker
-maintainer=Wake word maker
+author=Waketlist
+maintainer=Waketlist
 sentence=Offline "@PHRASE@" wake word for ESP32-S3.
 paragraph=Listens to an I2S microphone and tells your sketch when it hears "@PHRASE@". No internet needed.
 category=Signal Input/Output

@@ -1,4 +1,4 @@
-// "@PHRASE@" wake word for ESP32-S3. Works offline, in the Arduino IDE and in ESP-IDF. Made by the wake word maker.
+// "@PHRASE@" wake word for ESP32-S3. Works offline, in the Arduino IDE and in ESP-IDF. Made with Waketlist.
 //
 //   #include <@CLASS@.h>
 //   @CLASS@ wake;
