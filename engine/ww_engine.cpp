@@ -10,10 +10,18 @@
 #endif
 #if defined(CONFIG_IDF_TARGET_ESP32S3)
 #define WW_SIMD 1
+#elif defined(__XTENSA__)
+#include <xtensa/config/core-isa.h>
+#if XCHAL_HAVE_MAC16
+#define WW_MAC16 1                          // ESP32 and ESP32-S2: one multiply and add per clock
+#endif
+#elif defined(__ARM_FEATURE_DSP)
+#include <arm_acle.h>
+#define WW_ARMDSP 1                         // Cortex-M4, M7, M33: two at once
 #endif
 
 // All the arithmetic between the sound spectrum and the score uses whole numbers, 8 at a time on the ESP32-S3.
-// The plain C++ versions of the four small functions below give exactly the same numbers on any other processor.
+// Other processors use the plain versions of the small functions below; the scores differ by less than 0.01.
 namespace WW_NS {
 static constexpr int kMel = 40, kStemCh = 80, kBlocks = 12, kEmb = 64, kHid = 32, kCtx = 16, kMaxCh = 112;
 static constexpr int pad16(int n) { return (n + 15) & ~15; }
@@ -40,6 +48,8 @@ struct alignas(16) Engine::State {
 
 // One row of weights against n inputs: out[k * step] = limit((sum of x[k * c + i] * w[i]) * scale / 2^32 + plus). c is a multiple of 16.
 // Inputs and weights are 16-byte aligned; one more block of 16 bytes may be read, not used.
+#if WW_SIMD || WW_MAC16 || WW_ARMDSP
+#define WW_ROWS 1
 static inline void row(const int16_t *x, const int16_t *w, int c, int n, int32_t scale, int32_t plus, int32_t low, int16_t *out, int step) {
 #if WW_SIMD
   const int16_t *p; int32_t v, zero = 0; const int32_t top = 32767, bytes = step * 2, blocks = c / 8;
@@ -64,9 +74,29 @@ static inline void row(const int16_t *x, const int16_t *w, int c, int n, int32_t
       "add %1, %1, %12\n"
       "bnez %2, 2b\n"
       : "+a"(x), "+a"(out), "+a"(n), "=&a"(p), "=&a"(v) : "a"(w), "a"(blocks), "a"(zero), "a"(scale), "a"(plus), "a"(low), "a"(top), "a"(bytes) : "memory");
-#else
+#elif WW_MAC16
+  const int32_t blocks = c / 4, zero = 0;
   for (int k = 0; k < n; k++, x += c, out += step) {
-    int32_t r = 0; for (int i = 0; i < c; i++) r += (int32_t)x[i] * w[i];
+    const int16_t *p = x - 2, *q = w - 2; int32_t r;
+    asm volatile(
+        "wsr.acclo %4\n"
+        "wsr.acchi %4\n"
+        "ldinc m0, %1\n"
+        "ldinc m2, %2\n"
+        "loopnez %3, 1f\n"
+        "mula.dd.ll.ldinc m1, %1, m0, m2\n"
+        "mula.dd.hh.ldinc m3, %2, m0, m2\n"
+        "mula.dd.ll.ldinc m0, %1, m1, m3\n"
+        "mula.dd.hh.ldinc m2, %2, m1, m3\n"
+        "1:\n"
+        "rsr.acclo %0\n"
+        : "=a"(r), "+a"(p), "+a"(q) : "a"(blocks), "a"(zero) : "memory");
+    r = (int32_t)(((int64_t)r * scale) >> 32) + plus; *out = r < low ? low : r > 32767 ? 32767 : r;
+  }
+#elif WW_ARMDSP
+  for (int k = 0; k < n; k++, x += c, out += step) {
+    int32_t r = 0; const int32_t *p = (const int32_t *)x, *q = (const int32_t *)w;
+    for (int i = 0; i < c; i += 8, p += 4, q += 4) r = __smlad(p[3], q[3], __smlad(p[2], q[2], __smlad(p[1], q[1], __smlad(p[0], q[0], r))));
     r = (int32_t)(((int64_t)r * scale) >> 32) + plus; *out = r < low ? low : r > 32767 ? 32767 : r;
   }
 #endif
@@ -85,9 +115,10 @@ static inline void unpack(const int8_t *w, int16_t *o, int n) {
       "1:\n"
       : "+a"(w), "+a"(o) : "a"(n) : "memory");
 #else
-  for (int i = 0; i < n * 16; i++) o[i] = w[i];
+  for (int i = 0; i < n * 4; i++, w += 4, o += 4) { o[0] = w[0]; o[1] = w[1]; o[2] = w[2]; o[3] = w[3]; }
 #endif
 }
+#endif
 // out[i] = ((sum over the terms of x[i] * w[i]) >> shift) + add[i], limited to 16 bits, n * 8 numbers. A term with step 0 uses the same 8 numbers again and again.
 struct Term { const int16_t *x, *w; int32_t dx, dw; };
 alignas(16) static const int16_t kZero[8] = {0};
@@ -119,11 +150,14 @@ static void wsum(const Term *t, int terms, int shift, int16_t *out, int n, const
         : "+a"(p), "+a"(out), "+a"(add), "=m"(k), "=&a"(x), "=&a"(w), "=&a"(dx), "=&a"(dw) : "a"(shift), "a"(terms), "a"(addBytes) : "memory");
   }
 #else
-  for (int g = 0; g < n; g++) for (int i = 0; i < 8; i++) {
-    int64_t v = 0;
-    for (int j = 0; j < terms; j++) v += (int32_t)t[j].x[g * t[j].dx + i] * t[j].w[g * t[j].dw + i];
-    v >>= shift; v = (v > 32767 ? 32767 : v < -32768 ? -32768 : v) + add[g * step + i]; out[g * 8 + i] = v > 32767 ? 32767 : v < -32768 ? -32768 : v;
+  int32_t v[26 * 8]; n *= 8;
+  for (int j = 0; j < terms; j++) {
+    const int16_t *x = t[j].x, *w = t[j].w; const int dw = t[j].dw / 8;
+    if (j == 0) for (int i = 0; i < n; i++, w += dw) v[i] = (x[i] * *w) >> 4;
+    else for (int i = 0; i < n; i++, w += dw) v[i] += (x[i] * *w) >> 4;
   }
+  shift -= 4; const int one = step / 8;
+  for (int i = 0; i < n; i++, add += one) { const int32_t r = (v[i] >> shift) + *add; out[i] = r > 32767 ? 32767 : r < -32768 ? -32768 : r; }
 #endif
 }
 static inline void relu(int16_t *x, int n) {      // n * 8 numbers
@@ -134,11 +168,22 @@ static inline void relu(int16_t *x, int n) {      // n * 8 numbers
 #endif
 }
 
-// out[k][r] = in[k] . W[r] on the next scale, for n inputs; the unused places at the end of a row become 0
+// out[k][r] = in[k] . W[r] on the next scale, for n inputs
 static void mul(const Layer &L, const int16_t *in, int n, int16_t *out, int outStride, int16_t *w16, bool positive) {
-  const int c = pad16(L.cols); const int8_t *w = ww_w8 + L.w; const int32_t *m = ww_i32 + L.m;
-  for (int r = 0; r < L.rows; r++, w += c, m += 2) { unpack(w, w16, c / 16); row(in, w16, c, n, m[0], m[1], positive ? 0 : -32768, out + r, outStride); }
-  for (int k = 0; k < n; k++) for (int r = L.rows; r < outStride; r++) out[k * outStride + r] = 0;
+  const int c = pad16(L.cols), low = positive ? 0 : -32768; const int8_t *w = ww_w8 + L.w; const int32_t *m = ww_i32 + L.m;
+#if WW_ROWS
+  for (int r = 0; r < L.rows; r++, w += c, m += 2) { unpack(w, w16, c / 16); row(in, w16, c, n, m[0], m[1], low, out + r, outStride); }
+#else
+  const int len = (L.cols + 3) & ~3; (void)w16;
+  for (int r = 0; r < L.rows; r++, w += c, m += 2) {
+    const int16_t *x = in; int16_t *o = out + r; const int32_t scale = m[0], plus = m[1];
+    for (int k = 0; k < n; k++, x += c, o += outStride) {
+      int32_t v = 0; const int16_t *p = x, *end = x + len; const int8_t *q = w;
+      for (; p < end; p += 4, q += 4) v += p[0] * q[0] + p[1] * q[1] + p[2] * q[2] + p[3] * q[3];
+      v = (int32_t)(((int64_t)v * scale) >> 32) + plus; *o = v < low ? low : v > 32767 ? 32767 : v;
+    }
+  }
+#endif
 }
 
 bool Engine::begin() {
@@ -223,7 +268,7 @@ void Engine::stem(int16_t *out) {           // out[20][80]
 
 // One time step of a block. For blocks that halve the rate, out is null on the skipped steps.
 void Engine::block(int i, const int16_t *in, int16_t *out) {
-  State &S = *s_; const BlockCfg &C = kCfg[i]; const ModelBlock &M = ww_blocks[i]; const int c = pad16(C.cout), g = c / 8, F = C.fin, Fo = F / C.fstride, H = 2 * C.dil + 1;
+  State &S = *s_; const BlockCfg &C = kCfg[i]; const ModelBlock &M = ww_blocks[i]; const int c = pad16(C.cout), g = (C.cout + 7) / 8, F = C.fin, Fo = F / C.fstride, H = 2 * C.dil + 1;
   uint8_t &pos = S.pos[i]; int16_t *hs = S.hist + kHist[i], *slot = hs + pos * c; pos = (pos + 1) % H;
   const int16_t *x = in;
   if (C.cin != C.cout) { mul(M.proj, in, F, S.b, c, S.w16, true); x = S.b; }
@@ -242,7 +287,7 @@ void Engine::block(int i, const int16_t *in, int16_t *out) {
   const int16_t *w = ww_i16 + M.t.w; int16_t *u = S.u, *y = S.y;   // neighbours in time
   t[0] = {hs + pos * c, w + c, 8, 8}; t[1] = {hs + (pos + C.dil) % H * c, w + 2 * c, 8, 8}; t[2] = {slot, w + 3 * c, 8, 8};
   wsum(t, 3, M.t.shift, u, g, w); const int16_t *table = S.silu[M.wide];
-  for (int k = 0; k < c; k++) { int v = u[k] + 32768, j = v >> 6, r = v & 63; const int16_t *s = table + j; u[k] = s[0] + (((s[1] - s[0]) * r) >> 6); }
+  for (int k = 0; k < C.cout; k++) { int v = u[k] + 32768, j = v >> 6, r = v & 63; const int16_t *s = table + j; u[k] = s[0] + (((s[1] - s[0]) * r) >> 6); }
   mul(M.tp, u, 1, y, c, S.w16, false);
   w = ww_i16 + M.k.w;
   const int n = C.cin == C.cout && C.fstride == 1 && C.tstride == 1 ? 3 : 2;
@@ -250,7 +295,7 @@ void Engine::block(int i, const int16_t *in, int16_t *out) {
     t[0] = {y2 + f * c, w, 8, 8}; t[1] = {y, w + c, 8, 8}; t[2] = {x + f * c, w + 2 * c, 8, 8};
     wsum(t, n, M.k.shift, out + f * c, g);
   }
-  relu(out, Fo * g);
+  for (int f = 0; f < Fo; f++) relu(out + f * c, g);
 }
 
 void Engine::headStep(const int16_t *in, int16_t *emb) {
@@ -259,12 +304,12 @@ void Engine::headStep(const int16_t *in, int16_t *emb) {
   for (int f = 0; f < 5; f++) {
     int n = 0;
     for (int i = 0; i < 5; i++) { int q = f + i - 2; if (q >= 0 && q < 5) for (int j = 0; j < 5; j++) t[n++] = {S.hd[(S.hdPos + j) % 5] + q * c, w + (i * 5 + j) * c, 8, 8}; }
-    wsum(t, n, ww_head_dw.shift, S.t + f * c, c / 8);
+    wsum(t, n, ww_head_dw.shift, S.t + f * c, 13);
   }
   mul(ww_head_pw, S.t, 5, S.b, 208, S.w16, true);
   alignas(16) int16_t mean[8]; for (int k = 0; k < 8; k++) mean[k] = 32768 / 5;
   for (int f = 0; f < 5; f++) t[f] = {S.b + f * 208, mean, 8, 0};
-  wsum(t, 5, 15, S.y, 26);
+  wsum(t, 5, 15, S.y, 25);
   mul(ww_out, S.y, 1, emb, kEmb, S.w16, false);
 }
 

@@ -56,7 +56,7 @@ def write(P,R,path,note,room=3):
             else: k=e<best[0]; best[1][k]=q[k]; best[2]=np.where(k,m*g,best[2]); best[0]=np.minimum(e,best[0])
         y=np.zeros((r,pad(c)),'int8'); y[:,:c]=best[1]; o='{%d, %d, %d, %d}'%(size(W8),size(I32),r,c); M=np.round(best[2]*A/sout*2.**32); assert np.abs(M).max()<2**31,(path,M.max()); b=np.round(np.broadcast_to(np.asarray(B,'float64')/sout,(r,))+.5); W8.append(y.reshape(-1)); I32.append(np.stack([M,np.clip(b,-2**30,2**30)],1).astype('int32').reshape(-1)); return o
     def total(rows,c,plus=()):                          # 16 bit weights that share one shift; the rows in plus are only added at the end
-        a=np.zeros((len(rows),pad(c))); a[:,:c]=rows; f=np.array([k not in plus for k in range(len(a))]); s=int(np.floor(np.log2(32767/np.abs(a[f]).max()))); s=min(s,20); assert s>=0; a[~f]/=2.**s; o='{%d, %d}'%(size(I16),s); I16.append(np.round(a*2.**s).clip(-32767,32767).astype('int16').reshape(-1)); return o
+        a=np.zeros((len(rows),pad(c))); a[:,:c]=rows; f=np.array([k not in plus for k in range(len(a))]); s=int(np.floor(np.log2(32767/np.abs(a[f]).max()))); s=min(s,20); assert s>=4; a[~f]/=2.**s; o='{%d, %d}'%(size(I16),s); I16.append(np.round(a*2.**s).clip(-32767,32767).astype('int16').reshape(-1)); return o
     D=[]; s=unit(R['mel']); up=1/(P['mel']['scale']*s); n=unit(R['stem']); D.append('static const Layer ww_stem = '+layer(P['stem'],s,n,P['stemA'],P['stemB'])+';'); s=n; B=[]
     for b,C,r in zip(P['b'],CFG,R['b']):
         ci,o,F,fs,ts,d=C; pr='{0, 0, 0, 0}'
