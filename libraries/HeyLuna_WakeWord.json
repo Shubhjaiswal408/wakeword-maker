@@ -1,0 +1,30 @@
+{
+ "phrase": "hey luna",
+ "zip": "HeyLuna_WakeWord.zip",
+ "limits": [
+  4.1428191662180325,
+  3.353827357323098,
+  1.6159382462592475
+ ],
+ "heard": {
+  "quiet room": [
+   86.3,
+   90.7,
+   97.7
+  ],
+  "noise, echo or other voices": [
+   74.0,
+   83.7,
+   95.7
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 449,
+ "warnings": []
+}
