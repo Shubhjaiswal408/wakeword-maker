@@ -1,0 +1,30 @@
+{
+ "phrase": "hi telly",
+ "zip": "HiTelly_WakeWord.zip",
+ "limits": [
+  1.100131332877936,
+  0.3437121659590048,
+  -0.5365786254242266
+ ],
+ "heard": {
+  "quiet room": [
+   99.3,
+   99.7,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   96.3,
+   97.7,
+   98.3
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 391,
+ "warnings": []
+}
