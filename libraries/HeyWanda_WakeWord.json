@@ -1,0 +1,30 @@
+{
+ "phrase": "hey wanda",
+ "zip": "HeyWanda_WakeWord.zip",
+ "limits": [
+  0.6967439949949039,
+  0.3316247910606762,
+  -0.03642079047494917
+ ],
+ "heard": {
+  "quiet room": [
+   99.7,
+   99.7,
+   99.7
+  ],
+  "noise, echo or other voices": [
+   99.0,
+   99.3,
+   99.3
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 259,
+ "warnings": []
+}
