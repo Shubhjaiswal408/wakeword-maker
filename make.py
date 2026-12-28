@@ -7,7 +7,7 @@ def check(p):
     if len(p.split())>3: sys.exit('Use at most 3 words.')
     return p.replace("'",'')
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('phrase'); a.add_argument('--steps',type=int,default=800); a.add_argument('--voices',type=int,default=1800); a.add_argument('--out',default=R+'/out'); a.add_argument('--workers',type=int,default=os.cpu_count()); o=a.parse_args(); phrase=check(o.phrase); low=phrase.lower(); t0=time.time(); say=lambda *x:print(f'[{time.time()-t0:5.0f}s]',*x,flush=True); os.makedirs(o.out,exist_ok=True)
+    a=argparse.ArgumentParser(); a.add_argument('phrase'); a.add_argument('--steps',type=int,default=1300); a.add_argument('--voices',type=int,default=1800); a.add_argument('--out',default=R+'/out'); a.add_argument('--workers',type=int,default=os.cpu_count()); o=a.parse_args(); phrase=check(o.phrase); low=phrase.lower(); t0=time.time(); say=lambda *x:print(f'[{time.time()-t0:5.0f}s]',*x,flush=True); os.makedirs(o.out,exist_ok=True)
     from wwm import voices
     alike=voices.sound_alikes(low); say('sounds similar:',', '.join(dict.fromkeys(alike[:12]))); sp=voices.spellings(low)
     pos,adv,test=voices.speak([(sp,o.voices,1,'train'),(alike,900,2,'train'),(sp,300,5,'test')],o.workers); say(len(pos),'wake word clips,',len(adv),'sound-alikes,',len(test),'test clips')

@@ -61,7 +61,7 @@ def build():
         except subprocess.CalledProcessError as e: print('progress comment failed:', e.stderr)   # never stop the work for this
     for l in p.stdout:
         print(l, end='', flush=True); m = re.search(r'step (\d+) loss', l)
-        if m and int(m[1]) % 200 == 0: update('train', 'Training on the voices and 16 hours of other sounds.', int(m[1]) // 8)
+        if m and int(m[1]) % 200 == 0: update('train', 'Training on the voices and 16 hours of other sounds.', int(m[1]) // 13)
         for k, s, t in marks:
             if k in l and l.startswith('['): update(s, f'**{w}**: {t}')
     if p.wait(): sys.exit('make.py failed')
