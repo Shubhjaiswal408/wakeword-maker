@@ -39,11 +39,11 @@ page = f'''<!-- compare -->
   <div class="cost">
     <h3>What each one needs</h3>
     <table><thead><tr><td></td><th scope="col">Waketlist</th><th scope="col">WakeNet 9</th></tr></thead><tbody>
-      <tr><th scope="row">Share of one processor core</th><td>46%</td><td>7 to 13%</td></tr>
+      <tr><th scope="row">Share of one processor core</th><td>About 14%, estimated</td><td>7 to 13%, measured</td></tr>
       <tr><th scope="row">PSRAM</th><td>Not needed</td><td>317 KB</td></tr>
       <tr><th scope="row">Words</th><td>Any you type, in five languages</td><td>Espressif's list, in several languages</td></tr>
     </tbody></table>
-    <p>Measured on two ESP32-S3 boards with the word "Jarvis". WakeNet is much lighter on the processor.</p>
+    <p>For the word "Jarvis" on an ESP32-S3. Our first engine took 46% of a core on a real board. The new one needs about 30% of its instructions in Espressif's emulator, which gives the estimate. WakeNet was measured on a real board.</p>
   </div>
   <details><summary>{len({w["word"] for w in R["voices"]})} more words, spoken by computer voices</summary><p>{R["voices_note"]}</p>{more()}</details>
   <details><summary>How we tested, and what this does not show</summary><ul>{"".join(f"<li>{t}</li>" for t in R["method"])}</ul>

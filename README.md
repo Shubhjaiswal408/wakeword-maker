@@ -1,10 +1,10 @@
 # Waketlist
 
-Type a word, get a library that hears it offline on an ESP32-S3. The same ZIP works in the Arduino IDE and in ESP-IDF (5.1 or newer).
+Type a word, get a library that hears it offline on an ESP32-S3. It also compiles for the other ESP32 chips, Raspberry Pi Pico 2 and STM32 F4/H7, but has only been run on a real ESP32-S3 so far. The same ZIP works in the Arduino IDE and in ESP-IDF (5.1 or newer).
 
 ## Make one on the website
 
-Open **https://shubhjaiswal408.github.io/wakeword-maker/**, type a word and wait. No account is needed. The library is ready after about 15 minutes, and finished ones are in the `libraries` folder.
+Open **https://shubhjaiswal408.github.io/wakeword-maker/**, type a word and wait. No account is needed. The library is ready after about 25 minutes, and finished ones are in the `libraries` folder.
 
 Without the website: open a new issue with the title `Wake word: hey nova`. The link appears in the issue.
 
@@ -17,6 +17,7 @@ The website can also run a finished word in the browser, through the visitor's m
 ```
 git clone --branch data --depth 1 <this repository> base
 ./setup.sh
+gh release download sounds-1 -D base      # hours of real phone calls
 python make.py "hey nova"
 ```
 
@@ -37,7 +38,7 @@ Three or more syllables, such as "hey nova" or "jarvis one". Short words cause m
 ## How it works
 
 1. `wwm/voices.py` speaks the word 1,800 times with about 800 computer voices, plus 900 sound-alikes such as "hey lava".
-2. `wwm/train.py` mixes them with rooms, noise and other talkers, and trains only the last part of a free model made by LiveKit. It does this three times and keeps the best result, or the average of the three.
+2. `wwm/train.py` mixes them with rooms, noise and other talkers, and trains only the last part of a free model made by LiveKit. It does this twice and keeps the best result, or the average of both. Then `wwm/look.py` trains a small second net on the mistakes of the first one.
 3. `make.py` tests it with voices it never heard and with hours of normal talking, and picks the three limits.
 4. `tools/` writes the model as C++ and packs it with the engine in `engine/`.
 
@@ -60,6 +61,7 @@ For other languages, `wwm/languages.py` picks the voices and the sound-alikes. `
 - The `lang-..` branches hold features calculated from FLEURS by Google (CC BY 4.0).
 - The `data` branch holds sounds and features cut, mixed or calculated from:
   - [Earnings-21](https://github.com/revdotcom/speech-datasets) by Rev ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)): 14 calls, none of them used in the comparison.
+  - [Earnings-22](https://github.com/revdotcom/speech-datasets) by Rev ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), in the release `sounds-1`: 95 calls. 30 other calls were kept for one final test and never used for training.
   - FLEURS by Google ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - [Multilingual Spoken Words Corpus](https://mlcommons.org/datasets/multilingual-spoken-words/) by MLCommons ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - [ESC-50](https://github.com/karolpiczak/ESC-50) by Karol J. Piczak ([CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)). The author of every clip is listed in its [LICENSE file](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE).

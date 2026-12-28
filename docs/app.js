@@ -110,6 +110,7 @@ async function showReady(name, w) {
     const dl = el('dl', { className: 'stats' });
     for (const [k, v] of Object.entries(r.heard)) dl.append(el('div', {}, el('dt', {}, `Heard, ${k}`), el('dd', {}, `${Math.round(v[level])}%`)));
     dl.append(el('div', {}, el('dt', {}, `Woke up by mistake in ${r.hours.toFixed(1)} hours of talking`), el('dd', {}, times(r.wrong[level]))));
+    if (r.fresh && level === 1) dl.append(el('div', {}, el('dt', {}, `In ${r.fresh.hours.toFixed(1)} more hours it never met before`), el('dd', {}, times(r.fresh.wrong))));
     if (r.local) dl.append(el('div', {}, el('dt', {}, `In ${r.local.hours.toFixed(1)} hours of ${TONGUES[r.lang]} talking it never met before`), el('dd', {}, times(r.local.wrong[level]))));
     stats.replaceChildren(dl, el('p', { className: 'small' }, r.source ? `Tested with ${r.source}.` : 'Tested with computer voices. Real people can score lower.'), ...(r.warnings || []).map(t => el('p', { className: 'small' }, t)));
   };

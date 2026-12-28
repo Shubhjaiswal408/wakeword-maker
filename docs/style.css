@@ -191,3 +191,4 @@ section[id]{scroll-margin-top:3rem}
 .lang select{font:500 1rem/1 var(--body);color:var(--ink);background:var(--field);border:0;border-radius:10px;height:2.5rem;padding:0 .6rem;max-width:11.5rem}
 @media(max-width:420px){.lang span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .tongue{font:500 .85rem/1 var(--body);color:var(--soft);margin-left:.5rem}
+#boards table{width:100%;max-width:none;margin:.5rem 0 1.25rem}#boards th{color:var(--soft)}#boards th,#boards td{text-align:left;vertical-align:top;padding:.55rem .9rem .55rem 0;border-color:var(--line,#d9dcec)}
