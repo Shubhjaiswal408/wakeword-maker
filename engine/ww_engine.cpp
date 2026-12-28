@@ -20,6 +20,20 @@
 #define WW_ARMDSP 1                         // Cortex-M4, M7, M33: two at once
 #endif
 
+// Chips without a floating-point unit (ESP32-S2, C3, C5, C6, RP2040) also get the sound spectrum in whole numbers.
+#if !defined(WW_FIXED)
+#if defined(__XTENSA__)
+#include <xtensa/config/core-isa.h>
+#define WW_FIXED !XCHAL_HAVE_FP
+#elif defined(__riscv)
+#define WW_FIXED !defined(__riscv_flen)
+#elif defined(__arm__)
+#define WW_FIXED !defined(__ARM_FP)
+#else
+#define WW_FIXED 0
+#endif
+#endif
+
 // All the arithmetic between the sound spectrum and the score uses whole numbers, 8 at a time on the ESP32-S3.
 // Other processors use the plain versions of the small functions below; the scores differ by less than 0.01.
 namespace WW_NS {
@@ -34,8 +48,14 @@ static const BlockCfg kCfg[kBlocks] = {{80, 40, 20, 1, 1, 1}, {40, 40, 20, 1, 1,
 static constexpr int kHist[kBlocks] = {0, 144, 288, 480, 672, 912, 1312, 2032, 3392, 3728, 4288, 5296};  // sum of padded channels * (2 * dil + 1)
 
 struct alignas(16) Engine::State {
+#if WW_FIXED
+  int16_t audio[400];                       // last 25 ms
+  int32_t win[400], twr[256], twi[256];     // 2^31 = 1
+  uint16_t mel[sizeof(ww_mel) / sizeof(ww_mel[0])]; int32_t log2[65], logUp, logAdd; uint64_t floor;
+#else
   float audio[400];                         // last 25 ms
   float win[400], twr[256], twi[256];
+#endif
   int16_t mels[5][kMel]; int melPos;        // ring of the last 5 mel frames
   int16_t silu[2][1026];                    // x * sigmoid(x) as a table, for -16..16 and for -128..128
   uint8_t pos[kBlocks]; int hdPos, embPos;
@@ -43,7 +63,11 @@ struct alignas(16) Engine::State {
   alignas(16) int16_t hd[5][5 * kMaxCh];
   alignas(16) int16_t emb[kCtx][kEmb], c1[kCtx][kHid], c2[kCtx][kHid];
   alignas(16) int16_t a[20 * kStemCh], b[20 * kStemCh], t[20 * kStemCh], u[kMaxCh], y[208], w16[208 + 8];
+#if WW_FIXED
+  int32_t re[256], im[256]; uint64_t pw[260];
+#else
   alignas(16) float re[256], im[256], pw[260];
+#endif
 };
 
 // One row of weights against n inputs: out[k * step] = limit((sum of x[k * c + i] * w[i]) * scale / 2^32 + plus). c is a multiple of 16.
@@ -186,6 +210,10 @@ static void mul(const Layer &L, const int16_t *in, int n, int16_t *out, int outS
 #endif
 }
 
+#if WW_FIXED
+static constexpr int kUp = 22, kDrop = 20;  // the loudest sample is brought to 2^21..2^22; low bits of the 64-bit powers that are dropped
+#endif
+
 bool Engine::begin() {
   if (s_) return true;
 #if defined(ESP_PLATFORM)
@@ -196,8 +224,20 @@ bool Engine::begin() {
 #endif
   if (!s_) return false;
   State &S = *s_;
+#if WW_FIXED
+  auto one = [](double v) { return (int32_t)lrint(v * 2147483647.0); };
+  for (int i = 0; i < 400; i++) S.win[i] = one(0.5 - 0.5 * cos(2 * M_PI * (i + 1) / 401));
+  for (int i = 0; i < 256; i++) { S.twr[i] = one(cos(2 * M_PI * i / 512)); S.twi[i] = one(-sin(2 * M_PI * i / 512)); }
+  const int n = sizeof(ww_mel) / sizeof(ww_mel[0]); float top = 0; for (int i = 0; i < n; i++) top = fmaxf(top, ww_mel[i]);
+  for (int i = 0; i < n; i++) S.mel[i] = (uint16_t)lrintf(ww_mel[i] / top * 65535);
+  for (int i = 0; i < 65; i++) S.log2[i] = lrint(log2(1 + i / 64.0) * 65536);
+  const double unit = ldexp(top / 65535.0 / 32767 / 32767, 2 + kDrop);      // what 1 in the sums of melFrame is worth, before the scaling of the sound
+  S.floor = (uint64_t)ldexp(ww_mel_floor / unit, 2 * kUp);
+  S.logUp = lrint(ww_mel_up * M_LN2 * 65536); S.logAdd = lrint((ww_mel_offset + log(unit)) * ww_mel_up);
+#else
   for (int i = 0; i < 400; i++) S.win[i] = 0.5f - 0.5f * cosf(2 * (float)M_PI * (i + 1) / 401);
   for (int i = 0; i < 256; i++) { S.twr[i] = cosf(2 * (float)M_PI * i / 512); S.twi[i] = -sinf(2 * (float)M_PI * i / 512); }
+#endif
   for (int t = 0; t < 2; t++) for (int i = 0; i < 1026; i++) { float up = t ? 256 : 2048, v = (i - 512) * 64 / up; S.silu[t][i] = (int16_t)lrintf(fminf(v / (1 + expf(-v)) * up, 32767)); }
   reset();
   return true;
@@ -219,6 +259,49 @@ void Engine::reset() {
   for (int i = 0; i < 40; i++) step(quiet);  // settle on silence
 }
 
+#if WW_FIXED
+static inline int32_t mulh(int32_t a, int32_t b) { return (int32_t)(((int64_t)a * b) >> 32); }
+void Engine::melFrame(const int16_t *pcm, int16_t *out) {  // the same steps as below in whole numbers, each frame scaled to its loudest sample
+  State &S = *s_;
+  memmove(S.audio, S.audio + 160, 240 * sizeof(S.audio[0])); memcpy(S.audio + 240, pcm, 160 * sizeof(S.audio[0]));
+  int32_t top = 1; for (int i = 0; i < 400; i++) { const int32_t v = S.audio[i]; top |= v < 0 ? -v : v; }
+  const int up = kUp - (32 - __builtin_clz(top));
+  int32_t *re = S.re, *im = S.im; const int N = 256;
+  for (int i = 0; i < N; i++) {
+    const int j = ((i & 3) << 6 | (i & 12) << 2 | (i >> 2 & 12) | i >> 6), q = 2 * j - 112;
+    re[i] = q < 0 ? 0 : mulh(S.audio[q] * (1 << up), S.win[q]) * 2; im[i] = q + 1 < 0 ? 0 : mulh(S.audio[q + 1] * (1 << up), S.win[q + 1]) * 2;
+  }
+  for (int h = 1, st = 128; h < N; h *= 4, st /= 4) for (int k = 0; k < h; k++) {
+    const int t1 = k * st, t2 = 2 * t1, t3 = 3 * t1;
+    const int32_t w1r = S.twr[t1], w1i = S.twi[t1], w2r = S.twr[t2], w2i = S.twi[t2], w3r = t3 < 256 ? S.twr[t3] : -S.twr[t3 - 256], w3i = t3 < 256 ? S.twi[t3] : -S.twi[t3 - 256];
+    for (int32_t *r = re + k, *m = im + k, *end = re + N; r < end; r += 4 * h, m += 4 * h) {
+      int32_t br = r[h], bi = m[h], cr = r[2 * h], ci = m[2 * h], dr = r[3 * h], di = m[3 * h];
+      if (k) {
+        int32_t v = (mulh(br, w1r) - mulh(bi, w1i)) * 2; bi = (mulh(br, w1i) + mulh(bi, w1r)) * 2; br = v;
+        v = (mulh(cr, w2r) - mulh(ci, w2i)) * 2; ci = (mulh(cr, w2i) + mulh(ci, w2r)) * 2; cr = v;
+        v = (mulh(dr, w3r) - mulh(di, w3i)) * 2; di = (mulh(dr, w3i) + mulh(di, w3r)) * 2; dr = v;
+      }
+      const int32_t s0r = r[0] + cr, s0i = m[0] + ci, s1r = r[0] - cr, s1i = m[0] - ci, s2r = br + dr, s2i = bi + di, s3r = br - dr, s3i = bi - di;
+      r[0] = s0r + s2r; m[0] = s0i + s2i; r[2 * h] = s0r - s2r; m[2 * h] = s0i - s2i;
+      r[h] = s1r + s3i; m[h] = s1i - s3r; r[3 * h] = s1r - s3i; m[3 * h] = s1i + s3r;
+    }
+  }
+  auto power = [](int32_t r, int32_t i) { return (uint64_t)((int64_t)r * r + (int64_t)i * i) >> kDrop; };  // the values here are half of the real ones
+  uint64_t *p = S.pw;
+  p[0] = power((re[0] + im[0]) >> 1, 0); p[256] = power((re[0] - im[0]) >> 1, 0);
+  for (int k = 1; k < 256; k++) {
+    const int m = N - k; const int32_t er = (re[k] + re[m]) >> 2, ei = (im[k] - im[m]) >> 2, qr = (im[k] + im[m]) >> 1, qi = (re[m] - re[k]) >> 1;
+    p[k] = power(er + mulh(qr, S.twr[k]) - mulh(qi, S.twi[k]), ei + mulh(qr, S.twi[k]) + mulh(qi, S.twr[k]));
+  }
+  const uint16_t *f = S.mel; const uint64_t floor = (S.floor >> (2 * (kUp - up))) + 1;
+  for (int b = 0; b < kMel; b++) {
+    uint64_t e = floor; for (int k = ww_mel_start[b], n = ww_mel_len[b]; n > 0; n--, k++) e += p[k] * *f++;
+    const int lead = __builtin_clzll(e); const uint32_t v = (uint32_t)((e << lead) >> 32), i = v >> 25 & 63, part = v >> 9 & 65535;   // v = 1.xxx * 2^31
+    const int32_t log = ((63 - lead - 2 * up) * 65536) + S.log2[i] + (int32_t)(((S.log2[i + 1] - S.log2[i]) * part) >> 16);
+    out[b] = sat((int32_t)(((int64_t)log * S.logUp) >> 32) + S.logAdd);
+  }
+}
+#else
 void Engine::melFrame(const int16_t *pcm, int16_t *out) {
   State &S = *s_;
   memmove(S.audio, S.audio + 160, 240 * sizeof(float));
@@ -251,6 +334,7 @@ void Engine::melFrame(const int16_t *pcm, int16_t *out) {
     out[b] = sat((int32_t)((logf(e + ww_mel_floor) + ww_mel_offset) * ww_mel_up));
   }
 }
+#endif
 
 void Engine::stem(int16_t *out) {           // out[20][80]
   State &S = *s_; int16_t *p = S.b;         // 20 patches of 5 x 5, 32 places each

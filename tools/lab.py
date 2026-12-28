@@ -19,12 +19,15 @@ if __name__ == '__main__':             # the voices run in separate processes, w
     torch.set_num_threads(N)
 
     PLANS = {'old': dict(big=False), 'big': dict(big=True, scan=10**9), 'long': dict(big=True, scan=10**9, steps=1600, keep=2000),
-             'hard': dict(big=True, scan=10**9, keep=3000, nn_=90, nh=56), 'longhard': dict(big=True, scan=10**9, steps=1600, keep=4000, nn_=90, nh=56)}
+             'hard': dict(big=True, scan=10**9, keep=3000, nn_=90, nh=56), 'longhard': dict(big=True, scan=10**9, steps=1600, keep=4000, nn_=90, nh=56),
+             'tv': dict(big=True, scan=10**9, over=.4), 'more': dict(big=True, scan=10**9, over=.4, scenes=10000, voices=2, steps=1200, np_=56)}
     item = sys.argv[1].split('/')                       # "jarvis/big/0": word, plan, number of the try
     low, plans, seeds = item[0], [item[1]], [int(k) for k in item[2].split('+')]
 
+    assert len(plans) == 1
+    kw = dict(PLANS[plans[0]]); big, steps, over, scenes_n, mult = kw.pop('big'), kw.pop('steps', 800), kw.pop('over', 0.), kw.pop('scenes', 4000), kw.pop('voices', 1)
     alike, sp = voices.sound_alikes(low), voices.spellings(low)
-    pos, adv, test = voices.speak([(sp, 1800, 1, 'train'), (alike, 900, 2, 'train'), (sp, 600, 5, 'test')], N, 'en')
+    pos, adv, test = voices.speak([(sp, 1800 * mult, 1, 'train'), (alike, 900, 2, 'train'), (sp, 600, 5, 'test')], N, 'en')
     ix = json.load(open(BASE + 'index.json'))
     calls = {}
     for f in glob.glob(BASE + 'calls*.json'): calls.update(json.load(open(f)))
@@ -43,8 +46,8 @@ if __name__ == '__main__':             # the voices run in separate processes, w
     ctx = lambda rng, L: (lambda a: fl[a:a + L].astype('float32') / 32767)(int(rng.integers(0, len(fl) - L)))
     gen, go = opus('generic'), np.load(BASE + 'generic_off.npy')
     generic = [gen[go[i]:go[i + 1]] for i in range(len(go) - 1)]
-    Hp, Ep = make(pos, 4000, 1, False, F, ctx)
-    Ha, _ = make(adv + generic, 2400, 3, True, F, ctx)
+    Hp, Ep = make(pos, scenes_n, 1, False, F, ctx, over=over)
+    Ha, _ = make(adv + generic, 2400, 3, True, F, ctx, over=over)
     say('training scenes ready')
     names = sorted({os.path.basename(f).rsplit('_', 1)[0] for f in glob.glob(BASE + 'tr_*.npz')})
     negs = {n: neg(n) for n in names}
@@ -152,8 +155,6 @@ if __name__ == '__main__':             # the voices run in separate processes, w
 
 
     for p in plans:
-        kw = dict(PLANS[p])
-        big, steps = kw.pop('big'), kw.pop('steps', 800)
         use = [n for n in names if big or 'c22' not in n]
         ns = [negs[n] for n in use]
         real = [(k, b) for k, n in enumerate(use) for w in voices.real_alikes(low) for a, b in ix.get(n, {}).get(w, []) if b - a < 60]

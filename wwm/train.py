@@ -3,7 +3,7 @@ import time
 from .ft import *
 import torch.nn.functional as TF
 W=40; TAIL=.6
-def scene(rng,c,ctx,neg=False):
+def scene(rng,c,ctx,neg=False,over=0.):
     L=W*FRAME; x=np.zeros(L,'float32'); c=c.astype('float32')/32767
     if rng.random()<.6: f=rng.uniform(.82,1.22); c=np.interp(np.arange(int(len(c)/f))*f,np.arange(len(c)),c).astype('float32')
     c=c/(np.abs(c).max()+1e-6)*.5; m=80; c[:m]*=np.linspace(0,1,m); c[-m:]*=np.linspace(1,0,m)
@@ -13,11 +13,13 @@ def scene(rng,c,ctx,neg=False):
         p=ctx(rng,L); g=int(rng.uniform(.02,.35)*SR); q=max(0,s-g); 
         if q>800: x[:q]+=p[:q]*rng.uniform(.3,1.2)
     if rng.random()<.12: p=ctx(rng,L); x[min(L,e+800):]+=p[min(L,e+800):]*rng.uniform(.3,1.)
+    if over and rng.random()<over:                       # a TV or other people talk at the same time
+        p=ctx(rng,L); v=np.sqrt((c**2).mean()); x+=p*v/(np.sqrt((p**2).mean())+1e-6)*10**(-rng.uniform(3.,20.)/20)
     return x,e
-def make(cl,n,seed,neg,F,ctx,bs=64):
+def make(cl,n,seed,neg,F,ctx,bs=64,over=0.):
     rng=np.random.default_rng(seed); aus=[Aug(seed),Aug(seed+500,p_noise=.65,p_rir=.4,snr_db=(-3.,35.))]; H=np.zeros((n,W,80,5),'float16'); E=np.zeros(n,'int64')
     for k in range(0,n,bs):                              # every second batch has cleaner rooms
-        b=[scene(rng,cl[int(rng.integers(len(cl)))],ctx,neg) for _ in range(min(bs,n-k))]; H[k:k+len(b)]=squeeze(F.lower(aus[k//bs%2](torch.from_numpy(np.stack([q[0] for q in b])))).numpy()); E[k:k+len(b)]=[q[1] for q in b]
+        b=[scene(rng,cl[int(rng.integers(len(cl)))],ctx,neg,over) for _ in range(min(bs,n-k))]; H[k:k+len(b)]=squeeze(F.lower(aus[k//bs%2](torch.from_numpy(np.stack([q[0] for q in b])))).numpy()); E[k:k+len(b)]=[q[1] for q in b]
     return torch.from_numpy(H),torch.from_numpy(E)
 def fit(ft,Hp,Ep,Ha,negs,steps=800,seed=0,lr=1e-3,log=100,np_=40,na=28,nn_=60,nh=36,K=24,ch=32,real=(),nr=14,scan=30000,keep=900):
     """train the per-word half; np_ wake words, na sound-alikes, nn_ other speech per step (nh of them hard ones after mining); real: places (stream, last step) where real people say sound-alikes"""
