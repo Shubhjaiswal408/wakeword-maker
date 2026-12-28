@@ -34,11 +34,7 @@
 "HelloRobo": [
 [
 0,
-171.84
-],
-[
-0,
-370.08
+172.16
 ]
 ],
 "HeyBuddy": [],
@@ -49,28 +45,14 @@
 "HeyPrinter": [],
 "HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-0,
-290.64
-],
-[
-1,
-383.6
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
 "HiJason": [],
 "HiJolly": [],
 "HiJoy": [],
-"HiTelly": [
-[
-1,
-26.96
-]
-],
+"HiTelly": [],
 "Jarvis": [],
 "Mycroft": [],
 "Sophia": []
@@ -105,12 +87,7 @@
 },
 "ours": {
 "Alexa": [],
-"Astrolabe": [
-[
-1,
-452.96
-]
-],
+"Astrolabe": [],
 "BlueChip": [],
 "Computer": [],
 "HelloRobo": [],
@@ -170,51 +147,42 @@
 "ours": {
 "Alexa": [],
 "Astrolabe": [],
-"BlueChip": [],
+"BlueChip": [
+[
+1,
+422.8
+]
+],
 "Computer": [
 [
-0,
-88.24
-],
-[
 1,
-370.32
-],
-[
-1,
-468.8
+370.24
 ]
 ],
 "HelloRobo": [],
-"HeyBuddy": [],
-"HeyIvy": [],
-"HeyKira": [
+"HeyBuddy": [
 [
 1,
-246.96
+233.12
 ]
 ],
-"HeyLuna": [
-[
-0,
-477.28
-]
-],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
 "HeyNova": [],
 "HeyPrinter": [],
 "HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-1,
-299.36
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
 "HiJason": [],
 "HiJolly": [
+[
+0,
+454.0
+],
 [
 1,
 195.76
@@ -224,9 +192,17 @@
 [
 0,
 454.08
+],
+[
+1,
+195.76
 ]
 ],
 "HiTelly": [
+[
+0,
+476.16
+],
 [
 1,
 64.4
@@ -236,20 +212,8 @@
 "Mycroft": [],
 "Sophia": [
 [
-0,
-457.84
-],
-[
 1,
 131.92
-],
-[
-1,
-213.84
-],
-[
-1,
-325.52
 ]
 ]
 }
@@ -285,18 +249,8 @@
 "Alexa": [],
 "Astrolabe": [],
 "BlueChip": [],
-"Computer": [
-[
-1,
-382.88
-]
-],
-"HelloRobo": [
-[
-1,
-217.04
-]
-],
+"Computer": [],
+"HelloRobo": [],
 "HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [],
@@ -305,24 +259,14 @@
 "HeyPrinter": [],
 "HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-0,
-424.16
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
-"HiFairy": [
-[
-1,
-436.8
-]
-],
+"HiFairy": [],
 "HiJason": [
 [
 0,
-23.52
+23.6
 ]
 ],
 "HiJolly": [],
@@ -367,26 +311,26 @@
 "Computer": [
 [
 1,
-237.12
-],
-[
-1,
 400.08
 ]
 ],
 "HelloRobo": [],
 "HeyBuddy": [],
-"HeyIvy": [
-[
-0,
-263.84
-]
-],
+"HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
 "HeyPrinter": [],
-"HeyRobin": [],
+"HeyRobin": [
+[
+0,
+259.04
+],
+[
+1,
+93.28
+]
+],
 "HeySiri": [],
 "HeyWanda": [
 [
@@ -396,66 +340,40 @@
 ],
 "HeyWillow": [],
 "HiAndy": [],
-"HiFairy": [
-[
-0,
-178.24
-]
-],
+"HiFairy": [],
 "HiJason": [],
 "HiJolly": [
 [
 0,
-197.84
+433.76
 ],
 [
-0,
-433.76
+1,
+16.48
 ]
 ],
 "HiJoy": [
 [
-0,
-433.76
-],
-[
 1,
 28.8
-],
-[
-1,
-144.08
-],
-[
-1,
-240.0
 ]
 ],
-"HiTelly": [
-[
-1,
-369.6
-],
-[
-1,
-470.56
-]
-],
+"HiTelly": [],
 "Jarvis": [
 [
 0,
-84.48
+74.16
+],
+[
+0,
+84.4
 ]
 ],
 "Mycroft": [],
 "Sophia": [
 [
 0,
-103.6
-],
-[
-1,
-237.12
+103.68
 ]
 ]
 }
@@ -495,44 +413,44 @@
 ]
 ],
 "Astrolabe": [],
-"BlueChip": [
-[
-1,
-28.56
-]
-],
+"BlueChip": [],
 "Computer": [
 [
 1,
-28.56
+28.48
 ],
 [
 1,
-266.48
+266.4
 ]
 ],
 "HelloRobo": [
 [
 1,
-338.16
+338.24
 ]
 ],
-"HeyBuddy": [
-[
-1,
-132.4
-]
-],
+"HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
-"HeyPrinter": [],
+"HeyPrinter": [
+[
+1,
+191.36
+]
+],
 "HeyRobin": [],
 "HeySiri": [],
 "HeyWanda": [],
 "HeyWillow": [],
-"HiAndy": [],
+"HiAndy": [
+[
+0,
+386.08
+]
+],
 "HiFairy": [],
 "HiJason": [],
 "HiJolly": [
@@ -549,18 +467,8 @@
 49.52
 ]
 ],
-"Mycroft": [
-[
-1,
-156.32
-]
-],
-"Sophia": [
-[
-1,
-28.48
-]
-]
+"Mycroft": [],
+"Sophia": []
 }
 },
 {
@@ -599,25 +507,17 @@
 "HeyBuddy": [
 [
 1,
-209.2
-],
-[
-1,
-401.2
-],
-[
-1,
 426.88
 ]
 ],
 "HeyIvy": [
 [
 0,
-338.48
+359.92
 ],
 [
 0,
-372.0
+371.92
 ]
 ],
 "HeyKira": [],
@@ -626,17 +526,12 @@
 "HeyPrinter": [
 [
 0,
-198.72
+198.4
 ]
 ],
 "HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-1,
-196.8
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
@@ -647,16 +542,11 @@
 "Jarvis": [
 [
 1,
-338.4
+455.28
 ]
 ],
 "Mycroft": [],
-"Sophia": [
-[
-0,
-269.44
-]
-]
+"Sophia": []
 }
 },
 {
@@ -690,28 +580,13 @@
 "Alexa": [],
 "Astrolabe": [],
 "BlueChip": [],
-"Computer": [
-[
-0,
-454.08
-]
-],
-"HelloRobo": [
-[
-1,
-394.08
-]
-],
-"HeyBuddy": [
-[
-1,
-431.84
-]
-],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [],
 "HeyIvy": [
 [
 0,
-252.64
+252.48
 ]
 ],
 "HeyKira": [],
@@ -729,7 +604,7 @@
 "HiJoy": [
 [
 0,
-220.0
+219.92
 ]
 ],
 "HiTelly": [
@@ -740,12 +615,7 @@
 ],
 "Jarvis": [],
 "Mycroft": [],
-"Sophia": [
-[
-0,
-440.48
-]
-]
+"Sophia": []
 }
 },
 {
@@ -785,13 +655,13 @@
 "HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
-"HeyNova": [
+"HeyNova": [],
+"HeyPrinter": [
 [
-0,
-172.08
+1,
+217.76
 ]
 ],
-"HeyPrinter": [],
 "HeyRobin": [],
 "HeySiri": [],
 "HeyWanda": [],
@@ -801,12 +671,7 @@
 "HiJason": [],
 "HiJolly": [],
 "HiJoy": [],
-"HiTelly": [
-[
-0,
-474.48
-]
-],
+"HiTelly": [],
 "Jarvis": [],
 "Mycroft": [],
 "Sophia": []
@@ -842,13 +707,12 @@
 "ours": {
 "Alexa": [],
 "Astrolabe": [],
-"BlueChip": [
+"BlueChip": [],
+"Computer": [
 [
 0,
-411.44
-]
+314.16
 ],
-"Computer": [
 [
 0,
 411.12
@@ -862,25 +726,13 @@
 171.2
 ]
 ],
-"HelloRobo": [],
-"HeyBuddy": [
-[
-0,
-304.88
-],
+"HelloRobo": [
 [
 1,
-31.92
-],
-[
-1,
-239.04
-],
-[
-1,
-406.72
+441.6
 ]
 ],
+"HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [
 [
@@ -888,59 +740,44 @@
 474.64
 ]
 ],
-"HeyLuna": [],
+"HeyLuna": [
+[
+1,
+26.32
+]
+],
 "HeyNova": [],
 "HeyPrinter": [
+[
+0,
+411.52
+],
 [
 1,
 238.48
 ]
 ],
-"HeyRobin": [],
-"HeySiri": [
-[
-1,
-212.72
-]
-],
-"HeyWanda": [
-[
-1,
-242.32
-]
-],
-"HeyWillow": [],
-"HiAndy": [
+"HeyRobin": [
 [
 0,
-415.04
-],
-[
-1,
-142.48
+394.56
 ]
 ],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
 "HiFairy": [],
 "HiJason": [],
 "HiJolly": [],
-"HiJoy": [
-[
-1,
-227.52
-]
-],
+"HiJoy": [],
 "HiTelly": [],
 "Jarvis": [],
-"Mycroft": [
-[
-1,
-387.6
-]
-],
+"Mycroft": [],
 "Sophia": [
 [
 0,
-474.64
+313.68
 ]
 ]
 }
@@ -979,12 +816,7 @@
 "Computer": [],
 "HelloRobo": [],
 "HeyBuddy": [],
-"HeyIvy": [
-[
-0,
-200.88
-]
-],
+"HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
@@ -996,20 +828,10 @@
 "HiAndy": [],
 "HiFairy": [],
 "HiJason": [],
-"HiJolly": [
-[
-1,
-446.4
-]
-],
+"HiJolly": [],
 "HiJoy": [],
 "HiTelly": [],
-"Jarvis": [
-[
-1,
-427.12
-]
-],
+"Jarvis": [],
 "Mycroft": [],
 "Sophia": []
 }
@@ -1042,43 +864,33 @@
 "wn9_mycroft_tts": []
 },
 "ours": {
-"Alexa": [],
+"Alexa": [
+[
+1,
+281.52
+]
+],
 "Astrolabe": [],
 "BlueChip": [],
 "Computer": [],
-"HelloRobo": [],
-"HeyBuddy": [
-[
-0,
-299.12
-]
-],
-"HeyIvy": [],
-"HeyKira": [
+"HelloRobo": [
 [
 1,
-205.36
+303.76
 ]
 ],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
 "HeyLuna": [
 [
 1,
-87.2
+87.12
 ]
 ],
-"HeyNova": [
-[
-1,
-201.12
-]
-],
+"HeyNova": [],
 "HeyPrinter": [],
-"HeyRobin": [
-[
-1,
-370.56
-]
-],
+"HeyRobin": [],
 "HeySiri": [],
 "HeyWanda": [
 [
@@ -1087,42 +899,29 @@
 ],
 [
 1,
-370.32
-],
-[
-1,
-410.08
-],
-[
-1,
-434.16
+370.4
 ]
 ],
-"HeyWillow": [],
+"HeyWillow": [
+[
+1,
+87.12
+]
+],
 "HiAndy": [],
-"HiFairy": [],
-"HiJason": [
-[
-1,
-63.6
-]
-],
-"HiJolly": [],
-"HiJoy": [],
-"HiTelly": [
-[
-1,
-281.52
-]
-],
-"Jarvis": [],
-"Mycroft": [],
-"Sophia": [
+"HiFairy": [
 [
 0,
-67.68
+135.6
 ]
-]
+],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
 }
 },
 {
@@ -1157,47 +956,32 @@
 "Astrolabe": [],
 "BlueChip": [],
 "Computer": [],
-"HelloRobo": [
-[
-1,
-290.32
-]
-],
+"HelloRobo": [],
 "HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
-"HeyNova": [
-[
-1,
-174.8
-]
-],
-"HeyPrinter": [],
-"HeyRobin": [],
-"HeySiri": [],
-"HeyWanda": [
+"HeyNova": [],
+"HeyPrinter": [
 [
 0,
-29.36
+35.52
 ]
 ],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
 "HeyWillow": [
 [
 1,
-174.88
+174.8
 ]
 ],
 "HiAndy": [],
 "HiFairy": [],
 "HiJason": [],
 "HiJolly": [],
-"HiJoy": [
-[
-0,
-239.28
-]
-],
+"HiJoy": [],
 "HiTelly": [],
 "Jarvis": [],
 "Mycroft": [],
@@ -1231,7 +1015,42 @@
 "wn9_hitelly_tts": [],
 "wn9_mycroft_tts": []
 },
-"ours": {}
+"ours": {
+"Alexa": [],
+"Astrolabe": [],
+"BlueChip": [],
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [],
+"HeyIvy": [],
+"HeyKira": [],
+"HeyLuna": [],
+"HeyNova": [],
+"HeyPrinter": [
+[
+0,
+217.04
+]
+],
+"HeyRobin": [],
+"HeySiri": [],
+"HeyWanda": [],
+"HeyWillow": [],
+"HiAndy": [],
+"HiFairy": [
+[
+1,
+397.84
+]
+],
+"HiJason": [],
+"HiJolly": [],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
+}
 },
 {
 "call": "4366522",
@@ -1261,39 +1080,39 @@
 "wn9_mycroft_tts": []
 },
 "ours": {
-"Alexa": [],
+"Alexa": [
+[
+0,
+0.56
+],
+[
+0,
+421.84
+]
+],
 "Astrolabe": [],
 "BlueChip": [],
 "Computer": [],
 "HelloRobo": [],
-"HeyBuddy": [
+"HeyBuddy": [],
+"HeyIvy": [
 [
 1,
-0.8
-],
-[
-1,
-70.96
+131.44
 ]
 ],
-"HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
-"HeyNova": [
-[
-0,
-361.84
-]
-],
+"HeyNova": [],
 "HeyPrinter": [],
-"HeyRobin": [],
-"HeySiri": [],
-"HeyWanda": [
+"HeyRobin": [
 [
 1,
-393.28
+191.6
 ]
 ],
+"HeySiri": [],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
@@ -1305,29 +1124,16 @@
 ],
 [
 1,
-278.16
+278.24
 ]
 ],
 "HiJoy": [
 [
-0,
-233.92
-],
-[
 1,
-278.24
+278.4
 ]
 ],
-"HiTelly": [
-[
-1,
-253.2
-],
-[
-1,
-398.32
-]
-],
+"HiTelly": [],
 "Jarvis": [],
 "Mycroft": [],
 "Sophia": []
@@ -1362,16 +1168,7 @@
 },
 "ours": {
 "Alexa": [],
-"Astrolabe": [
-[
-1,
-47.92
-],
-[
-1,
-147.12
-]
-],
+"Astrolabe": [],
 "BlueChip": [],
 "Computer": [
 [
@@ -1393,7 +1190,7 @@
 "HeyPrinter": [
 [
 1,
-358.8
+358.72
 ]
 ],
 "HeyRobin": [],
@@ -1406,28 +1203,9 @@
 "HiJolly": [],
 "HiJoy": [],
 "HiTelly": [],
-"Jarvis": [
-[
-0,
-254.88
-]
-],
-"Mycroft": [
-[
-0,
-116.48
-],
-[
-0,
-197.44
-]
-],
-"Sophia": [
-[
-1,
-395.68
-]
-]
+"Jarvis": [],
+"Mycroft": [],
+"Sophia": []
 }
 },
 {
@@ -1476,18 +1254,18 @@
 "HeyPrinter": [],
 "HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-0,
-0.8
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
 "HiJason": [],
 "HiJolly": [],
-"HiJoy": [],
+"HiJoy": [
+[
+1,
+53.52
+]
+],
 "HiTelly": [],
 "Jarvis": [],
 "Mycroft": [],
@@ -1522,86 +1300,38 @@
 "wn9_mycroft_tts": []
 },
 "ours": {
-"Alexa": [],
+"Alexa": [
+[
+0,
+241.52
+]
+],
 "Astrolabe": [],
 "BlueChip": [],
-"Computer": [
-[
-0,
-207.52
-],
-[
-1,
-110.08
-]
-],
-"HelloRobo": [
-[
-1,
-405.6
-]
-],
+"Computer": [],
+"HelloRobo": [],
 "HeyBuddy": [
-[
-0,
-1.12
-],
-[
-0,
-158.56
-],
-[
-1,
-202.8
-],
-[
-1,
-279.12
-],
 [
 1,
 282.64
-],
-[
-1,
-466.72
 ]
 ],
-"HeyIvy": [
-[
-1,
-205.12
-]
-],
+"HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
-"HeyNova": [
-[
-1,
-340.8
-]
-],
+"HeyNova": [],
 "HeyPrinter": [
 [
 0,
-138.08
-],
-[
-1,
-229.36
+138.16
 ]
 ],
-"HeyRobin": [
-[
-1,
-40.72
-]
-],
+"HeyRobin": [],
 "HeySiri": [],
 "HeyWanda": [
 [
 1,
-40.64
+40.8
 ]
 ],
 "HeyWillow": [],
@@ -1611,38 +1341,14 @@
 "HiJolly": [
 [
 0,
-438.48
+438.56
 ]
 ],
-"HiJoy": [
-[
-0,
-464.88
-]
-],
-"HiTelly": [
-[
-0,
-438.4
-]
-],
-"Jarvis": [
-[
-0,
-244.48
-]
-],
+"HiJoy": [],
+"HiTelly": [],
+"Jarvis": [],
 "Mycroft": [],
-"Sophia": [
-[
-1,
-7.36
-],
-[
-1,
-110.64
-]
-]
+"Sophia": []
 }
 },
 {
@@ -1676,46 +1382,31 @@
 "Alexa": [],
 "Astrolabe": [],
 "BlueChip": [],
-"Computer": [
-[
-1,
-333.76
-]
-],
-"HelloRobo": [
-[
-0,
-153.36
-]
-],
+"Computer": [],
+"HelloRobo": [],
 "HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
-"HeyPrinter": [
+"HeyPrinter": [],
+"HeyRobin": [
 [
 1,
-67.92
+1.2
+],
+[
+1,
+463.36
 ]
 ],
-"HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-1,
-0.88
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [
 [
-0,
-367.28
-],
-[
-0,
-442.4
+1,
+12.08
 ],
 [
 1,
@@ -1725,30 +1416,11 @@
 "HiFairy": [],
 "HiJason": [],
 "HiJolly": [],
-"HiJoy": [
-[
-1,
-436.56
-]
-],
-"HiTelly": [
-[
-0,
-367.28
-],
-[
-1,
-84.0
-]
-],
+"HiJoy": [],
+"HiTelly": [],
 "Jarvis": [],
 "Mycroft": [],
-"Sophia": [
-[
-1,
-9.36
-]
-]
+"Sophia": []
 }
 },
 {
@@ -1783,28 +1455,7 @@
 "Astrolabe": [],
 "BlueChip": [],
 "Computer": [],
-"HelloRobo": [
-[
-0,
-49.68
-],
-[
-0,
-404.56
-],
-[
-1,
-26.32
-],
-[
-1,
-104.08
-],
-[
-1,
-323.44
-]
-],
+"HelloRobo": [],
 "HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [],
@@ -1816,26 +1467,22 @@
 "HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
-"HiFairy": [],
+"HiFairy": [
+[
+0,
+446.0
+]
+],
 "HiJason": [],
 "HiJolly": [],
 "HiJoy": [],
 "HiTelly": [],
 "Jarvis": [],
-"Mycroft": [
-[
-1,
-132.48
-]
-],
+"Mycroft": [],
 "Sophia": [
 [
-0,
-412.4
-],
-[
 1,
-191.76
+191.84
 ]
 ]
 }
@@ -1871,25 +1518,15 @@
 "Alexa": [],
 "Astrolabe": [],
 "BlueChip": [],
-"Computer": [
+"Computer": [],
+"HelloRobo": [],
+"HeyBuddy": [],
+"HeyIvy": [
 [
-0,
-325.28
+1,
+458.96
 ]
 ],
-"HelloRobo": [
-[
-0,
-46.08
-]
-],
-"HeyBuddy": [
-[
-0,
-433.6
-]
-],
-"HeyIvy": [],
 "HeyKira": [
 [
 1,
@@ -1905,26 +1542,8 @@
 ],
 "HeyPrinter": [],
 "HeyRobin": [],
-"HeySiri": [
-[
-1,
-174.72
-],
-[
-1,
-225.92
-],
-[
-1,
-449.44
-]
-],
-"HeyWanda": [
-[
-0,
-304.16
-]
-],
+"HeySiri": [],
+"HeyWanda": [],
 "HeyWillow": [
 [
 0,
@@ -1937,18 +1556,8 @@
 "HiJolly": [],
 "HiJoy": [],
 "HiTelly": [],
-"Jarvis": [
-[
-1,
-37.04
-]
-],
-"Mycroft": [
-[
-1,
-269.04
-]
-],
+"Jarvis": [],
+"Mycroft": [],
 "Sophia": []
 }
 },
@@ -1991,111 +1600,72 @@
 "Computer": [
 [
 0,
-173.12
-],
-[
-0,
-304.64
+304.72
 ]
 ],
 "HelloRobo": [],
-"HeyBuddy": [
-[
-0,
-317.68
-],
-[
-1,
-61.6
-],
-[
-1,
-287.84
-]
-],
+"HeyBuddy": [],
 "HeyIvy": [
 [
 0,
-160.8
+160.64
 ],
 [
 0,
-285.28
+285.6
 ]
 ],
-"HeyKira": [],
-"HeyLuna": [],
-"HeyNova": [
+"HeyKira": [
 [
 1,
-287.84
+461.6
 ]
 ],
+"HeyLuna": [],
+"HeyNova": [],
 "HeyPrinter": [
-[
-0,
-146.32
-],
 [
 0,
 431.12
 ]
 ],
-"HeyRobin": [],
+"HeyRobin": [
+[
+1,
+287.84
+]
+],
 "HeySiri": [],
-"HeyWanda": [
-[
-0,
-359.92
-]
-],
-"HeyWillow": [
-[
-0,
-54.32
-]
-],
+"HeyWanda": [],
+"HeyWillow": [],
 "HiAndy": [],
-"HiFairy": [],
+"HiFairy": [
+[
+0,
+317.28
+]
+],
 "HiJason": [],
 "HiJolly": [
 [
-0,
-390.48
-],
-[
 1,
-229.68
+229.76
 ]
 ],
 "HiJoy": [],
-"HiTelly": [
+"HiTelly": [],
+"Jarvis": [
 [
 0,
-42.56
-]
+285.44
 ],
-"Jarvis": [
 [
 1,
 149.68
 ]
 ],
 "Mycroft": [],
-"Sophia": [
-[
-0,
-251.04
-],
-[
-0,
-317.28
-],
-[
-1,
-124.48
-]
-]
+"Sophia": []
 }
 },
 {
@@ -2128,95 +1698,41 @@
 "ours": {
 "Alexa": [],
 "Astrolabe": [],
-"BlueChip": [
-[
-1,
-39.2
-]
-],
+"BlueChip": [],
 "Computer": [],
-"HelloRobo": [
-[
-1,
-263.68
-]
-],
+"HelloRobo": [],
 "HeyBuddy": [
 [
 0,
-342.96
-],
-[
-0,
 361.2
-],
-[
-0,
-419.04
-],
-[
-1,
-133.84
 ]
 ],
 "HeyIvy": [
 [
 1,
-408.16
+462.8
 ]
 ],
 "HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
-"HeyPrinter": [
-[
-0,
-4.08
-],
-[
-0,
-185.92
-]
-],
+"HeyPrinter": [],
 "HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-0,
-111.68
-],
-[
-1,
-257.84
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
 "HiJason": [],
-"HiJolly": [
-[
-1,
-34.72
-]
-],
+"HiJolly": [],
 "HiJoy": [],
-"HiTelly": [
-[
-1,
-34.72
-]
-],
+"HiTelly": [],
 "Jarvis": [],
 "Mycroft": [],
 "Sophia": [
 [
 1,
-121.12
-],
-[
-1,
-181.04
+181.12
 ]
 ]
 }
@@ -2253,45 +1769,21 @@
 "Astrolabe": [],
 "BlueChip": [],
 "Computer": [],
-"HelloRobo": [
-[
-0,
-470.24
-]
-],
+"HelloRobo": [],
 "HeyBuddy": [
 [
-0,
-135.92
-],
-[
 1,
-441.28
+441.52
 ]
 ],
 "HeyIvy": [],
-"HeyKira": [
-[
-1,
-372.56
-]
-],
+"HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
 "HeyPrinter": [],
-"HeyRobin": [
-[
-0,
-422.4
-]
-],
+"HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-1,
-367.84
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
@@ -2345,18 +1837,9 @@
 [
 1,
 58.64
-],
-[
-1,
-302.48
 ]
 ],
-"HeyIvy": [
-[
-1,
-133.12
-]
-],
+"HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
@@ -2369,8 +1852,8 @@
 "HeyRobin": [],
 "HeySiri": [
 [
-1,
-268.4
+0,
+197.36
 ]
 ],
 "HeyWanda": [],
@@ -2379,38 +1862,19 @@
 "HiFairy": [],
 "HiJason": [],
 "HiJolly": [],
-"HiJoy": [
-[
-0,
-135.2
-]
-],
-"HiTelly": [
-[
-0,
-134.88
-]
-],
+"HiJoy": [],
+"HiTelly": [],
 "Jarvis": [
 [
 1,
 297.2
 ]
 ],
-"Mycroft": [
-[
-1,
-59.44
-],
-[
-1,
-269.76
-]
-],
+"Mycroft": [],
 "Sophia": [
 [
 0,
-256.0
+256.16
 ]
 ]
 }
@@ -2452,12 +1916,7 @@
 319.52
 ]
 ],
-"HelloRobo": [
-[
-0,
-332.08
-]
-],
+"HelloRobo": [],
 "HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [],
@@ -2471,12 +1930,7 @@
 ],
 "HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-1,
-323.12
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
@@ -2520,36 +1974,14 @@
 "Alexa": [],
 "Astrolabe": [],
 "BlueChip": [],
-"Computer": [
-[
-1,
-442.16
-]
-],
+"Computer": [],
 "HelloRobo": [
 [
-0,
-27.12
-],
-[
 1,
-0.96
+332.88
 ]
 ],
-"HeyBuddy": [
-[
-0,
-150.48
-],
-[
-0,
-312.64
-],
-[
-0,
-450.88
-]
-],
+"HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
@@ -2598,65 +2030,30 @@
 "wn9_mycroft_tts": []
 },
 "ours": {
-"Alexa": [
-[
-0,
-25.68
-]
-],
+"Alexa": [],
 "Astrolabe": [],
 "BlueChip": [],
-"Computer": [
-[
-0,
-417.76
-]
-],
+"Computer": [],
 "HelloRobo": [
 [
 0,
 132.0
-],
-[
-1,
-414.96
 ]
 ],
-"HeyBuddy": [
+"HeyBuddy": [],
+"HeyIvy": [
 [
 0,
-78.08
-],
-[
-0,
-188.32
-],
-[
-0,
-299.2
-],
-[
-1,
-38.56
-],
-[
-1,
-51.36
+355.04
 ]
 ],
-"HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
 "HeyPrinter": [],
 "HeyRobin": [],
 "HeySiri": [],
-"HeyWanda": [
-[
-1,
-211.28
-]
-],
+"HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
 "HiFairy": [],
@@ -2666,25 +2063,17 @@
 "HiTelly": [
 [
 1,
-5.76
-],
-[
-1,
 420.48
 ]
 ],
 "Jarvis": [
 [
 0,
-282.48
+201.84
 ],
 [
 1,
-48.08
-],
-[
-1,
-463.84
+48.0
 ]
 ],
 "Mycroft": [],
@@ -2737,7 +2126,7 @@
 "HeyPrinter": [
 [
 1,
-368.24
+409.92
 ]
 ],
 "HeyRobin": [],
@@ -2745,24 +2134,19 @@
 "HeyWanda": [],
 "HeyWillow": [],
 "HiAndy": [],
-"HiFairy": [],
+"HiFairy": [
+[
+1,
+409.6
+]
+],
 "HiJason": [],
 "HiJolly": [],
 "HiJoy": [],
 "HiTelly": [],
-"Jarvis": [
-[
-1,
-301.2
-]
-],
+"Jarvis": [],
 "Mycroft": [],
-"Sophia": [
-[
-1,
-409.52
-]
-]
+"Sophia": []
 }
 },
 {
@@ -2803,17 +2187,17 @@
 ]
 ],
 "HelloRobo": [],
-"HeyBuddy": [
-[
-0,
-291.92
-]
-],
+"HeyBuddy": [],
 "HeyIvy": [],
 "HeyKira": [],
 "HeyLuna": [],
 "HeyNova": [],
-"HeyPrinter": [],
+"HeyPrinter": [
+[
+1,
+140.72
+]
+],
 "HeyRobin": [],
 "HeySiri": [],
 "HeyWanda": [],
