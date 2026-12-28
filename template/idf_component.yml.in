@@ -1,5 +1,5 @@
-description: Offline "@PHRASE@" wake word for ESP32-S3
-version: "1.1.0"
-targets: [esp32s3]
+description: Offline "@PHRASE@" wake word for the ESP32 family
+version: "1.2.0"
+targets: [esp32, esp32s2, esp32s3, esp32c3, esp32c5, esp32c6, esp32p4]
 dependencies:
   idf: ">=5.1"

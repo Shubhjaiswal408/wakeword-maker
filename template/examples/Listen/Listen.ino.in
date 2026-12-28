@@ -1,12 +1,16 @@
 // Say "@PHRASE@": the Serial Monitor (115200 baud) shows it and the LED blinks.
-// Board: ESP32S3 Dev Module.   Microphone: INMP441 (or another I2S microphone).
+// Board: ESP32, S2, S3, C3, C5, C6, P4 or RP2350.   Microphone: INMP441 (or another I2S microphone).
 //
 //   INMP441 VDD -> 3V3     INMP441 GND and L/R -> GND
-//   INMP441 SCK -> GPIO 4  INMP441 WS -> GPIO 5  INMP441 SD -> GPIO 6
+//   INMP441 SCK -> GPIO 4  INMP441 WS -> GPIO 5  INMP441 SD -> GPIO 6   (on the first ESP32: 26, 25, 33)
 
 #include <@CLASS@.h>
 
+#if CONFIG_IDF_TARGET_ESP32
+const int MIC_SCK = 26, MIC_WS = 25, MIC_SD = 33;  // GPIO 6 belongs to the flash chip there
+#else
 const int MIC_SCK = 4, MIC_WS = 5, MIC_SD = 6;
+#endif
 const int LED = 2;  // any free pin
 
 @CLASS@ wake;
