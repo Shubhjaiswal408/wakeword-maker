@@ -22,7 +22,7 @@ def speak(sets,workers,lang='en'):
     for q,(tx,n,seed,part) in enumerate(sets):
         rng=np.random.default_rng(seed); w=np.array([x[3]*(part!='test' or x[2]>=20) for x in M]); w=w/w.sum()
         for _ in range(n):
-            m=int(rng.choice(len(M),p=w)); s=int(rng.integers(max(1,M[m][2]//5)))*5; s+=0 if part=='test' else int(rng.integers(1,5)) if M[m][2]>=5 else int(rng.integers(M[m][2])); J.append((tx[int(rng.integers(len(tx)))],m,NS[int(rng.integers(3))],min(s,M[m][2]-1),float(rng.uniform(.75,1.35)))); own.append(q)
+            m=int(rng.choice(len(M),p=w)); s=int(rng.integers(max(1,M[m][2]//5)))*5 if M[m][2]>=20 else int(rng.integers(M[m][2])); s+=0 if part=='test' or M[m][2]<20 else int(rng.integers(1,5)); J.append((tx[int(rng.integers(len(tx)))],m,NS[int(rng.integers(3))],min(s,M[m][2]-1),float(rng.uniform(.75,1.35)))); own.append(q)
     od=sorted(range(len(J)),key=lambda i:J[i][1:3]); sp=[od[i::workers] for i in range(workers)]
     with get_context('spawn').Pool(workers) as p: r=p.map(work,[([J[i] for i in s],M) for s in sp])
     out=[[] for _ in sets]

@@ -2,16 +2,19 @@
 import glob, json, os, re, shutil, sys, unicodedata
 import numpy as np
 NAME = dict(hi='Hindi', es='Spanish', de='German', fr='French', pt='Portuguese', it='Italian')
-ESPEAK = dict(hi='hi', es='es-419', de='de', fr='fr-fr', pt='pt-br', it='it')
+ESPEAK = dict(hi='hi', es='es-419', de='de', fr='fr', pt='pt-br', it='it')
 FLEURS = dict(hi='hi_in', es='es_419', de='de_de', fr='fr_fr', pt='pt_br', it='it_it')
 SCRIPT = dict(hi='\u0901-\u0903\u0905-\u0939\u093c\u093e-\u094d\u0950\u0958-\u095f')         # Devanagari letters and signs
 LATIN = "a-zà-öø-ÿœß'"
 # voices that speak the language themselves: (pack, model, speakers, share). The rest are the many English speakers, given the sounds of the language.
 NATIVE = dict(
     hi=[('vits-piper-hi_IN-pratham-medium', 'hi_IN-pratham-medium', 1, .15), ('vits-piper-hi_IN-priyamvada-medium', 'hi_IN-priyamvada-medium', 1, .15), ('vits-piper-hi_IN-rohan-medium', 'hi_IN-rohan-medium', 1, .15)],
+    es=[('vits-piper-es_ES-sharvard-medium', 'es_ES-sharvard-medium', 2, 0.15), ('vits-piper-es_MX-claude-high', 'es_MX-claude-high', 1, 0.1), ('vits-piper-es_MX-ald-medium', 'es_MX-ald-medium', 1, 0.1), ('vits-piper-es_AR-daniela-high', 'es_AR-daniela-high', 1, 0.1)],
+    de=[('vits-piper-de_DE-thorsten-medium', 'de_DE-thorsten-medium', 1, 0.15), ('vits-piper-de_DE-thorsten_emotional-medium', 'de_DE-thorsten_emotional-medium', 8, 0.15)],
+    fr=[('vits-piper-fr_FR-upmc-medium', 'fr_FR-upmc-medium', 2, 0.2), ('vits-piper-fr_FR-siwis-medium', 'fr_FR-siwis-medium', 1, 0.15)],
 )
 CLOSE = {'ʈ': 't', 'ɖ': 'd', 'ɳ': 'n', 'ɽ': 'ɾ', 'ʋ': 'v', 'ʰ': 'h', 'ʱ': 'h', '̪': '_', '̃': 'n', 'ɭ': 'l', 'ɦ': 'h', 'ʂ': 'ʃ', 'ɕ': 'ʃ', 'q': 'k', 'x': 'h', 'ç': 'ʃ', 'ɣ': 'ɡ', 'β': 'b', 'ʁ': 'ɹ', 'ʀ': 'ɹ', 'r': 'ɾ', 'ɲ': 'n', 'ʎ': 'l', 'y': 'i', 'ø': 'ɜ', 'œ': 'ɜ', 'a': 'ɑ', 'e': 'ɛ', 'o': 'ɔ', 'ɐ': 'ə', 'ʏ': 'ɪ'}
-KNOWN = set("ɑæʌɐəɚɛɜɪiɔoʊuɒaebdfhjklmnpstvwzɡŋðθʃʒɹɾːˈˌ_^$ .,!?")   # sounds that the English speakers learned
+KNOWN = set("ɑæʌɐəɚɛɜɪiɔʊuɒbdfhjklmnpstvwzɡŋðθʃʒɹɾːˈˌ_^$ .,!?")   # sounds that the English speakers learned
 
 
 def check(p, lang):
