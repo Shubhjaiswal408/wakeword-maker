@@ -1,0 +1,30 @@
+{
+ "phrase": "hey robin",
+ "zip": "HeyRobin_WakeWord.zip",
+ "limits": [
+  2.601927399637134,
+  2.1358906030673097,
+  -0.282469317307914
+ ],
+ "heard": {
+  "quiet room": [
+   92.0,
+   93.3,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   86.3,
+   89.3,
+   98.3
+  ]
+ },
+ "wrong": [
+  2,
+  4,
+  10
+ ],
+ "hours": 6.702244444444445,
+ "bytes": 364628,
+ "seconds": 277,
+ "warnings": []
+}
