@@ -1,0 +1,33 @@
+{
+ "phrase": "hey comet",
+ "name": "hey comet",
+ "lang": "en",
+ "zip": "HeyComet_WakeWord.zip",
+ "limits": [
+  0.8539544642007968,
+  -0.45154605802053993,
+  -2.0803006887217634
+ ],
+ "heard": {
+  "quiet room": [
+   99.3,
+   99.3,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   99.0,
+   99.7,
+   100.0
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 932,
+ "warnings": []
+}
