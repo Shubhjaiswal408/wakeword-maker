@@ -1,8 +1,11 @@
 """Computer-made voices: the wake word, sound-alikes, and a test set with voices that training never hears."""
-import os, re, json, difflib, numpy as np, scipy.signal as ss
+import os, re, json, zlib, difflib, functools, numpy as np, scipy.signal as ss
 from multiprocessing import get_context
+from . import letters
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T=os.environ.get('WW_VOICES',R+'/voices').rstrip('/')+'/'
 M_EN=[('vits-piper-en_US-libritts_r-medium','en_US-libritts_r-medium',904,.62),('vits-piper-en_GB-vctk-medium','en_GB-vctk-medium',109,.2),('vits-piper-en_US-l2arctic-medium','en_US-l2arctic-medium',24,.18)]
+if os.environ.get('WW_PACKS') in('5','6'): M_EN=[(*M_EN[0][:3],.48),(*M_EN[1][:3],.17),(*M_EN[2][:3],.14),('vits-piper-en_US-arctic-medium','en_US-arctic-medium',18,.13),('vits-piper-en_GB-aru-medium','en_GB-aru-medium',12,.08)]
+if os.environ.get('WW_PACKS')=='6': M_EN=[(*x[:3],x[3]*.8) for x in M_EN]+[('sherpa-onnx-supertonic-3-tts-int8-2026-05-11','mix-train',96,.2),('sherpa-onnx-supertonic-3-tts-int8-2026-05-11','mix-test',20,.2)]
 def work(a):
     jobs,M,lang=a; import sherpa_onnx as so; from . import languages
     eng={}; out=[None]*len(jobs)
@@ -10,7 +13,7 @@ def work(a):
         text,m,ns,sid,sp=jobs[i]; key=(m,ns)
         if key not in eng:
             eng.clear(); d,f,_,_=M[m]; eng[key]=languages.many(T+d+'/',f) if f.startswith('mix') else so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(vits=so.OfflineTtsVitsModelConfig(model=T+d+'/'+f+'.onnx',tokens=T+d+'/tokens.txt',data_dir=T+d+'/espeak-ng-data',noise_scale=ns[0],noise_scale_w=ns[1]),num_threads=1)))
-        g=languages.say(eng[key],text,sid,sp,lang) if M[m][1].startswith('mix') else eng[key].generate(text,sid=sid,speed=sp); x=np.asarray(g.samples,'float32')
+        g=languages.say(eng[key],letters.caps(text) if lang=='en' else text,sid,sp,lang) if M[m][1].startswith('mix') else eng[key].generate(text,sid=sid,speed=sp); x=np.asarray(g.samples,'float32')
         if len(x)<800 or np.abs(x).max()<1e-3: continue
         x=ss.resample_poly(x,160*(44100//g.sample_rate),441).astype('float32') if g.sample_rate in(22050,44100) else x
         e=np.convolve(x**2,np.ones(160)/160,'same'); k=np.flatnonzero(e>e.max()*1e-4); x=x[max(0,k[0]-160):k[-1]+240]; out[i]=(x/np.abs(x).max()*.7*32767).astype('int16')
@@ -39,6 +42,7 @@ def dist(p,q):
         for j,b in enumerate(q,1): e.append(min(d[j]+.9,e[j-1]+.9,d[j-1]+sub(a,b)))
         d=e
     return d[-1]
+@functools.lru_cache(None)
 def near(word,n=60,least=.6):
     """words that sound close to it; a made-up word is compared through its closest spelling in the dictionary"""
     import cmudict
@@ -51,16 +55,39 @@ def near(word,n=60,least=.6):
         d=min(dist(a,st(q)) for a in t for q in D[w])
         if d>=least: out.append((round(d,2),w))
     return [w for _,w in sorted(out)[:n]]
-def sound_alikes(phrase):
-    ws=phrase.lower().split(); N=[near(w,least=.6 if len(ws)==1 else .95) for w in ws]   # in a phrase, one tiny change is not a fair mistake
-    if len(ws)==1: return N[0][:40]*2+N[0]
-    out=[]
-    for i,w in enumerate(ws):
-        out+=[' '.join(ws[:i]+[x]+ws[i+1:]) for x in N[i][:40]]          # one word swapped
-    parts=[' '.join(ws[:k]) for k in range(1,len(ws))]+[' '.join(ws[k:]) for k in range(1,len(ws))]
-    return out+parts*max(1,len(out)//(4*len(parts)))                       # only half of the phrase
+def kept(x): return zlib.crc32(x.encode())%3==2          # every third phrase is kept for the exam, training never hears it
+def spoken(us):
+    """units -> how the voices have to see them"""
+    return ' '.join(letters.NAME[u] if letter else SAY.get(u,u) for u,letter in us)
+def sound_alikes(phrase,exam=False):
+    """the phrase with one word (or one letter of a short form) swapped, and parts of it. Every third swap is kept for the exam"""
+    U=letters.units(phrase); one=len(U)==1; pick=lambda L:[x for x in L if kept(x)==exam]
+    N=[[(x,True) for x in pick(letters.others(u))] if letter else [(x,False) for x in pick(near(u,least=(1.5 if exam else .6) if one else .95)[:60 if one else 40])] for u,letter in U]   # in a phrase, one tiny change is not a fair mistake
+    if one: q=[x for x,_ in N[0]]; return q if exam else q[:27]*2+q
+    out=[spoken(U[:i]+[x]+U[i+1:]) for i in range(len(U)) for x in N[i]]
+    parts=[spoken(U[:k]) for k in range(1,len(U))]+[spoken(U[k:]) for k in range(1,len(U))]
+    return out if exam else out+parts*max(1,len(out)//(4*len(parts)))      # only half of the phrase
+# what people really say after "hi" or "hey", and before a name
+AFTER='''there|everyone|guys|mom|man|sir|doctor|everybody|folks|my friend|buddy|honey|darling|dude|girls|boys|coach|boss|team|world|google|siri|alexa|computer|robot|baby|grandma|teacher|peter|david|sarah|maria|john|alex|emma
+thomas|lisa|kevin|anna|michael|how are you|what is up|can you help me|it is me|nice to meet you|good morning|who is this|come here|look at this|stop it|wait a minute|listen to me|that is great|thank you|see you later|is anyone there|please sit down
+i am here|this is mike|let us go|jessica|daniel|laura|chris|nancy|brother|sister|neighbor|captain|professor|again|you two|ladies|kids|tom|jenny|i am back|did you see that|where are you|what time is it|we are home|turn it off'''.replace('\n','|').split('|')
+BEFORE='the|my|this|your|a new|our|that|his|with|and|some|about the|another|her|no'.split('|')
+def neighbours(phrase,exam=False):
+    """everyday phrases that begin or end like it: "hi there", "my esp". The exam has its own ones"""
+    U=letters.units(phrase); w=phrase.lower().split()
+    if len(w)<2: return []
+    import cmudict
+    D=cmudict.dict(); st=lambda t:[re.sub(r'\d','',x) for y in t.split() for x in D.get(y,[['?']])[0]]; first=letters.units(w[0]); rest=' '.join(w[1:]); rng=np.random.default_rng(sum(map(ord,phrase))); common=[x for x in json.load(open(R+'/base_small/common_words.json')) if x in D and len(x)>3]
+    pick=lambda L:[x for x in L if kept(x)==exam]; far=lambda x: dist(st(x),st(rest))>=1.5 if rest in D or ' ' in rest else x!=rest
+    A=pick(AFTER)+pick([common[i] for i in rng.integers(0,len(common),60 if w[0] in ('hi','hey','hello','ok','okay','yo') else 180)])
+    return [spoken(first)+' '+x for x in A if far(x)]+[x+' '+spoken(U[len(first):]) for x in pick(BEFORE)]*2
 SAY={'mycroft':'my croft'}                                # words that the voices read wrongly, written the way they sound
-def spellings(phrase): phrase=' '.join(SAY.get(w,w) for w in phrase.lower().split()); W=' '.join(w.capitalize() for w in phrase.split()); return [phrase.lower(),W+'.',W+'!',W+'?',W+',']
+def spellings(phrase):
+    U=letters.units(phrase)
+    if any(l for _,l in U):                               # "Hi ee ess pee." flows like real speech; the commas give a slower way
+        a=spoken(U); W=a[0].upper()+a[1:]; slow=' '.join(' '.join(spoken([(c,True)])+',' for c in w)[:-1] if letters.short(w) else SAY.get(w,w) for w in phrase.lower().split()); out=[a,W+'.',W+'!',W+'?',W+',',W+'.',slow[0].upper()+slow[1:]+'.']
+        return out+[x.replace('zee','zed') for x in out] if 'zee' in a else out
+    a=spoken(U); W=' '.join(w.capitalize() for w in a.split()); return [phrase.lower() if a==phrase.lower() else a,W+'.',W+'!',W+'?',W+',']
 def real_alikes(phrase):
     """single words to look up in the shared speech: sounds close to a word of the phrase, and for a phrase its own words said alone"""
-    ws=phrase.lower().split(); return sorted({x for w in ws for x in near(w,least=.6 if len(ws)==1 else .95)}|(set(ws) if len(ws)>1 else set()))
+    ws=[u for u,letter in letters.units(phrase) if not letter]; one=len(phrase.split())==1; return sorted({x for w in ws for x in near(w,least=.6 if one else .95)}|(set() if one else set(ws)))

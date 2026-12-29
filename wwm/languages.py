@@ -89,7 +89,9 @@ def say(tts, text, sid, speed, lang):
 
 
 def packs(lang, folder, english):
-    if lang == 'en': return english
+    if lang == 'en':
+        if any(x[1].startswith('mix') for x in english): mix(folder + MANY + '/')
+        return english
     out = list(NATIVE[lang])
     mix(folder + MANY + '/')
     out += [(MANY, 'mix-train', 96, .5), (MANY, 'mix-test', 20, .5)]

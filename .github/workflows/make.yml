@@ -46,7 +46,7 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - if: steps.check.outputs.go == 'yes'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with: { path: voices, key: "voices-3${{ steps.check.outputs.lang != 'en' && format('-{0}', steps.check.outputs.lang) || '' }}" }
+        with: { path: voices, key: "voices-4${{ steps.check.outputs.lang != 'en' && format('-{0}', steps.check.outputs.lang) || '' }}" }
       - if: steps.check.outputs.go == 'yes'
         env: { WLANG: "${{ steps.check.outputs.lang }}" }
         run: ./setup.sh "$WLANG"
