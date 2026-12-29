@@ -10,14 +10,19 @@
  ],
  "heard": {
   "quiet room": [
-   99.3,
-   100.0,
+   88.4,
+   97.3,
    100.0
   ],
-  "noise, echo or other voices": [
-   94.3,
-   97.0,
-   99.7
+  "TV on": [
+   76.8,
+   91.1,
+   97.3
+  ],
+  "3 m away": [
+   76.8,
+   89.3,
+   98.2
   ]
  },
  "wrong": [
@@ -31,5 +36,17 @@
  "seconds": 1069,
  "warnings": [
   "Short words cause more mistakes. Three or more syllables work best."
- ]
+ ],
+ "trained_like": {
+  "quiet room": [
+   99.3,
+   100.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   94.3,
+   97.0,
+   99.7
+  ]
+ }
 }
