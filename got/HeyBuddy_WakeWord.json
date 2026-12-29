@@ -1,0 +1,88 @@
+{
+ "passed": false,
+ "why": [
+  "In a quiet room it heard only 84 of 100 tries. It needs 85."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    74.1,
+    83.9,
+    91.1
+   ],
+   "TV on": [
+    61.6,
+    75.0,
+    91.1
+   ],
+   "3 m away": [
+    34.8,
+    66.1,
+    87.5
+   ]
+  },
+  "similar": {
+   "phrases": 118,
+   "wrong": [
+    2,
+    3,
+    6
+   ],
+   "which": [
+    "hey brother",
+    "hey buttered"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    98.0,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    96.0,
+    98.3,
+    99.0
+   ]
+  }
+ },
+ "phrase": "hey buddy",
+ "name": "hey buddy",
+ "lang": "en",
+ "zip": "HeyBuddy_WakeWord.zip",
+ "limits": [
+  3.2560744380950926,
+  1.8511561250686646,
+  0.3250826394557953
+ ],
+ "heard": {
+  "quiet room": [
+   74.1,
+   83.9,
+   91.1
+  ],
+  "TV on": [
+   61.6,
+   75.0,
+   91.1
+  ],
+  "3 m away": [
+   34.8,
+   66.1,
+   87.5
+  ]
+ },
+ "wrong": [
+  0,
+  2,
+  5
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1535,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front."
+ ]
+}

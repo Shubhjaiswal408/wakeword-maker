@@ -1,0 +1,83 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    86.6,
+    90.2,
+    94.6
+   ],
+   "TV on": [
+    62.5,
+    69.6,
+    83.9
+   ],
+   "3 m away": [
+    67.0,
+    83.0,
+    94.6
+   ]
+  },
+  "similar": {
+   "phrases": 114,
+   "wrong": [
+    1,
+    2,
+    2
+   ],
+   "which": [
+    "her jarvis"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    99.3,
+    99.3
+   ],
+   "noise, echo or other voices": [
+    96.3,
+    98.0,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hey jarvis",
+ "name": "hey jarvis",
+ "lang": "en",
+ "zip": "HeyJarvis_WakeWord.zip",
+ "limits": [
+  4.312289485931396,
+  3.4798922634124754,
+  1.9232566452026367
+ ],
+ "heard": {
+  "quiet room": [
+   86.6,
+   90.2,
+   94.6
+  ],
+  "TV on": [
+   62.5,
+   69.6,
+   83.9
+  ],
+  "3 m away": [
+   67.0,
+   83.0,
+   94.6
+  ]
+ },
+ "wrong": [
+  0,
+  0,
+  0
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1255,
+ "warnings": []
+}

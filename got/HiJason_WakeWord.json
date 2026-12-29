@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    75.9,
+    92.9,
+    96.4
+   ],
+   "TV on": [
+    72.3,
+    85.7,
+    91.1
+   ],
+   "3 m away": [
+    73.2,
+    90.2,
+    92.0
+   ]
+  },
+  "similar": {
+   "phrases": 120,
+   "wrong": [
+    1,
+    5,
+    7
+   ],
+   "which": [
+    "her jason",
+    "hi kids",
+    "hi tins"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    99.0,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hi jason",
+ "name": "hi jason",
+ "lang": "en",
+ "zip": "HiJason_WakeWord.zip",
+ "limits": [
+  2.3136144876662,
+  -0.6625795865058899,
+  -1.4674177074432373
+ ],
+ "heard": {
+  "quiet room": [
+   75.9,
+   92.9,
+   96.4
+  ],
+  "TV on": [
+   72.3,
+   85.7,
+   91.1
+  ],
+  "3 m away": [
+   73.2,
+   90.2,
+   92.0
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  10
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1139,
+ "warnings": []
+}

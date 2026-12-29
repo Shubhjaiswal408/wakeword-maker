@@ -1,0 +1,87 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    97.3,
+    99.1,
+    99.1
+   ],
+   "TV on": [
+    74.1,
+    80.4,
+    86.6
+   ],
+   "3 m away": [
+    81.2,
+    86.6,
+    91.1
+   ]
+  },
+  "similar": {
+   "phrases": 120,
+   "wrong": [
+    2,
+    3,
+    3
+   ],
+   "which": [
+    "her ee ess pee",
+    "hi is anyone there",
+    "my ee ess pee"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    99.7,
+    99.7
+   ],
+   "noise, echo or other voices": [
+    97.0,
+    98.3,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hi esp",
+ "name": "hi esp",
+ "lang": "en",
+ "zip": "HiEsp_WakeWord.zip",
+ "limits": [
+  2.027785549163818,
+  1.4560413455963135,
+  0.24584486544132234
+ ],
+ "heard": {
+  "quiet room": [
+   97.3,
+   99.1,
+   99.1
+  ],
+  "TV on": [
+   74.1,
+   80.4,
+   86.6
+  ],
+  "3 m away": [
+   81.2,
+   86.6,
+   91.1
+  ]
+ },
+ "wrong": [
+  1,
+  2,
+  5
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1556,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}
