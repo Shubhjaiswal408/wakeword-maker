@@ -113,7 +113,7 @@ window.onLevel = draw;
 window.onWords = () => {
   const s = $('tryword'), old = s.value, list = [...ready].filter(([n]) => web.has(n)).sort((a, b) => a[1].localeCompare(b[1]));
   if (!list.length) return s.replaceChildren(el('option', { value: '' }, 'No words loaded'));
-  s.replaceChildren(...list.map(([n, w]) => el('option', { value: n }, bare(w)))); s.value = web.has(old) && chosen ? old : web.has('HeyLuna_WakeWord') ? 'HeyLuna_WakeWord' : list[0][0];
+  s.replaceChildren(...list.map(([n, w]) => el('option', { value: n }, bare(w)))); s.value = web.has(old) && chosen ? old : web.has(wanted) ? wanted : web.has('HeyLuna_WakeWord') ? 'HeyLuna_WakeWord' : list[0][0];
 };
 function tryWord(name) { if (live) stop(); pips([]); pickWord(name); status('Not listening', `Start, then say "${bare(ready.get(name))}".`); code(ready.get(name)); $('try').scrollIntoView(); $('listen').focus({ preventScroll: true }); }
 addEventListener('resize', draw); draw(); pips([]); onWords();

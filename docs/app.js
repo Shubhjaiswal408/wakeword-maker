@@ -9,7 +9,7 @@ const $ = id => document.getElementById(id), body = document.body, input = $('wo
 const store = { get() { try { return JSON.parse(localStorage.getItem('ww')); } catch { return null; } }, set(v) { try { v ? localStorage.setItem('ww', JSON.stringify(v)) : localStorage.removeItem('ww'); } catch {} },
   tool() { try { return +(localStorage.getItem('ww-tool') === '1'); } catch { return 0; } }, setTool(i) { try { localStorage.setItem('ww-tool', i); } catch {} } };
 const LEVELS = [['Strict', 'Fewest mistakes. You may have to say it twice.'], ['Normal', 'The best start for most rooms.'], ['Sensitive', 'Hears more, also from far away, and makes more mistakes.']];
-let level = 1, shown = '', lastReady = null; const reports = new Map(), web = new Set();
+let level = 1, wanted = '', shown = '', lastReady = null; const reports = new Map(), web = new Set();
 let ready = new Map(), listed = false, job = store.get(), timer = 0, lastPoll = 0;
 
 /* ---------- words ---------- */
@@ -96,7 +96,7 @@ function setLevel(i) {
 
 /* ---------- a finished word ---------- */
 async function showReady(name, w) {
-  mood('awake'); if (web.has(name)) window.pickWord?.(name); $('go').textContent = 'Get it now'; code(w); let r = reports.get(name);
+  mood('awake'); if (web.has(name)) { wanted = name; window.pickWord?.(name); } $('go').textContent = 'Get it now'; code(w); let r = reports.get(name);
   const stats = el('div'), fill = () => {
     if (!r) return;
     const dl = el('dl', { className: 'stats' });
