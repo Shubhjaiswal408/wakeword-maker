@@ -1,0 +1,81 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    81.2,
+    86.6,
+    94.6
+   ],
+   "TV on": [
+    81.2,
+    83.9,
+    89.3
+   ],
+   "3 m away": [
+    60.7,
+    77.7,
+    92.0
+   ]
+  },
+  "similar": {
+   "phrases": 110,
+   "wrong": [
+    0,
+    0,
+    2
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    99.7,
+    99.7
+   ],
+   "noise, echo or other voices": [
+    96.3,
+    97.7,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hey pixel",
+ "name": "hey pixel",
+ "lang": "en",
+ "zip": "HeyPixel_WakeWord.zip",
+ "limits": [
+  3.1725478267669676,
+  2.3130009269714353,
+  0.7704027390480042
+ ],
+ "heard": {
+  "quiet room": [
+   81.2,
+   86.6,
+   94.6
+  ],
+  "TV on": [
+   81.2,
+   83.9,
+   89.3
+  ],
+  "3 m away": [
+   60.7,
+   77.7,
+   92.0
+  ]
+ },
+ "wrong": [
+  0,
+  0,
+  1
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1032,
+ "warnings": []
+}
