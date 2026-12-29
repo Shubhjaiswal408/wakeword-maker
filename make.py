@@ -13,7 +13,7 @@ def main():
     a=argparse.ArgumentParser(); a.add_argument('phrase'); a.add_argument('--steps',type=int,default=800); a.add_argument('--voices',type=int,default=1800); a.add_argument('--lang',default='en',help='language of the word: en, hi, es, ...'); a.add_argument('--name',help='library name in English letters, needed when the word is written in another script'); a.add_argument('--out',default=R+'/out'); a.add_argument('--tries',type=int,default=2); a.add_argument('--scenes',type=int,default=4000); a.add_argument('--packs',default='3',help='voice packs for the training, for experiments'); a.add_argument('--workers',type=int,default=os.cpu_count()); o=a.parse_args(); os.environ['WW_PACKS']=o.packs; from wwm import languages; other=o.lang!='en'; phrase=languages.check(o.phrase,o.lang) if other else check(o.phrase); libname=check_name(o.name or (languages.scripts.library(o.lang,phrase) if other else phrase)); low=phrase.lower(); t0=time.time(); say=lambda *x:print(f'[{time.time()-t0:5.0f}s]',*x,flush=True); os.makedirs(o.out,exist_ok=True)
     from wwm import voices
     lx=languages.data(o.lang) if other else None; alike=languages.sound_alikes(low,lx['words']) if other else voices.sound_alikes(low); say('sounds similar:',', '.join(dict.fromkeys(alike[:12]))); sp=languages.spellings(low,o.lang) if other else voices.spellings(low)
-    daily=[] if other else voices.neighbours(low); pos,adv,day,test=voices.speak([(sp,o.voices,1,'train'),(alike,900,2,'train'),(daily or alike,400 if daily else 1,3,'train'),(sp,600,5,'test')],o.workers,o.lang); adv+=day; say(len(pos),'wake word clips,',len(adv),'sound-alikes,',len(test),'test clips')
+    daily=[] if other else voices.neighbours(low); gauge=[] if other else voices.neighbours(low,gauge=True); pos,adv,day,test,near=voices.speak([(sp,o.voices,1,'train'),(alike,900,2,'train'),(daily or alike,800 if daily else 1,3,'train'),(sp,600,5,'test'),(gauge or alike,300 if gauge else 1,7,'test')],o.workers,o.lang); adv+=day; say(len(pos),'wake word clips,',len(adv),'sound-alikes,',len(test),'test clips')
     import numpy as np, torch, glob, export_c, pack; from wwm.train import BASE, SR, FRAME, Aug, FT, Fast, Top, average, events, fit, limit, make, opus, stream; from wwm.core import Packed; from wwm.look import WEIGHT, judge, train_second
     torch.set_num_threads(o.workers); ix=json.load(open(BASE+'index.json')); calls={}; [calls.update(json.load(open(f))) for f in glob.glob(BASE+'calls*.json')]; calls.update(lx['calls'] if other else {}); ws=set(low.split()); one=len(ws)==1
     def neg(name):                                                          # leave out places where people really say this word
@@ -25,7 +25,7 @@ def main():
         return h
     F=Fast(); fl=opus('ctx'); fl,tv=fl[:-SR*1200],fl[-SR*1200:]; ctx=lambda rng,L:(lambda a:fl[a:a+L].astype('float32')/32767)(int(rng.integers(0,len(fl)-L)))
     gen=opus('generic'); go=np.load(BASE+'generic_off.npy'); generic=[gen[go[i]:go[i+1]] for i in range(len(go)-1)]
-    Hp,Ep=make(pos,o.scenes if o.voices>=1000 else 500,1,False,F,ctx,over=.4); Ha,_=make(adv+generic,(2800 if daily else 2400) if o.voices>=1000 else 300,3,True,F,ctx,over=.4); say('training scenes ready')
+    Hp,Ep=make(pos,o.scenes if o.voices>=1000 else 500,1,False,F,ctx,over=.4); Ha,_=make(adv+generic,(3200 if daily else 2400) if o.voices>=1000 else 300,3,True,F,ctx,over=.4); say('training scenes ready')
     names=sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'tr_*.npz')}); negs=[neg(n) for n in names]; real=[(k,b) for k,n in enumerate(names) for w in ([] if other else voices.real_alikes(low)) for a,b in ix.get(n,{}).get(w,[]) if b-a<60]; say(len(real),'places where real people say sound-alikes'); say('shared data loaded:',round(sum(map(len,negs))*.08/3600,1),'hours of other sounds')
     # talking that only sets the limits; for other languages also two hours of that language
     dev=['test','convtest']+sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'dev22*.npz')}); groups=[([neg(n) for n in dev],(.05,.3,1))]+([([neg('langlim')],(.5,1,2))] if other else [])
@@ -49,6 +49,11 @@ def main():
     q,k=max(seen); m=tries[k]; best=m.export(Top(F.enc.bake(low))).eval(); torch.save(best.state_dict(),f'{o.out}/{libname.lower().replace(" ","_")}.pt'); say('trained')
     look=train_second(m,Hp,Ha,negs); del negs; ln,lim,S=exam(m,look); say('second look ready, it starts at',round(look[0],2),'limits',[round(x,2) for x in lim])
     lim=[max(x,look[0]+.1) for x in lim]                                    # below its start the second look never spoke
+    if gauge:                                                               # "hey guys" is not "hey jarvis": at most 3 of 100 such phrases may pass NORMAL, 1 STRICT, 6 SENSITIVE
+        rng=np.random.default_rng(11); X=[]
+        for c in near: x=np.zeros(SR*5,'float32'); c=c.astype('float32')/32767*.4; s=SR*2+int(rng.integers(0,FRAME)); x[s:s+len(c)]=c; X.append(x+rng.normal(0,2e-4,len(x)).astype('float32'))
+        with torch.no_grad(): g=np.concatenate([clips(m,F.lower(torch.from_numpy(np.stack(X[i:i+50]))),look) for i in range(0,len(X),50)])
+        old,lim=lim,[max(a,float(np.quantile(g,q))+.01) for a,q in zip(lim,(.99,.97,.94))]; say('limits after',len(g),'everyday phrases',[round(x,2) for x in lim],'before',[round(x,2) for x in old])
     res={n:[round(float((s[1::2]>=t).mean()*100),1) for t in lim] for n,s in S.items()}
     f=f'{o.out}/ww_model.h'; size=export_c.export(F,best,f,dict(note=f'Wake word: {libname}'),export_c.calibration(test,fl),look=(look[1],look[0],WEIGHT))
     # the C++ in the library must give nearly the same scores as the trained model (it rounds to whole numbers); the pauses let every word start a new moment

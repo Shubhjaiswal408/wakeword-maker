@@ -56,6 +56,7 @@ def near(word,n=60,least=.6):
         if d>=least: out.append((round(d,2),w))
     return [w for _,w in sorted(out)[:n]]
 def kept(x): return zlib.crc32(x.encode())%3==2          # every third phrase is kept for the exam, training never hears it
+def gauged(x): return zlib.crc32(x.encode())//3%5==0     # of the rest, every fifth phrase only sets the limits
 def spoken(us):
     """units -> how the voices have to see them"""
     return ' '.join(letters.NAME[u] if letter else SAY.get(u,u) for u,letter in us)
@@ -72,13 +73,13 @@ AFTER='''there|everyone|guys|mom|man|sir|doctor|everybody|folks|my friend|buddy|
 thomas|lisa|kevin|anna|michael|how are you|what is up|can you help me|it is me|nice to meet you|good morning|who is this|come here|look at this|stop it|wait a minute|listen to me|that is great|thank you|see you later|is anyone there|please sit down
 i am here|this is mike|let us go|jessica|daniel|laura|chris|nancy|brother|sister|neighbor|captain|professor|again|you two|ladies|kids|tom|jenny|i am back|did you see that|where are you|what time is it|we are home|turn it off'''.replace('\n','|').split('|')
 BEFORE='the|my|this|your|a new|our|that|his|with|and|some|about the|another|her|no'.split('|')
-def neighbours(phrase,exam=False):
-    """everyday phrases that begin or end like it: "hi there", "my esp". The exam has its own ones"""
+def neighbours(phrase,exam=False,gauge=False):
+    """everyday phrases that begin or end like it: "hi there", "my esp". The exam and the limits have their own ones"""
     U=letters.units(phrase); w=phrase.lower().split()
     if len(w)<2: return []
     import cmudict
     D=cmudict.dict(); st=lambda t:[re.sub(r'\d','',x) for y in t.split() for x in D.get(y,[['?']])[0]]; first=letters.units(w[0]); rest=' '.join(w[1:]); rng=np.random.default_rng(sum(map(ord,phrase))); common=[x for x in json.load(open(R+'/base_small/common_words.json')) if x in D and len(x)>3]
-    pick=lambda L:[x for x in L if kept(x)==exam]; far=lambda x: dist(st(x),st(rest))>=1.5 if rest in D or ' ' in rest else x!=rest
+    pick=lambda L:[x for x in L if kept(x)==exam and (exam or gauged(x)==gauge)]; far=lambda x: dist(st(x),st(rest))>=1.5 if rest in D or ' ' in rest else x!=rest
     A=pick(AFTER)+pick([common[i] for i in rng.integers(0,len(common),60 if w[0] in ('hi','hey','hello','ok','okay','yo') else 180)])
     return [spoken(first)+' '+x for x in A if far(x)]+[x+' '+spoken(U[len(first):]) for x in pick(BEFORE)]*2
 SAY={'mycroft':'my croft'}                                # words that the voices read wrongly, written the way they sound
