@@ -1,0 +1,33 @@
+{
+ "phrase": "hey marvin",
+ "name": "hey marvin",
+ "lang": "en",
+ "zip": "HeyMarvin_WakeWord.zip",
+ "limits": [
+  3.906488299371631,
+  -0.6824271380719438,
+  -2.403713583926219
+ ],
+ "heard": {
+  "quiet room": [
+   97.3,
+   100.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   91.7,
+   99.7,
+   100.0
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1561,
+ "warnings": []
+}
