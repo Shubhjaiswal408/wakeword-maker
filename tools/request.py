@@ -66,6 +66,9 @@ def build():
         for k, s, t in marks:
             if k in l and l.startswith('['): update(s, f'**{w}**: {t}')
     if p.wait(): sys.exit('make.py failed')
+    r = json.load(open(R + '/out/report.json')); output('passed', 'yes' if r['passed'] else 'no')
+    if not r['passed']:                                                   # a word that fails the exam is never handed out
+        say('weak', f'"{w}" did not pass our test, so there is no download.\n\n' + '\n'.join('- ' + x for x in r['why']) + '\n\nA longer or rarer word usually works, for example with "hey" in front.'); close(False)
 
 def index():
     """the list of finished words that the website reads"""

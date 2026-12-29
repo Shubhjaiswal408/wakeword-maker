@@ -105,3 +105,14 @@ def take(phrase, engine, limits, talk, workers, near=60):
     return dict(clips=len(a), heard={r: [round(float((s >= t).mean() * 100), 1) for t in limits] for r, s in best.items()},
                 similar=dict(phrases=len(b), wrong=[int((o >= t).sum()) for t in limits], which=sorted({b[i][0][:-1] for i in np.flatnonzero(o >= limits[1])})),
                 scores={**{r: s.round(2).tolist() for r, s in best.items()}, 'similar': o.round(2).tolist()}, voices=c[:len(a)], texts=[x[0] for x in b])
+
+
+def verdict(x):
+    """why a word may not be downloaded; empty: it passed. All numbers are for the setting NORMAL"""
+    h = [v[1] for v in x['heard'].values()]
+    s = x['similar']; wrong = s['wrong'][1] / max(1, s['phrases'])
+    out = []
+    if h[0] < 85: out.append(f'In a quiet room it heard only {h[0]:.0f} of 100 tries. It needs 85.')
+    if sum(h) / 3 < 75: out.append(f'Over the three rooms (quiet, TV on, 3 m away) it heard only {sum(h) / 3:.0f} of 100 tries. It needs 75.')
+    if wrong > .08: out.append(f'Similar phrases woke it up {s["wrong"][1]} of {s["phrases"]} times.')
+    return out

@@ -35,6 +35,10 @@ function roman(p) {
     return s;
   }).filter(Boolean).join(' ');
 }
+// Short forms are said letter by letter: the same rule as wwm/letters.py
+const KNOWN = new Set('abc ac ai api ar asmr atm atv ble cctv ceo cfo cia cio cto cpu cv diy dna ecg eeg emg esp ev faq fbi fpga gpio gps gpu hdmi hq hr hvac ibm id iit imu ios ip iq isp iss kfc led lcd mcu nba nyc obs os pov rfid sos suv ufo ui uk upi url usa usb uv ux vip vr xyz'.split(' ')), NOVOWEL = new Set('mr mrs ms dr st mt ft jr sr vs nth hm hmm mm mmm sh shh shhh brr brrr psst pst tsk pfft'.split(' '));
+const short = w => KNOWN.has(w) || w.length > 1 && w.length < 6 && !/[aeiouy]/.test(w) && !NOVOWEL.has(w);
+const letters = w => plain(w).split(' ').map(x => short(x) ? x.toUpperCase().split('').join(' ') : x).join(' ');
 const times = n => n === 1 ? 'once' : `${n} times`;
 const split = w => { const m = /^([a-z]{2}): (.*)$/.exec(w); return m ? [m[1], m[2]] : ['en', w]; }, bare = w => split(w)[1];
 const full = s => $('lang').value === 'en' ? plain(s) : `${$('lang').value}: ${plain(s)}`;
@@ -49,6 +53,7 @@ function judge(raw) {
   if (p.split(' ').length > 3) return { ok: false, text: 'Three words at most.' };
   if (ready.has(libName(full(w)))) return { ok: true, have: true, text: 'This one is already made. You can have it right now.' };
   if (l !== 'en') { const k = (roman(p).match(/[aeiouy]+/g) || []).length; return { ok: true, text: k < 3 ? 'Very short words cause mistakes. Two words together work better.' : `Good. Learning a ${TONGUES[l]} word takes a little longer than an English one.` }; }
+  if (p.split(' ').some(short)) return { ok: true, text: `We will say it as "${letters(p)}", letter by letter. Should it be one word? Write it the way it sounds.` };
   const n = syllables(w), hey = p.startsWith('hey ') ? `hey ${p.slice(4)} one` : `hey ${p}`;
   if (p.split(' ').every(x => COMMON.has(x))) return { ok: true, text: `People say "${p}" all day, so the chip may wake up by mistake. A rarer word is better.` };
   if (n < 2) return { ok: true, text: `Very short words cause mistakes. Try "${hey}".` };
@@ -71,7 +76,7 @@ function ring() {
   i.style.left = x - s.left + 'px'; i.style.top = y - s.top + 'px'; i.style.setProperty('--dx', b.left + b.width / 2 - x + 'px'); i.style.setProperty('--dy', b.top + b.height * .58 - y + 'px');
   i.onanimationend = () => i.remove(); $('rings').append(i);
 }
-function say(w) { if (!w || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = SPOKEN[$('lang').value]; speechSynthesis.speak(u); for (let i = 0; i < 4; i++) setTimeout(ring, i * 160); }
+function say(w) { if (!w || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($('lang').value === 'en' ? letters(w) : w); u.lang = SPOKEN[$('lang').value]; speechSynthesis.speak(u); for (let i = 0; i < 4; i++) setTimeout(ring, i * 160); }
 
 /* ---------- small helpers ---------- */
 function el(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter(k => k != null && k !== false)); return e; }
@@ -152,7 +157,7 @@ async function poll() {
     if (!c) { drawWork('start', 0); return next(30); }
     const s = JSON.parse(c.body.slice(8, c.body.indexOf(' -->')));
     if (s.stage === 'done') { const w = job.word; job = null; store.set(null); ready.set(libName(w), plain(w)); web.add(libName(w)); await loadList(); return showReady(libName(w), w); }
-    if (s.stage === 'refused' || s.stage === 'failed') { drawStop(s.stage === 'failed' ? 'That did not work' : 'This request was not started', c.body.slice(c.body.indexOf('-->') + 3).trim()); store.set(null); return; }
+    if (s.stage === 'refused' || s.stage === 'failed' || s.stage === 'weak') { drawStop(s.stage === 'failed' ? 'That did not work' : s.stage === 'weak' ? 'This word did not pass the test' : 'This request was not started', c.body.slice(c.body.indexOf('-->') + 3).trim()); store.set(null); return; }
     drawWork(s.stage, s.pct); next(75);
   } catch (e) {
     if (job !== mine) return;

@@ -57,15 +57,17 @@ def main():
     d=judge(stream(best,h),h,*look); d=d[-len(c):]; c=c[-len(d):]
     # the median: where the first half is close to its start, one of the two may ask for the second look and the other not
     e=np.abs(c[75:]-d[75:]); diff=float(np.median(e)); agree=float(((c>=lim[1])==(d>=lim[1])).mean()); [os.remove(b+e) for e in('.pcm','.f32')]; assert diff<.3 and agree>.98,f'C++ engine differs by {diff}, {agree}'; say('C++ engine matches, usual difference',round(diff,3),'same answer in',round(agree*100,2),'%')
-    fa=[events(ln,t) for t in lim]; more=''; local=None; ex=None
+    fa=[events(ln,t) for t in lim]; more=''; local=None; ex=None; fail=[]
     if not other:                                                           # the exam: voices of another maker, their numbers are the ones people see
         from wwm import exam; ex=exam.take(low,b,lim,tv,o.workers); ex.pop('voices'); say('exam:',ex['heard'],'similar phrases',ex['similar']['wrong'],'of',ex['similar']['phrases'],ex['similar']['which']); mine,res=res,ex['heard']; say('voices like those in the training:',mine)
+        fail=exam.verdict(ex); say('PASSED' if not fail else 'NOT PASSED: '+' '.join(fail))
     os.remove(b)
     if other: l=scores(m,fresh,look); fb=[events(l,t) for t in lim]; local=dict(hours=round(len(fresh)*.08/3600,2),wrong=fb); more=f'\n| Wrong triggers in {len(fresh)*.08/3600:.1f} hours of {languages.NAME[o.lang]} talking, not used for anything else | '+' | '.join(map(str,fb))+' |'
-    rows='\n'.join(f'| {n} | '+' | '.join(f'{v}%' for v in r)+' |' for n,r in res.items()); rep=f'Heard, out of {len(test)//2} clips by computer-made voices that training never used. Real people and real rooms can score lower.\n\n| | STRICT | NORMAL | SENSITIVE |\n|---|---|---|---|\n{rows}\n| Wrong triggers in {H:.1f} hours of talking (the limits were set on it) | '+' | '.join(map(str,fa))+' |'+more
+    rows='\n'.join(f'| {n} | '+' | '.join(f'{v}%' for v in r)+' |' for n,r in res.items()); rep=f'Heard, out of {ex["clips"] if ex else len(test)//2} recordings of computer-made voices that training never used. Real people and real rooms can score lower.\n\n| | STRICT | NORMAL | SENSITIVE |\n|---|---|---|---|\n{rows}\n| Wrong triggers in {H:.1f} hours of talking (the limits were set on it) | '+' | '.join(map(str,fa))+' |'+more
+    if ex: more+=f'\n| Woken up by {ex["similar"]["phrases"]} similar phrases | '+' | '.join(map(str,ex['similar']['wrong']))+' |'; rep+=more
     z,c=pack.pack(libname,f,lim,rep,o.out,phrase); os.remove(f); warn=[]
     if res['quiet room'][1]<85: warn.append('This word is hard to hear reliably. Try a longer one, or put "hey" in front.')
     if not other and len(re.sub('[^aeiouy]+',' ',low).split())<3: warn.append('Short words cause more mistakes. Three or more syllables work best.')
-    json.dump(dict(exam=ex and dict(ex,trained_like=mine),phrase=phrase,name=libname,lang=o.lang,zip=os.path.basename(z),limits=lim,heard=res,wrong=fa,hours=H,local=local,bytes=size,seconds=round(time.time()-t0),warnings=warn),open(f'{o.out}/report.json','w'),indent=1)
+    json.dump(dict(passed=not fail,why=fail,exam=ex and dict(ex,trained_like=mine),phrase=phrase,name=libname,lang=o.lang,zip=os.path.basename(z),limits=lim,heard=res,wrong=fa,hours=H,local=local,bytes=size,seconds=round(time.time()-t0),warnings=warn),open(f'{o.out}/report.json','w'),indent=1)
     open(f'{o.out}/report.md','w').write(f'# {phrase}\n\n{rep}\n\n'+''.join(f'**Note:** {w}\n\n' for w in warn)); say('done:',z); print(rep); [print('NOTE:',w) for w in warn]
 if __name__=='__main__': main()

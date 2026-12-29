@@ -23,6 +23,7 @@ jobs:
       name: ${{ steps.check.outputs.name }}
       lang: ${{ steps.check.outputs.lang }}
       comment: ${{ steps.build.outputs.comment }}
+      passed: ${{ steps.build.outputs.passed }}
     env:
       ISSUE: ${{ github.event.issue.number }}
       AUTHOR: ${{ github.event.issue.user.login }}
@@ -60,12 +61,12 @@ jobs:
         env: { WORD: "${{ steps.check.outputs.word }}", WLANG: "${{ steps.check.outputs.lang }}", GH_TOKEN: "${{ github.token }}" }
         run: python tools/request.py build
       - name: Browser version, for trying it on the website
-        if: steps.check.outputs.go == 'yes'
+        if: steps.check.outputs.go == 'yes' && steps.build.outputs.passed == 'yes'
         continue-on-error: true
         env: { NAME: "${{ steps.check.outputs.name }}" }
         run: pip install -q ziglang==0.17.1 && python tools/web.py "out/$NAME" "out/$NAME.wasm"
       - name: Hand the files over
-        if: steps.check.outputs.go == 'yes'
+        if: steps.check.outputs.go == 'yes' && steps.build.outputs.passed == 'yes'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: library
@@ -81,7 +82,7 @@ jobs:
         run: python3 tools/request.py failed
   save:
     needs: make
-    if: needs.make.outputs.go == 'yes'
+    if: needs.make.outputs.go == 'yes' && needs.make.outputs.passed == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
