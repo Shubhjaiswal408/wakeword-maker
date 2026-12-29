@@ -3,7 +3,7 @@
 const STEP = 1280, RATE = 16000, SHOWN = 90, LOW = -9, HIGH = 16;
 const TAP = 'tap.js';
 const engines = new Map(), canvas = $('trace'), pen = canvas.getContext('2d');
-let live = null, turn = 0, scores = [], marks = [], hits = 0;
+let live = null, turn = 0, scores = [], marks = [], hits = 0, test = null;
 
 async function engine(name) {
   if (!engines.has(name)) {
@@ -38,22 +38,22 @@ function draw() {
   const y = s => h - 6 - (Math.min(HIGH, Math.max(LOW, s)) - LOW) / (HIGH - LOW) * (h - 12), gap = w / SHOWN, line = y(live ? live.limit(level) : [6, 3.2, 2.2][level]);
   for (let i = 0; i < SHOWN; i++) {
     const s = scores[scores.length - SHOWN + i], x = i * gap, top = s === undefined ? h - 8 : Math.min(h - 8, y(s));
-    pen.fillStyle = s === undefined ? '#343a80' : top <= line ? '#ffc94d' : '#8d95d8'; pen.beginPath(); pen.roundRect(x + gap * .18, top, gap * .64, h - top, 2); pen.fill();
-    if (marks[marks.length - SHOWN + i]) { pen.fillStyle = '#ff6f59'; pen.beginPath(); pen.arc(x + gap / 2, Math.max(7, top - 11), 5, 0, 7); pen.fill(); }
+    pen.fillStyle = s === undefined ? '#a7b299' : top <= line ? '#1d2519' : '#6b775f'; pen.beginPath(); pen.roundRect(x + gap * .18, top, gap * .64, h - top, 2); pen.fill();
+    if (marks[marks.length - SHOWN + i]) { pen.fillStyle = '#c8321e'; pen.beginPath(); pen.arc(x + gap / 2, Math.max(7, top - 11), 5, 0, 7); pen.fill(); }
   }
-  pen.strokeStyle = '#fff'; pen.lineWidth = 1.5; pen.setLineDash([6, 5]); pen.beginPath(); pen.moveTo(0, line); pen.lineTo(w, line); pen.stroke(); pen.setLineDash([]);
+  pen.strokeStyle = '#1d2519'; pen.lineWidth = 1.5; pen.setLineDash([6, 5]); pen.beginPath(); pen.moveTo(0, line); pen.lineTo(w, line); pen.stroke(); pen.setLineDash([]);
 }
 
 function status(text, note) { $('heard').textContent = text; if (note !== undefined) $('trynote').textContent = note; }
 function stop(text = 'Not listening', note) {
   turn++; if (live) { live.stream.getTracks().forEach(t => t.stop()); live.audio.close(); live = null; }
-  $('listen').textContent = 'Start listening'; $('listen').disabled = false; $('try').classList.remove('hit'); status(text, note); draw();
+  test = null; $('listen').textContent = 'Start listening'; $('listen').disabled = $('test10').disabled = false; $('test10').textContent = '10-times test'; $('try').classList.remove('hit'); status(text, note); draw();
 }
 
-async function start() {
-  const name = $('tryword').value, word = ready.get(name), mine = ++turn; if (!word) return;
+async function start(ten) {
+  const name = $('tryword').value, word = ready.has(name) && bare(ready.get(name)), mine = ++turn; if (!word) return;
   if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode || !window.WebAssembly) return status('Not possible here', 'This browser cannot use the microphone. Try a current Chrome, Edge, Firefox or Safari.');
-  $('listen').disabled = true; $('listen').textContent = 'Getting ready'; status('Getting ready', 'Your browser may ask for permission to use the microphone.');
+  $('listen').disabled = $('test10').disabled = true; $('listen').textContent = 'Getting ready'; pips([]); status('Getting ready', 'Your browser may ask for permission to use the microphone.');
   let stream, audio;
   const quit = () => { stream?.getTracks().forEach(t => t.stop()); audio?.close(); };
   try {
@@ -69,31 +69,51 @@ async function start() {
       pcm[n++] = Math.max(-32767, Math.min(32767, y)); if (n < STEP) return; n = 0;
       let peak = 0; for (const p of pcm) peak = Math.max(peak, Math.abs(p));
       new Int16Array(e.memory.buffer, e.pcm(), STEP).set(pcm); const s = e.step(); let hit = false;
-      if (hold) { if (--hold === 12) { $('try').classList.remove('hit'); status('Listening'); } } else if (s >= e.limit(level)) {
-        hit = true; hold = 25; hits++; $('try').classList.add('hit'); status(`Heard "${word}"`); $('count').textContent = hits === 1 ? '1 time' : `${hits} times`;
+      if (hold) { if (--hold === 12) { $('try').classList.remove('hit'); if (!test) status('Listening'); } } else if (s >= e.limit(level)) {
+        hit = true; hold = 25; hits++; $('try').classList.add('hit'); status(`Heard "${word}"`); if (!test) $('count').textContent = hits === 1 ? '1 time' : `${hits} times`;
       }
+      if (test) round(hit, word);
       silent = peak < 60 ? silent + 1 : 0;
-      if (silent === 40) $('trynote').textContent = 'No sound is coming in. Check which microphone your browser uses.'; else if (!silent && $('trynote').textContent.startsWith('No sound')) $('trynote').textContent = `Say "${word}".`;
+      if (silent === 40) $('trynote').textContent = 'No sound is coming in. Check which microphone your browser uses.'; else if (!silent && !test && $('trynote').textContent.startsWith('No sound')) $('trynote').textContent = `Say "${word}".`;
       scores.push(s); marks.push(hit); if (scores.length > SHOWN) { scores.shift(); marks.shift(); } draw();
     });
     tap.port.onmessage = m => { if (mine === turn) push(m.data); };
     audio.createMediaStreamSource(stream).connect(tap);
     stream.getTracks()[0].onended = () => mine === turn && stop('Stopped', 'The microphone was disconnected.');
     live = { stream, audio, limit: i => e.limit(i) };
-    $('listen').disabled = false; $('listen').textContent = 'Stop'; status('Listening', `Say "${word}". Then talk about something else and see that it stays quiet.`); draw();
+    $('listen').disabled = $('test10').disabled = false; $('listen').textContent = 'Stop'; if (ten) begin(word); else status('Listening', `Say "${word}". Then talk about something else and see that it stays quiet.`); draw();
   } catch (x) {
     quit(); if (mine !== turn) return;
     stop('Could not start', x.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it with the icon in the address bar, then try again.' : x.name === 'NotFoundError' ? 'No microphone was found on this device.' : x.message === 'missing' ? 'This word has no browser version yet. The Arduino library still works.' : 'Something went wrong. Check your internet and the microphone, then try again.');
   }
 }
 
-$('listen').onclick = () => live ? stop() : start();
-$('tryword').onchange = () => { if (live) { stop(); start(); } };
+/* ---------- the 10-times test: ten turns of four seconds, "say it now" at the start of each ---------- */
+const TURN = 50, SAY = 34;
+function pips(done, now) { $('ten').replaceChildren(...Array.from({ length: 10 }, (_, i) => el('li', { className: i < done.length ? (done[i] ? 'yes' : 'no') : i === now ? 'now' : '' }))); }
+function begin(word) { test = { at: -1, step: TURN - 25, done: [], heard: false }; hits = 0; $('count').textContent = ''; $('test10').textContent = 'Stop the test'; pips([]); status('Get ready', `Each time the display says so, say "${word}" once in your normal voice.`); }
+function round(hit, word) {
+  const t = test; if (hit && t.at >= 0) { t.heard = true; status('Heard it'); }
+  if (++t.step < TURN) { if (t.step === SAY && t.at >= 0 && !t.heard) status('Wait'); return; }
+  if (t.at >= 0) t.done.push(t.heard);
+  if (t.done.length === 10) return end(word);
+  t.at++; t.step = 0; t.heard = false; pips(t.done, t.at); $('count').textContent = `${t.at + 1} of 10`; status('Say it now', `Say "${word}" once.`);
+}
+function end(word) {
+  const done = test.done, n = done.filter(Boolean).length, strict = level < 2; stop(`Heard ${n} of 10`); pips(done); $('count').textContent = '';
+  $('trynote').replaceChildren(n >= 9 ? 'That works well. ' : n >= 7 ? 'Good. Closer to the microphone it may do better. ' : n ? strict ? 'Too few. Try the Sensitive setting, or stand closer. ' : 'Too few. Another word may suit you better. ' : 'It never heard you. Check which microphone your browser uses. ', el('a', { href: FEEDBACK, target: '_blank', rel: 'noopener' }, 'Send us this result'), ', it takes a minute.');
+}
+
+$('test10').onclick = () => { if (test) return stop('Test stopped', 'Start again whenever you like.'), pips([]); const w = ready.get($('tryword').value); live ? begin(bare(w)) : start(true); };
+$('listen').onclick = () => { pips([]); live ? stop() : start(); };
+$('tryword').onchange = () => { chosen = true; code(ready.get($('tryword').value)); if (live) { stop(); start(); } };
+let chosen = false;
+window.pickWord = n => { chosen = true; if (live && $('tryword').value !== n) stop(); $('tryword').value = n; };
 window.onLevel = draw;
 window.onWords = () => {
   const s = $('tryword'), old = s.value, list = [...ready].filter(([n]) => web.has(n)).sort((a, b) => a[1].localeCompare(b[1]));
   if (!list.length) return s.replaceChildren(el('option', { value: '' }, 'No words loaded'));
-  s.replaceChildren(...list.map(([n, w]) => el('option', { value: n }, bare(w)))); if (web.has(old)) s.value = old;
+  s.replaceChildren(...list.map(([n, w]) => el('option', { value: n }, bare(w)))); s.value = web.has(old) && chosen ? old : web.has('HeyLuna_WakeWord') ? 'HeyLuna_WakeWord' : list[0][0];
 };
-function tryWord(name) { if (live) stop(); $('tryword').value = name; code(ready.get(name)); $('try').scrollIntoView(); $('listen').focus({ preventScroll: true }); }
-addEventListener('resize', draw); draw();
+function tryWord(name) { if (live) stop(); pips([]); pickWord(name); status('Not listening', `Start, then say "${bare(ready.get(name))}".`); code(ready.get(name)); $('try').scrollIntoView(); $('listen').focus({ preventScroll: true }); }
+addEventListener('resize', draw); draw(); pips([]); onWords();

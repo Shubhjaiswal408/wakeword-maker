@@ -62,22 +62,8 @@ function judge(raw) {
   return { ok: true, text: 'Good pick. Long enough to be clear.' };
 }
 
-/* ---------- the chip ---------- */
-function mood(m) { body.dataset.mood = m; body.dataset.sky = m === 'awake' ? 'day' : m === 'learning' ? 'dawn' : 'night'; document.querySelector('meta[name=theme-color]').content = { night: '#171b45', dawn: '#2b2a72', day: '#7cc8f8' }[body.dataset.sky]; }
-const pads = document.querySelector('.pads');
-for (let i = 0; i < 9; i++) for (const x of [28, 270]) { const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); Object.entries({ x, y: 142 + i * 22, width: 22, height: 10, rx: 2 }).forEach(([k, v]) => r.setAttribute(k, v)); pads.append(r); }
-addEventListener('pointermove', e => {
-  const b = $('chip').getBoundingClientRect(), dx = e.clientX - b.x - b.width / 2, dy = e.clientY - b.y - b.height * .58, d = Math.hypot(dx, dy) || 1, r = Math.min(8, d / 30);
-  document.querySelector('.pupils').style.transform = `translate(${dx / d * r}px,${dy / d * r}px)`;
-}, { passive: true });
-function ring() {
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches || document.querySelectorAll('#rings i').length > 8) return;
-  const s = document.querySelector('.stage').getBoundingClientRect(), a = input.getBoundingClientRect(), b = $('chip').getBoundingClientRect(), i = document.createElement('i');
-  const x = Math.min(a.right - 70, a.left + 30 + input.value.length * 15), y = a.top + a.height / 2;
-  i.style.left = x - s.left + 'px'; i.style.top = y - s.top + 'px'; i.style.setProperty('--dx', b.left + b.width / 2 - x + 'px'); i.style.setProperty('--dy', b.top + b.height * .58 - y + 'px');
-  i.onanimationend = () => i.remove(); $('rings').append(i);
-}
-function say(w) { if (!w || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($('lang').value === 'en' ? letters(w) : w); u.lang = SPOKEN[$('lang').value]; speechSynthesis.speak(u); for (let i = 0; i < 4; i++) setTimeout(ring, i * 160); }
+function mood(m) { body.dataset.mood = m; }
+function say(w) { if (!w || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance($('lang').value === 'en' ? letters(w) : w); u.lang = SPOKEN[$('lang').value]; speechSynthesis.speak(u); }
 
 /* ---------- small helpers ---------- */
 function el(tag, attrs, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs || {})) k in e && k !== 'list' ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter(k => k != null && k !== false)); return e; }
@@ -110,7 +96,7 @@ function setLevel(i) {
 
 /* ---------- a finished word ---------- */
 async function showReady(name, w) {
-  mood('awake'); $('go').textContent = 'Get it now'; $('tag').textContent = bare(w); code(w); let r = reports.get(name);
+  mood('awake'); if (web.has(name)) window.pickWord?.(name); $('go').textContent = 'Get it now'; code(w); let r = reports.get(name);
   const stats = el('div'), fill = () => {
     if (!r) return;
     const dl = el('dl', { className: 'stats' });
@@ -130,16 +116,18 @@ async function showReady(name, w) {
 async function report(name) { if (!reports.has(name)) try { reports.set(name, await get(`${RAW}${name}.json`)); } catch {} return reports.get(name); }
 
 /* ---------- a request on GitHub ---------- */
-function issueUrl(w) { return `https://github.com/${REPO}/issues/new?` + new URLSearchParams({ title: `Wake word: ${w}`, body: 'Press the green button below to start. The download link appears here after about 25 minutes.' }); }
+function issueUrl(w) { return `https://github.com/${REPO}/issues/new?` + new URLSearchParams({ title: `Wake word: ${w}`, body: 'Press the green button below to start. The download link appears here after 25 to 35 minutes.' }); }
 function drawWait(note) {
-  mood('listening'); $('tag').textContent = bare(job.word);
+  mood('listening');
   show(el('h2', {}, 'One more click on GitHub'), el('p', {}, `In the GitHub tab, press the green "Create" button. This page notices it and starts to follow "${bare(job.word)}".`), note && el('p', { className: 'small' }, note),
     el('div', { className: 'row' }, el('a', { className: 'dl', href: issueUrl(job.word), target: '_blank', rel: 'noopener' }, 'Open GitHub'), el('button', { type: 'button', className: 'plainbtn', onclick: cancel }, 'Choose another word')));
 }
 function drawWork(stage, pct, note) {
-  mood('learning'); $('tag').textContent = bare(job.word); const at = Math.max(0, STAGES.findIndex(s => s[0] === stage)), min = Math.max(0, Math.round((Date.now() - job.sent) / 60000));
-  show(el('h2', {}, `Learning "${bare(job.word)}"`), el('p', {}, `Started ${min < 1 ? 'just now' : min + ' min ago'}. It usually takes about ${split(job.word)[0] === 'en' ? 25 : 30} minutes. You can close this page and come back.`),
-    el('ol', { className: 'stages' }, ...STAGES.map(([, t], i) => el('li', { className: i < at ? 'ok' : i === at ? 'on' : '' }, t, el('span', {}, i === at && pct ? pct + '%' : '')))),
+  mood('learning'); const at = Math.max(0, STAGES.findIndex(s => s[0] === stage)), min = Math.max(0, Math.round((Date.now() - job.sent) / 60000));
+  const all = split(job.word)[0] === 'en' ? 32 : 36, left = Math.max(2, Math.round([all, all - 3, all - 6, all - 9 - (all - 17) * (pct || 0) / 100, 7][at]));       // from the usual times, not a promise
+  show(el('h2', {}, `Learning "${bare(job.word)}"`), el('p', { className: 'left' }, `About ${left} minutes left`), el('progress', { max: all + 3, value: all + 3 - left, 'aria-label': 'Progress' }),
+    el('ol', { className: 'stages' }, ...STAGES.map(([, t], i) => el('li', { className: i < at ? 'ok' : i === at ? 'on' : '' }, t))),
+    el('p', { className: 'small' }, `Started ${min < 1 ? 'just now' : min + ' min ago'}. You can close this page and come back.`),
     note && el('p', { className: 'small' }, note), el('a', { href: `https://github.com/${REPO}/issues/${job.number}`, target: '_blank', rel: 'noopener' }, 'See the request on GitHub'));
 }
 function drawStop(title, text) { mood('asleep'); show(el('h2', {}, title), el('p', {}, text), el('div', { className: 'row' }, el('a', { href: `https://github.com/${REPO}/issues/${job.number}`, target: '_blank', rel: 'noopener' }, 'See the request on GitHub'), el('button', { type: 'button', className: 'plainbtn', onclick: cancel }, 'Choose another word'))); }
@@ -171,7 +159,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && jo
 async function send(w) {                          // no account needed: the helper opens the request
   const b = $('go'); b.disabled = true; b.textContent = 'Sending'; let r;
   try { const a = await fetch(HELPER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ word: w }) }); r = await a.json(); } catch { r = { error: 'The request could not be sent. Check your internet and try again.' }; }
-  b.disabled = false; b.textContent = 'Make my library';
+  b.disabled = false; b.textContent = 'Make it';
   if (full(input.value) !== w && !r.number) return;
   if (r.ready) { ready.set(libName(w), w); drawList(); return showReady(libName(w), w); }
   if (!r.number) { hint.textContent = r.error || 'That did not work. Please try again.'; return; }
@@ -214,10 +202,10 @@ async function loadList() {
 /* ---------- typing ---------- */
 function update() {
   const j = judge(input.value); hint.textContent = j.text || 'Try your robot\'s name, or something nobody says by accident.';
-  $('go').textContent = j.have ? 'Get it now' : 'Make my library'; $('tag').textContent = j.ok ? tidy(input.value) : ''; mood(j.ok ? 'listening' : 'asleep'); code(j.ok ? full(input.value) : '');
+  $('go').textContent = j.have ? 'Get it now' : 'Make it'; mood(j.ok ? 'listening' : 'asleep'); code(j.ok ? full(input.value) : '');
 }
 $('lang').addEventListener('change', () => { put($('lang').value === 'en' ? '' : `${$('lang').value}: `); input.dispatchEvent(new Event('input')); input.focus(); });
-input.addEventListener('input', () => { if (job) { clearTimeout(timer); job = null; store.set(null); } body.classList.remove('open-panel'); panel.hidden = true; update(); ring(); });
+input.addEventListener('input', () => { if (job) { clearTimeout(timer); job = null; store.set(null); } body.classList.remove('open-panel'); panel.hidden = true; update(); });
 $('say').onclick = () => say(tidy(input.value) || input.placeholder);
 $('form').addEventListener('submit', e => {
   e.preventDefault(); const j = judge(input.value), w = full(input.value);
@@ -226,12 +214,9 @@ $('form').addEventListener('submit', e => {
   if (HELPER) return send(w);
   job = { word: w, sent: Date.now() }; store.set(job); window.open(issueUrl(w), '_blank', 'noopener'); drawWait(); next(15);
 });
-new IntersectionObserver(([e]) => document.querySelector('.top').classList.toggle('stuck', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe(document.querySelector('.make'));
-document.querySelector('.cta').onclick = e => { e.preventDefault(); scrollTo({ top: 0 }); input.focus({ preventScroll: true }); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select and copy'; } setTimeout(() => $('copy').textContent = 'Copy', 1600); };
 
-if (HELPER) { $('why').textContent = 'Do I need an account?'; $('because').textContent = 'No. Type the word and wait. GitHub\'s own computers do the training for free. The words people ask for are public, but not who asked. You can make three new words a day.'; }
-const home = `https://github.com/${REPO}`; $('repo').href = $('src').href = home; $('lic').href = home + '#readme'; $('bug').href = home + '/issues/new';
+$('because').textContent = HELPER ? 'No. Type the word and wait. You can make three new words a day. GitHub\'s own computers do the training for free, and the words people ask for are public there.' : 'Yes, a free GitHub account. GitHub\'s own computers do the training, and your request is what starts them.';
 document.querySelectorAll('.seg:not(#tool)').forEach(fillSeg); setTool(tool); setLevel(1);
 (async () => {
   update(); const s = new URLSearchParams(location.search), t = s.get('lang'), a = s.get('word'), q = a && (TONGUES[t] && t !== 'en' ? `${t}: ${plain(a)}` : plain(a)); if (q) { put(q); if (!judge(input.value).ok) input.value = ''; update(); }

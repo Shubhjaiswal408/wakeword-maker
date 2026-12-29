@@ -3,182 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waketlist: teach your ESP32-S3 its name</title>
-<meta name="description" content="Type a word and get a free library for the Arduino IDE and ESP-IDF that lets an ESP32-S3 hear it, offline.">
+<title>Waketlist: a wake word for your ESP32</title>
+<meta name="description" content="Type a word, try it with your own microphone and download a free library for Arduino and ESP-IDF. It works on the board, without internet.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Waketlist: teach your ESP32-S3 its name">
-<meta property="og:description" content="Type a word, try it with your own microphone, download a free library for Arduino and ESP-IDF. Runs offline.">
+<meta property="og:title" content="Waketlist: a wake word for your ESP32">
+<meta property="og:description" content="Type a word, try it with your own microphone and download a free library for Arduino and ESP-IDF. It works on the board, without internet.">
 <meta property="og:url" content="https://shubhjaiswal408.github.io/wakeword-maker/">
 <meta property="og:image" content="https://shubhjaiswal408.github.io/wakeword-maker/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#171b45">
+<meta name="theme-color" content="#ffd21a">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://raw.githubusercontent.com https://wakeword-helper.jaiswalshubh408.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://shubhjaiswal408.github.io/wakeword-maker/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-sky="night" data-mood="asleep">
+<body>
 <header class="top">
   <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Waketlist</a>
-  <nav><a href="#try">Try it</a><a href="#compare">Test results</a><a href="#ready">Ready words</a><a href="#board">Your board</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdnXNWKQdScZnSy_R2mYFOt2a5v3dgMzQVxz3-cjQXXjF7orA/viewform" target="_blank" rel="noopener">Feedback</a><a id="repo" href="#">GitHub</a><a class="cta" href="#word">Make a word</a></nav>
+  <nav aria-label="Main"><a href="#ready">Ready words</a><a class="keep" href="#board">Install</a><a href="#help">Help</a><a href="results.html">Test results</a><a class="keep" href="https://docs.google.com/forms/d/e/1FAIpQLSdnXNWKQdScZnSy_R2mYFOt2a5v3dgMzQVxz3-cjQXXjF7orA/viewform" target="_blank" rel="noopener">Feedback</a></nav>
 </header>
 
 <main>
-<section class="stage" aria-label="Make a wake word">
-  <div class="sky" aria-hidden="true"><i class="night"></i><i class="dawn"></i><i class="day"></i><i class="stars"></i><i class="sun"></i></div>
-  <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 120C240 40 420 60 700 110s520 60 740-30v140H0z"/><path class="h2" d="M0 170c260-60 520-40 760-10s460 30 680-30v90H0z"/></svg>
-
+<section class="hero">
   <div class="make">
-    <h1>Teach your chip its name</h1>
-    <p class="lead">Type a word. You get a free library for the Arduino IDE and ESP-IDF that lets an ESP32-S3 and other boards hear it, with no internet.</p>
+    <h1>Make a wake word for your ESP32</h1>
+    <p class="lead">Type a word, try it with your microphone, download the library. It listens on the board itself, without internet.</p>
     <form id="form" autocomplete="off" novalidate>
-      <div class="formtop"><label for="word">Wake word</label><label class="lang"><span>Language</span><select id="lang"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="de">Deutsch (German)</option><option value="fr">Français (French)</option><option value="es">Español (Spanish)</option></select></label></div>
+      <div class="formtop"><label for="word">Your wake word</label><label class="lang"><span>Language</span><select id="lang"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option><option value="de">Deutsch (German)</option><option value="fr">Français (French)</option><option value="es">Español (Spanish)</option></select></label></div>
       <div class="field">
         <input id="word" name="word" type="text" maxlength="30" placeholder="hey nova" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="hint">
         <button type="button" id="say" title="Hear it" aria-label="Hear the word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
-      <button type="submit" id="go">Make my library</button>
+      <button type="submit" id="go">Make it</button>
     </form>
     <p id="hint" class="hint" aria-live="polite"></p>
     <div id="panel" class="panel" hidden aria-live="polite"></div>
+    <p class="early">Early test version. Free, no account needed.</p>
   </div>
 
-  <div class="chipbox" aria-hidden="true">
-    <svg id="chip" viewBox="0 0 320 380">
-      <g class="zzz"><text x="236" y="70">z</text><text x="258" y="46">z</text><text x="284" y="18">z</text></g>
-      <g class="body">
-        <g class="pads"></g>
-        <rect x="40" y="70" width="240" height="290" rx="16" class="pcb"/>
-        <path class="ant" d="M66 122V88h28v26h26V88h28v26h26V88h28v26h26V88h26v34"/>
-        <rect x="60" y="136" width="200" height="200" rx="14" class="can"/>
-        <path class="shine" d="M76 150h120"/>
-        <g class="face">
-          <g class="open"><circle cx="118" cy="222" r="21" class="white"/><circle cx="202" cy="222" r="21" class="white"/><g class="pupils"><circle cx="118" cy="222" r="11"/><circle cx="202" cy="222" r="11"/><circle cx="122" cy="217" r="3.5" class="white"/><circle cx="206" cy="217" r="3.5" class="white"/></g></g>
-          <g class="shut"><path d="M98 224q20 16 40 0M182 224q20 16 40 0"/></g>
-          <path class="mouth m-sleep" d="M150 268q10 6 20 0"/><path class="mouth m-listen" d="M152 268a8 9 0 1 0 16 0a8 9 0 1 0-16 0"/><path class="mouth m-happy" d="M134 258q26 34 52 0z"/>
-          <g class="cheeks"><circle cx="90" cy="254" r="11"/><circle cx="230" cy="254" r="11"/></g>
-        </g>
-        <text x="160" y="322" class="mark">ESP32-S3</text>
-        <circle class="led" cx="262" cy="348" r="6"/>
-        <g class="phones"><path d="M52 236C44 40 276 40 268 236"/><rect x="28" y="204" width="34" height="66" rx="15"/><rect x="258" y="204" width="34" height="66" rx="15"/></g>
-      </g>
-    </svg>
-    <p class="nametag" id="tag"></p>
-  </div>
-  <div id="rings" aria-hidden="true"></div>
-</section>
-
-<section id="try" class="try">
-  <div class="tryin">
-    <div class="trytext">
-      <h2>Try it before you solder anything</h2>
-      <p>This is the same code that runs on the chip, listening through your microphone. The sound stays on your device.</p>
-      <div class="pick">
-        <label for="tryword">Word</label>
-        <select id="tryword"><option>Loading</option></select>
-      </div>
-      <div class="seg" role="radiogroup" aria-label="Sensitivity"></div>
-      <p class="segnote"></p>
-      <button type="button" id="listen" class="dl">Start listening</button>
-      <p class="tell">Said it ten times? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdnXNWKQdScZnSy_R2mYFOt2a5v3dgMzQVxz3-cjQXXjF7orA/viewform" target="_blank" rel="noopener">Tell us how it went</a>. It takes one minute.</p>
-    </div>
-    <div class="scope">
-      <div class="scopetop"><strong id="heard" aria-live="polite">Not listening</strong><span id="count"></span></div>
+  <div id="try" class="meter">
+    <div class="screen">
+      <div class="screentop"><strong id="heard" aria-live="polite">Not listening</strong><span id="count"></span></div>
       <canvas id="trace" role="img" aria-label="How sure the engine is, over the last seconds"></canvas>
-      <p id="trynote">Each bar is one 80 ms step. A bar that crosses the line wakes the chip.</p>
+      <ol id="ten" aria-label="Ten tries"></ol>
+      <p id="trynote">Pick a ready word, start, and say it. A bar that crosses the line wakes the board.</p>
+    </div>
+    <div class="knobs">
+      <div class="pick"><label for="tryword">Word to try</label><select id="tryword"><option>Loading</option></select></div>
+      <div class="seg" role="radiogroup" aria-label="Sensitivity"></div>
+      <div class="keys"><button type="button" id="listen">Start listening</button><button type="button" id="test10">10-times test</button></div>
+      <p class="private">Your voice stays on this device. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdnXNWKQdScZnSy_R2mYFOt2a5v3dgMzQVxz3-cjQXXjF7orA/viewform" target="_blank" rel="noopener">Tell us how it went</a></p>
     </div>
   </div>
 </section>
-
-<!-- compare -->
-<section id="compare" class="block compare">
-  <h2>Waketlist next to WakeNet</h2>
-  <p>We played the same recordings to Waketlist and to WakeNet, Espressif's own engine. In 8 hours of phone calls our 24 English words woke up wrongly 17 times, against 122 times before December's new training. WakeNet still makes fewer mistakes: its 22 English models together woke up wrongly once. From real people in a quiet room, Waketlist heard "Jarvis", "Computer" and "Alexa" more often. With a TV on, WakeNet is ahead on "Alexa".</p>
-  <p class="key"><span><i class="wl"></i>Waketlist</span><span><i class="wn"></i>WakeNet</span></p>
-  <div class="duels"><table class="duel"><caption>Jarvis<span>384 recordings of real people, against WakeNet 9</span></caption><thead><tr><th scope="col">Heard</th><td class="plot ends"><span>50%</span><span>100%</span></td><th scope="col">Waketlist</th><th scope="col">WakeNet</th></tr></thead><tbody><tr><th scope="row">Quiet room</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="79.0%" x2="94.0%" y1="10" y2="10"/><svg x="79.0%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="94.0%" cy="10" r="6.5"/></svg></td><td>98%</td><td>90%</td></tr><tr><th scope="row">TV on</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="84.8%" x2="89.7%" y1="10" y2="10"/><svg x="84.8%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="89.7%" cy="10" r="6.5"/></svg></td><td>96%</td><td>94%</td></tr><tr><th scope="row">3 m away</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="76.5%" x2="86.7%" y1="10" y2="10"/><svg x="76.5%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="86.7%" cy="10" r="6.5"/></svg></td><td>95%</td><td>89%</td></tr><tr class="wrong"><th scope="row" colspan="2">Woke up wrongly in 8 hours of talking</th><td>0</td><td>0</td></tr></tbody></table><table class="duel"><caption>Computer<span>411 recordings of real people, against WakeNet 9</span></caption><thead><tr><th scope="col">Heard</th><td class="plot ends"><span>50%</span><span>100%</span></td><th scope="col">Waketlist</th><th scope="col">WakeNet</th></tr></thead><tbody><tr><th scope="row">Quiet room</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="61.8%" x2="75.6%" y1="10" y2="10"/><svg x="61.8%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="75.6%" cy="10" r="6.5"/></svg></td><td>89%</td><td>81%</td></tr><tr><th scope="row">TV on</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="67.3%" x2="74.1%" y1="10" y2="10"/><svg x="67.3%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="74.1%" cy="10" r="6.5"/></svg></td><td>88%</td><td>84%</td></tr><tr><th scope="row">3 m away</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="60.9%" x2="70.5%" y1="10" y2="10"/><svg x="60.9%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="70.5%" cy="10" r="6.5"/></svg></td><td>86%</td><td>81%</td></tr><tr class="wrong"><th scope="row" colspan="2">Woke up wrongly in 8 hours of talking</th><td>1</td><td>0</td></tr></tbody></table><table class="duel"><caption>Alexa<span>315 recordings of real people, against WakeNet 10</span></caption><thead><tr><th scope="col">Heard</th><td class="plot ends"><span>50%</span><span>100%</span></td><th scope="col">Waketlist</th><th scope="col">WakeNet</th></tr></thead><tbody><tr><th scope="row">Quiet room</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="92.3%" x2="94.6%" y1="10" y2="10"/><svg x="92.3%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="94.6%" cy="10" r="6.5"/></svg></td><td>99%</td><td>98%</td></tr><tr><th scope="row">TV on</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="80.8%" x2="91.5%" y1="10" y2="10"/><svg x="91.5%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="80.8%" cy="10" r="6.5"/></svg></td><td>91%</td><td>97%</td></tr><tr><th scope="row">3 m away</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="84.4%" x2="85.2%" y1="10" y2="10"/><svg x="84.4%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="85.2%" cy="10" r="6.5"/></svg></td><td>94%</td><td>93%</td></tr><tr class="wrong"><th scope="row" colspan="2">Woke up wrongly in 8 hours of talking</th><td>0</td><td>0</td></tr></tbody></table><table class="duel"><caption>Alexa<span>315 recordings of real people, against WakeNet 9</span></caption><thead><tr><th scope="col">Heard</th><td class="plot ends"><span>50%</span><span>100%</span></td><th scope="col">Waketlist</th><th scope="col">WakeNet</th></tr></thead><tbody><tr><th scope="row">Quiet room</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="92.3%" x2="94.6%" y1="10" y2="10"/><svg x="92.3%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="94.6%" cy="10" r="6.5"/></svg></td><td>99%</td><td>98%</td></tr><tr><th scope="row">TV on</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="80.8%" x2="94.0%" y1="10" y2="10"/><svg x="94.0%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="80.8%" cy="10" r="6.5"/></svg></td><td>91%</td><td>98%</td></tr><tr><th scope="row">3 m away</th><td class="plot"><svg aria-hidden="true"><line class="axis" x1="3%" x2="97%" y1="10" y2="10"/><line class="gap" x1="85.2%" x2="92.9%" y1="10" y2="10"/><svg x="92.9%" overflow="visible"><rect class="wn" x="-6" y="4" width="12" height="12" rx="2"/></svg><circle class="wl" cx="85.2%" cy="10" r="6.5"/></svg></td><td>94%</td><td>98%</td></tr><tr class="wrong"><th scope="row" colspan="2">Woke up wrongly in 8 hours of talking</th><td>0</td><td>0</td></tr></tbody></table></div>
-  <div class="cost">
-    <h3>What each one needs</h3>
-    <table><thead><tr><td></td><th scope="col">Waketlist</th><th scope="col">WakeNet 9</th></tr></thead><tbody>
-      <tr><th scope="row">Share of one processor core</th><td>About 14%, estimated</td><td>7 to 13%, measured</td></tr>
-      <tr><th scope="row">PSRAM</th><td>Not needed</td><td>317 KB</td></tr>
-      <tr><th scope="row">Words</th><td>Any you type, in five languages</td><td>Espressif's list, in several languages</td></tr>
-    </tbody></table>
-    <p>For the word "Jarvis" on an ESP32-S3. Our first engine took 46% of a core on a real board. The new one needs about 30% of its instructions in Espressif's emulator, which gives the estimate. WakeNet was measured on a real board.</p>
-  </div>
-  <details><summary>17 more words, spoken by computer voices</summary><p>On average, WakeNet hears slightly more in quiet rooms and from 3 metres, Waketlist hears more with a TV on. Our weakest words are Hey Ivy, Mycroft and Sophia. These recordings are 28 computer voices, each saying the word 4 times. Waketlist was not trained with these voices.</p><div class="wide" tabindex="0" role="region" aria-label="Results for more words"><table class="all"><thead><tr><td></td><th scope="colgroup" colspan="2">Quiet room</th><th scope="colgroup" colspan="2">TV on</th><th scope="colgroup" colspan="2">3 m away</th><th scope="colgroup" colspan="2">Woke up wrongly</th></tr><tr><th scope="col">Word</th><th scope="col">Waketlist</th><th scope="col">WakeNet</th><th scope="col">Waketlist</th><th scope="col">WakeNet</th><th scope="col">Waketlist</th><th scope="col">WakeNet</th><th scope="col">Waketlist</th><th scope="col">WakeNet</th></tr></thead><tbody><tr><th scope="row">Astrolabe</th><td>100%</td><td>82%</td><td>98%</td><td>77%</td><td>93%</td><td>79%</td><td>1</td><td>0</td></tr><tr><th scope="row">Blue Chip</th><td>76%</td><td>98%</td><td>88%</td><td>88%</td><td>88%</td><td>95%</td><td>0</td><td>0</td></tr><tr><th scope="row">Hey Buddy (WakeNet 10)</th><td>97%</td><td>93%</td><td>89%</td><td>74%</td><td>92%</td><td>78%</td><td>0</td><td>0</td></tr><tr><th scope="row">Hey Ivy</th><td>88%</td><td>95%</td><td>76%</td><td>83%</td><td>72%</td><td>84%</td><td>0</td><td>0</td></tr><tr><th scope="row">Hey Kira</th><td>93%</td><td>96%</td><td>91%</td><td>94%</td><td>87%</td><td>96%</td><td>0</td><td>1</td></tr><tr><th scope="row">Hey Nova (WakeNet 10)</th><td>96%</td><td>100%</td><td>93%</td><td>96%</td><td>91%</td><td>90%</td><td>0</td><td>0</td></tr><tr><th scope="row">Hey Printer</th><td>97%</td><td>98%</td><td>94%</td><td>96%</td><td>96%</td><td>96%</td><td>1</td><td>0</td></tr><tr><th scope="row">Hey Wanda</th><td>98%</td><td>93%</td><td>89%</td><td>85%</td><td>96%</td><td>87%</td><td>0</td><td>0</td></tr><tr><th scope="row">Hey Willow</th><td>96%</td><td>98%</td><td>86%</td><td>89%</td><td>87%</td><td>90%</td><td>0</td><td>0</td></tr><tr><th scope="row">Hi Andy</th><td>100%</td><td>96%</td><td>94%</td><td>87%</td><td>93%</td><td>92%</td><td>0</td><td>0</td></tr><tr><th scope="row">Hi Fairy</th><td>100%</td><td>97%</td><td>96%</td><td>88%</td><td>90%</td><td>96%</td><td>1</td><td>0</td></tr><tr><th scope="row">Hi Jason</th><td>96%</td><td>94%</td><td>95%</td><td>88%</td><td>92%</td><td>88%</td><td>1</td><td>0</td></tr><tr><th scope="row">Hi Jolly</th><td>95%</td><td>97%</td><td>92%</td><td>90%</td><td>88%</td><td>94%</td><td>3</td><td>0</td></tr><tr><th scope="row">Hi Joy</th><td>99%</td><td>98%</td><td>96%</td><td>92%</td><td>93%</td><td>89%</td><td>3</td><td>0</td></tr><tr><th scope="row">Hi Telly</th><td>99%</td><td>100%</td><td>89%</td><td>96%</td><td>94%</td><td>97%</td><td>1</td><td>0</td></tr><tr><th scope="row">Mycroft</th><td>88%</td><td>92%</td><td>84%</td><td>77%</td><td>72%</td><td>79%</td><td>0</td><td>0</td></tr><tr><th scope="row">Sophia (WakeNet 10)</th><td>89%</td><td>97%</td><td>85%</td><td>89%</td><td>62%</td><td>82%</td><td>2</td><td>0</td></tr><tr><th scope="row">Sophia</th><td>89%</td><td>83%</td><td>85%</td><td>77%</td><td>62%</td><td>72%</td><td>2</td><td>0</td></tr></tbody></table></div></details>
-  <details><summary>How we tested, and what this does not show</summary><ul><li>Recordings: "Jarvis", "Computer" and "Alexa" are real people from the public Picovoice benchmark. The TV and the distance of 3 metres were added by computer. No room was real.</li><li>Wrong wake-ups: 8 hours from 30 company phone calls (Earnings-21), chosen before the first test and never used for training. We did look at results on these calls while improving our training and our normal setting, so new recordings may give us a slightly worse result.</li><li>One stricter test, for "Jarvis" only: 30 other calls (28.5 hours of Earnings-22) that we had never touched, scored once. Waketlist woke up wrongly once, WakeNet 9 once.</li><li>Some of the public recordings were also used while we built the tool, so our side may have a small advantage on the three words above.</li><li>Both engines ran at their normal setting: "Normal" for Waketlist, the default limit for WakeNet. A stricter setting makes fewer mistakes and hears less.</li><li>WakeNet ran in Espressif's ESP32-S3 emulator, from ESP-SR at version 5233ce7, December 2026. We did not use Espressif's noise-cleaning front end, which can improve WakeNet in noisy rooms.</li><li>Waketlist ran the same C++ code and the same downloads that you get here, on a normal computer.</li><li>Tested on 28 December 2026 by the makers of Waketlist, so please check it yourself. WakeNet is a product of Espressif, which has no part in this test.</li></ul>
-    <p><a href="https://github.com/Shubhjaiswal408/wakeword-maker/tree/main/compare">See the test program and every result</a></p></details>
-</section>
-<!-- /compare -->
 
 <section id="ready" class="block">
-  <h2>Ready words</h2>
-  <p>Somebody already made these. Try one or download it now.</p>
-  <input id="find" type="search" placeholder="Find a word" aria-label="Find a word" hidden>
+  <div class="headrow"><h2>Ready words</h2><input id="find" type="search" placeholder="Find a word" aria-label="Find a word" hidden></div>
+  <p class="sub">No waiting. Try one with your microphone or download it now. The numbers show how often each word was heard in our test, on the Normal setting.</p>
   <div id="list"><span class="quiet">Loading the list</span></div>
 </section>
 
-<section class="block learn">
-  <h2>What happens in those 25 minutes</h2>
-  <ol>
-    <li><b>800 voices say it.</b> Computer voices speak your word 1,800 times, fast and slow, high and low. You record nothing.</li>
-    <li><b>Then come the sound-alikes.</b> For "hey nova" that includes "bay nova" and "day nova", so your chip learns what not to answer.</li>
-    <li><b>It gets noisy.</b> Clips are mixed with echo, everyday noise and people talking over the word. 100 hours of other sounds teach it when to stay quiet.</li>
-    <li><b>It learns to doubt.</b> A small second check studies the mistakes of the first one. Then new voices say the word and hours of phone calls try to fool it. A word that fails gets no download.</li>
-  </ol>
-</section>
-
-<section id="board" class="block board">
+<section id="board" class="wide-block">
+  <div class="block">
   <h2>Put it on your board</h2>
+  <ol class="steps">
+    <li><b>Wire the microphone.</b> Six wires from an INMP441 to an ESP32-S3. Solder the pins, loose ones are the usual reason for silence.</li>
+    <li><b>Add the library.</b> <span id="how"></span></li>
+    <li><b>Upload and speak.</b> The Serial Monitor at 115200 baud shows when the board hears its word.</li>
+  </ol>
   <div class="cols">
-    <div>
-      <p>You need a board, such as an ESP32-S3, and an INMP441 microphone. Solder the microphone's pins, loose ones are the usual reason for silence.</p>
-      <svg class="wires" viewBox="0 0 400 290" role="img" aria-label="Wiring. Microphone VDD to 3V3, GND and L/R to GND, SCK to GPIO 4, WS to GPIO 5, SD to GPIO 6.">
-        <rect x="8" y="14" width="112" height="250" rx="16" class="micb"/><circle cx="34" cy="139" r="11" class="hole"/>
-        <rect x="276" y="14" width="116" height="250" rx="12" class="espb"/>
-        <g class="wire"><path d="M126 44H270" stroke="#ff6f59"/><path d="M126 82H270" stroke="#9aa3c4"/><path d="M126 120h34q8 0 8-8V82" stroke="#9aa3c4"/><circle cx="168" cy="82" r="5" fill="#9aa3c4" stroke="none"/><path d="M126 158H270" stroke="#ffc94d"/><path d="M126 196H270" stroke="#7cc8f8"/><path d="M126 234H270" stroke="#6fd39a"/></g><g class="pinname"><rect x="112" y="38" width="14" height="12" rx="2" class="pin"/><text x="102" y="49" text-anchor="end">VDD</text><rect x="270" y="38" width="14" height="12" rx="2" class="pin"/><text x="294" y="49">3V3</text><rect x="112" y="76" width="14" height="12" rx="2" class="pin"/><text x="102" y="87" text-anchor="end">GND</text><rect x="270" y="76" width="14" height="12" rx="2" class="pin"/><text x="294" y="87">GND</text><rect x="112" y="114" width="14" height="12" rx="2" class="pin"/><text x="102" y="125" text-anchor="end">L/R</text><rect x="112" y="152" width="14" height="12" rx="2" class="pin"/><text x="102" y="163" text-anchor="end">SCK</text><rect x="270" y="152" width="14" height="12" rx="2" class="pin"/><text x="294" y="163">GPIO 4</text><rect x="112" y="190" width="14" height="12" rx="2" class="pin"/><text x="102" y="201" text-anchor="end">WS</text><rect x="270" y="190" width="14" height="12" rx="2" class="pin"/><text x="294" y="201">GPIO 5</text><rect x="112" y="228" width="14" height="12" rx="2" class="pin"/><text x="102" y="239" text-anchor="end">SD</text><rect x="270" y="228" width="14" height="12" rx="2" class="pin"/><text x="294" y="239">GPIO 6</text></g>
-        <text x="64" y="284" class="cap" text-anchor="middle">INMP441</text><text x="334" y="284" class="cap" text-anchor="middle">ESP32-S3</text>
-      </svg>
-      <p id="how"></p>
-    </div>
+    <div class="wiring"><svg class="wires" viewBox="0 0 760 640" role="img" aria-label="An ESP32-S3 board and an INMP441 microphone joined by six wires, as listed in the table."><rect x="28" y="34" width="712" height="262" rx="8" fill="#0b0c0d" opacity=".18"/><rect x="20" y="22" width="712" height="262" rx="8" fill="#1b1d1f"/><path d="M20 30a8 8 0 0 1 8-8h696a8 8 0 0 1 8 8" fill="none" stroke="#3a3e41" stroke-width="2"/><rect x="20" y="62" width="262" height="182" fill="#26292b"/><path d="M36 82h34v24H46v24h24v24H46v24h24v24H36v22" fill="none" stroke="#c9a24a" stroke-width="6"/><rect x="88" y="72" width="184" height="162" rx="4" fill="#c6cac9"/><path d="M88 76a4 4 0 0 1 4-4h176a4 4 0 0 1 4 4v10H88z" fill="#e3e6e4"/><path d="M88 222h184v8a4 4 0 0 1-4 4H92a4 4 0 0 1-4-4z" fill="#a4aaa8"/><text x="180" y="150" font-size="21" font-weight="700" fill="#4c5250" text-anchor="middle">ESP32-S3</text><text x="180" y="176" font-size="15" fill="#666d6a" text-anchor="middle">WROOM-1</text><rect x="330" y="128" width="58" height="58" rx="3" fill="#0d0e0f"/><circle cx="339" cy="137" r="3" fill="#3a3e41"/><rect x="424" y="140" width="34" height="34" rx="3" fill="#eceeec"/><circle cx="441" cy="157" r="11" fill="#fff" stroke="#c6cac9"/><rect x="520" y="86" width="44" height="34" rx="4" fill="#b9bdbb"/><circle cx="542" cy="103" r="10" fill="#1b1d1f"/><text x="542" y="78" font-size="13" fill="#9ba19e" text-anchor="middle">BOOT</text><rect x="520" y="188" width="44" height="34" rx="4" fill="#b9bdbb"/><circle cx="542" cy="205" r="10" fill="#1b1d1f"/><text x="542" y="240" font-size="13" fill="#9ba19e" text-anchor="middle">RST</text><rect x="652" y="74" width="92" height="62" rx="9" fill="#a4aaa8"/><rect x="652" y="74" width="92" height="14" rx="7" fill="#dfe2e0"/><rect x="734" y="86" width="10" height="38" rx="5" fill="#4c5250"/><rect x="652" y="174" width="92" height="62" rx="9" fill="#a4aaa8"/><rect x="652" y="174" width="92" height="14" rx="7" fill="#dfe2e0"/><rect x="734" y="186" width="10" height="38" rx="5" fill="#4c5250"/><rect x="143" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="142" y="261" width="16" height="16" rx="3" fill="#e3bd62"/><circle cx="150" cy="269" r="3.5" fill="#0d0e0f"/><rect x="168.4" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="167.4" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="175.4" cy="269" r="3.5" fill="#0d0e0f"/><rect x="193.8" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="192.8" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="200.8" cy="269" r="3.5" fill="#0d0e0f"/><rect x="219.2" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="218.2" y="261" width="16" height="16" rx="3" fill="#e3bd62"/><circle cx="226.2" cy="269" r="3.5" fill="#0d0e0f"/><rect x="244.6" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="243.6" y="261" width="16" height="16" rx="3" fill="#e3bd62"/><circle cx="251.6" cy="269" r="3.5" fill="#0d0e0f"/><rect x="270" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="269" y="261" width="16" height="16" rx="3" fill="#e3bd62"/><circle cx="277" cy="269" r="3.5" fill="#0d0e0f"/><rect x="295.4" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="294.4" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="302.4" cy="269" r="3.5" fill="#0d0e0f"/><rect x="320.8" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="319.8" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="327.8" cy="269" r="3.5" fill="#0d0e0f"/><rect x="346.2" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="345.2" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="353.2" cy="269" r="3.5" fill="#0d0e0f"/><rect x="371.6" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="370.6" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="378.6" cy="269" r="3.5" fill="#0d0e0f"/><rect x="397" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="396" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="404" cy="269" r="3.5" fill="#0d0e0f"/><rect x="422.4" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="421.4" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="429.4" cy="269" r="3.5" fill="#0d0e0f"/><rect x="447.8" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="446.8" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="454.8" cy="269" r="3.5" fill="#0d0e0f"/><rect x="473.2" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="472.2" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="480.2" cy="269" r="3.5" fill="#0d0e0f"/><rect x="498.6" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="497.6" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="505.6" cy="269" r="3.5" fill="#0d0e0f"/><rect x="524" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="523" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="531" cy="269" r="3.5" fill="#0d0e0f"/><rect x="549.4" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="548.4" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="556.4" cy="269" r="3.5" fill="#0d0e0f"/><rect x="574.8" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="573.8" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="581.8" cy="269" r="3.5" fill="#0d0e0f"/><rect x="600.2" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="599.2" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="607.2" cy="269" r="3.5" fill="#0d0e0f"/><rect x="625.6" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="624.6" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="632.6" cy="269" r="3.5" fill="#0d0e0f"/><rect x="651" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="650" y="261" width="16" height="16" rx="3" fill="#6f5a25"/><circle cx="658" cy="269" r="3.5" fill="#0d0e0f"/><rect x="676.4" y="30" width="14" height="14" rx="3" fill="#6f5a25"/><rect x="675.4" y="261" width="16" height="16" rx="3" fill="#e3bd62"/><circle cx="683.4" cy="269" r="3.5" fill="#0d0e0f"/><text x="150" y="254" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">3V3</text><text x="226.2" y="254" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="251.6" y="254" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">5</text><text x="277" y="254" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">6</text><text x="683.4" y="254" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">GND</text><circle cx="337" cy="510" r="112" fill="#0b0c0d" opacity=".18"/><circle cx="330" cy="500" r="112" fill="#2b3f8f"/><path d="M222 470A112 112 0 0 1 438 470" fill="none" stroke="#5d74cf" stroke-width="3"/><rect x="304" y="481" width="52" height="38" rx="4" fill="#d5d9d7"/><circle cx="330" cy="500" r="6" fill="#17191b"/><path d="M330 568C330 640 150 640 130 520S150.0 380 150.0 277" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M330 568C330 640 150 640 130 520S150.0 380 150.0 277" fill="none" stroke="#e0402b" stroke-width="9" stroke-linecap="round"/><path d="M270 550C170 560 170 400 230 370S277.0 330 277.0 277" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M270 550C170 560 170 400 230 370S277.0 330 277.0 277" fill="none" stroke="#2f9e58" stroke-width="9" stroke-linecap="round"/><path d="M270 450C260 380 226.2 360 226.2 277" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M270 450C260 380 226.2 360 226.2 277" fill="none" stroke="#f0b400" stroke-width="9" stroke-linecap="round"/><path d="M330 432C330 370 251.6 350 251.6 277" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M330 432C330 370 251.6 350 251.6 277" fill="none" stroke="#2f7de0" stroke-width="9" stroke-linecap="round"/><path d="M390 550C560 590 683.4 480 683.4 277" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M390 550C560 590 683.4 480 683.4 277" fill="none" stroke="#4a4f52" stroke-width="9" stroke-linecap="round"/><path d="M390 450C470 450 470 550 390 550" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M390 450C470 450 470 550 390 550" fill="none" stroke="#4a4f52" stroke-width="9" stroke-linecap="round"/><circle cx="270" cy="450" r="9" fill="#e3bd62"/><circle cx="270" cy="450" r="4" fill="#17191b"/><circle cx="330" cy="432" r="9" fill="#e3bd62"/><circle cx="330" cy="432" r="4" fill="#17191b"/><circle cx="390" cy="450" r="9" fill="#e3bd62"/><circle cx="390" cy="450" r="4" fill="#17191b"/><circle cx="270" cy="550" r="9" fill="#e3bd62"/><circle cx="270" cy="550" r="4" fill="#17191b"/><circle cx="330" cy="568" r="9" fill="#e3bd62"/><circle cx="330" cy="568" r="4" fill="#17191b"/><circle cx="390" cy="550" r="9" fill="#e3bd62"/><circle cx="390" cy="550" r="4" fill="#17191b"/><text x="270" y="478" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">SCK</text><text x="330" y="460" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">WS</text><text x="390" y="478" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">L/R</text><text x="270" y="532" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">SD</text><text x="330" y="550" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">VDD</text><text x="390" y="532" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">GND</text><text x="470" y="600" font-size="19" font-weight="600" fill="#17191b">INMP441</text></svg>
+      <table class="pins"><thead><tr><th scope="col">Microphone</th><th scope="col">ESP32-S3</th></tr></thead><tbody>
+        <tr><th scope="row"><i class="w1"></i>VDD</th><td>3V3</td></tr><tr><th scope="row"><i class="w2"></i>SCK</th><td>GPIO 4</td></tr><tr><th scope="row"><i class="w3"></i>WS</th><td>GPIO 5</td></tr><tr><th scope="row"><i class="w4"></i>SD</th><td>GPIO 6</td></tr><tr><th scope="row"><i class="w5"></i>GND and L/R</th><td>GND</td></tr>
+      </tbody></table>
+      <p class="quiet">Go by the names printed on your parts. Their order can differ from the drawing.</p></div>
     <div class="code"><div class="codetop"><div class="seg" id="tool" role="radiogroup" aria-label="Your tool"></div><button type="button" id="copy">Copy</button></div><pre><code id="code"></code></pre></div>
+  </div>
   </div>
 </section>
 
-<section class="block safe" id="privacy">
-  <h2>What this site knows about you</h2>
-  <ul>
-    <li><b>Your voice never leaves your device.</b> The microphone test runs inside your browser. No sound is recorded or sent.</li>
-    <li><b>No account, no cookies, no tracking.</b> There are no ads and no visitor counters on this page.</li>
-    <li><b>The word is public, you are not.</b> A new word appears on GitHub with its result. Your address is only turned into a one-day code that limits how many words one visitor can make. GitHub and Cloudflare host the site and see your address, as every web host does.</li>
-    <li><b>Feedback is a Google form.</b> It opens only when you click it, and it does not ask for your name or email.</li>
-    <li><b>You can read all of it.</b> The website, the training and the library are open source, and the finished library needs no internet.</li>
-  </ul>
+<section id="help" class="block split">
+  <h2>Not working?</h2>
+  <div>
+  <details open><summary>The board hears nothing at all</summary><p>Open the "Listen" example and the Serial Monitor. Every two seconds it prints "loudness". If that number stays near 0 while you talk, no sound is reaching the board. Check that VDD goes to 3V3, that L/R goes to GND, and that SCK, WS and SD sit on GPIO 4, 5 and 6. Then check the solder joints.</p></details>
+  <details><summary>Loudness jumps, but it misses my word</summary><p>Stand within a metre and say the whole word without a pause in the middle. Then switch to the Sensitive setting with <code>wake.setSensitivity(...)</code>, shown in the code above when you choose it. If it still misses you, take the 10-times test on this page: if that works, the microphone on the board is the difference.</p></details>
+  <details><summary>It wakes up when nobody called it</summary><p>Use the Strict setting. If that is not enough, choose a longer or rarer word. "Hey" in front of a name helps.</p></details>
+  <details><summary>The website does not hear my microphone</summary><p>Allow the microphone with the icon in the address bar, and check in your browser's settings that the right one is chosen. It works in current versions of Chrome, Edge, Firefox and Safari.</p></details>
+  <details><summary>The sketch does not compile</summary><p>In the Arduino IDE, choose your ESP32 board under Tools > Board, and add the ZIP with Sketch > Include Library > Add .ZIP Library without unpacking it. In ESP-IDF, use version 5.1 or newer. Still stuck? <a href="https://github.com/Shubhjaiswal408/wakeword-maker/issues/new">Tell us the error message</a>.</p></details>
+  </div>
 </section>
 
-<section class="block notes">
-  <h2>Good to know</h2>
-  <details><summary>Which words work best?</summary><p>Three or more syllables that you do not say by accident. "Hey" in front of a name helps. You can choose English, Hindi, German, French or Spanish. English is tested the most. Spanish is the weakest so far, so look at the result of your word before you use it.</p></details>
-  <details><summary>How accurate is it?</summary><p>Each word has its own test result. Most tests use computer voices, so real people and real rooms can score lower. The library has a strict, a normal and a sensitive setting.</p></details>
-  <details><summary>What does it use on the chip?</summary><p>About 305 KB of flash and 50 KB of memory. The new engine needs about 30% of the instructions of our first one, counted in Espressif's ESP32-S3 emulator. The first one took 46% of one core on a real board. The new one has not been timed on a real board yet. PSRAM is not needed.</p></details>
-  <details id="boards"><summary>Which boards work?</summary><p>The library is plain C++. On a real board we have only run it on the ESP32-S3 so far. For the others we know that the library compiles.</p>
+<section class="tested">
+  <div class="block split">
+  <h2>Every new English word takes a test</h2>
+  <div>
+    <p class="big">28 computer voices that were not used in training say it 112 times in each of three rooms: a quiet one, one with a TV on, and from 3 metres away. Then we play up to 120 phrases that only sound similar.</p>
+    <p>A word that fails gets no download. Real people and real rooms can still score lower, so try it yourself before you build it in.</p>
+    <p><a class="btn" href="results.html">See the test results</a></p>
+  </div>
+  </div>
+</section>
+
+<section class="block split" id="questions">
+  <h2>Questions</h2>
+  <div>
+  <details><summary>How long does a new word take?</summary><p>About 25 to 35 minutes. Computer voices say your word 1,800 times, and the training mixes in echo, noise and 100 hours of other sounds. You can close the page and come back.</p></details>
+  <details><summary>Which words work best?</summary><p>Three or more syllables that nobody says by accident, such as "hey nova". Short forms like ESP are spoken letter by letter. English is tested the most. The other languages do not take the strict test yet, and Spanish is the weakest.</p></details>
+  <details id="boards"><summary>Which boards work?</summary><p>We have run it on a real ESP32-S3 so far. For the others we know that the library compiles.</p>
     <table><thead><tr><th scope="col">Board</th><th scope="col">Checked how</th><th scope="col">Microphone</th></tr></thead><tbody>
-      <tr><td>ESP32-S3</td><td>Real board</td><td>Built in</td></tr>
-      <tr><td>ESP32, ESP32-S2, C3, C5, C6, P4</td><td>Compiles, not yet run on a real board</td><td>Built in</td></tr>
+      <tr><td>ESP32-S3</td><td>Real board, with our first engine</td><td>Built in</td></tr>
+      <tr><td>ESP32, S2, C3, C5, C6, P4</td><td>Compiles, not yet run on a real board</td><td>Built in</td></tr>
       <tr><td>Raspberry Pi Pico 2</td><td>Compiles, not yet run on a real board</td><td>Built in</td></tr>
       <tr><td>Raspberry Pi Pico</td><td>Compiles, probably too slow</td><td>Built in</td></tr>
       <tr><td>STM32 F4 and H7</td><td>Compiles, not yet run on a real board</td><td>Your own code hands the sound over</td></tr>
     </tbody></table></details>
-  <details><summary id="why">Why do I need a GitHub account?</summary><p id="because">GitHub's own computers do the training for free, and your request is what starts them. Requests are public. You can make four new words a day.</p></details>
+  <details><summary>What does it need on the chip?</summary><p>About 305 KB of flash and 50 KB of memory. PSRAM is not needed. We estimate about 14% of one ESP32-S3 core. That comes from Espressif's emulator and has not been timed on a real board yet.</p></details>
+  <details><summary id="why">Do I need an account?</summary><p id="because">No.</p></details>
+  <details id="privacy"><summary>What do you know about me?</summary><p>Your voice never leaves your device: the microphone test runs inside your browser. There are no cookies, ads or visitor counters. The word you ask for appears publicly on GitHub, but not who asked. Your address is only turned into a one-day code that limits how many words one visitor can make. GitHub and Cloudflare host the site and see your address, as every web host does. Feedback is a Google form that opens only when you click it.</p></details>
   <details><summary>Can I sell a product with it?</summary><p>Not yet. Some of the training sounds are for non-commercial use only.</p></details>
+  </div>
 </section>
 </main>
+
 <footer>
-  <p>Waketlist is an independent project, not affiliated with Espressif. Built on LiveKit WakeWord.</p>
-  <nav><a href="https://docs.google.com/forms/d/e/1FAIpQLSdnXNWKQdScZnSy_R2mYFOt2a5v3dgMzQVxz3-cjQXXjF7orA/viewform" target="_blank" rel="noopener">Give feedback</a><a id="src" href="#">Source code</a><a id="lic" href="#">Credits and licences</a><a id="bug" href="#">Report a problem</a></nav>
+  <p><b>Waketlist</b> is an early, independent project, not affiliated with Espressif. Built on LiveKit WakeWord.</p>
+  <nav aria-label="More"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdnXNWKQdScZnSy_R2mYFOt2a5v3dgMzQVxz3-cjQXXjF7orA/viewform" target="_blank" rel="noopener">Give feedback</a><a href="results.html">Test results</a><a href="https://github.com/Shubhjaiswal408/wakeword-maker">Source code</a><a href="https://github.com/Shubhjaiswal408/wakeword-maker#credits-and-licences">Credits and licences</a><a href="https://github.com/Shubhjaiswal408/wakeword-maker/issues/new">Report a problem</a></nav>
 </footer>
 <noscript>This page needs JavaScript.</noscript>
 <script src="app.js"></script>

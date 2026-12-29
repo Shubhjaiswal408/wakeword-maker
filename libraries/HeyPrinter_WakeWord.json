@@ -10,14 +10,19 @@
  ],
  "heard": {
   "quiet room": [
-   99.3,
-   100.0,
-   100.0
+   87.5,
+   95.5,
+   98.2
   ],
-  "noise, echo or other voices": [
-   92.0,
-   98.3,
-   99.3
+  "TV on": [
+   84.8,
+   92.9,
+   98.2
+  ],
+  "3 m away": [
+   84.8,
+   93.8,
+   95.5
   ]
  },
  "wrong": [
@@ -29,5 +34,17 @@
  "local": null,
  "bytes": 286400,
  "seconds": 1019,
- "warnings": []
+ "warnings": [],
+ "trained_like": {
+  "quiet room": [
+   99.3,
+   100.0,
+   100.0
+  ],
+  "noise, echo or other voices": [
+   92.0,
+   98.3,
+   99.3
+  ]
+ }
 }

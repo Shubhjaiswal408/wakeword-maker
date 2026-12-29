@@ -66,6 +66,6 @@ For other languages, `wwm/languages.py` picks the voices and the sound-alikes. `
   - FLEURS by Google ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - [Multilingual Spoken Words Corpus](https://mlcommons.org/datasets/multilingual-spoken-words/) by MLCommons ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
   - [ESC-50](https://github.com/karolpiczak/ESC-50) by Karol J. Piczak ([CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)). The author of every clip is listed in its [LICENSE file](https://github.com/karolpiczak/ESC-50/blob/master/LICENSE).
-- Fonts on the website: Gabarito, Instrument Sans and Red Hat Mono ([SIL Open Font License](https://openfontlicense.org/)).
+- Fonts on the website: Archivo and Red Hat Mono ([SIL Open Font License](https://openfontlicense.org/)).
 
 **Non-commercial use only.** ESC-50, L2-ARCTIC and two Hindi voices do not allow commercial use, so do not sell the `data` branch or anything made here. To sell, replace them and train again.

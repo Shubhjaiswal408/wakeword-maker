@@ -1,4 +1,4 @@
-"""Writes the test results (results.json, talking.json) into docs/index.html. python compare/page.py"""
+"""Writes the test results (results.json, talking.json) into docs/results.html. python compare/page.py"""
 import html, json, os, re
 
 H = os.path.dirname(os.path.abspath(__file__))
@@ -50,7 +50,7 @@ page = f'''<!-- compare -->
     <p><a href="https://github.com/Shubhjaiswal408/wakeword-maker/tree/main/compare">See the test program and every result</a></p></details>
 </section>
 <!-- /compare -->'''
-p = H + '/../docs/index.html'
+p = H + '/../docs/results.html'
 s = open(p).read()
 s, n = re.subn(r'<!-- compare -->.*?<!-- /compare -->', lambda m: page, s, flags=re.S)
 assert n == 1
