@@ -220,6 +220,8 @@ $('because').textContent = HELPER ? 'No. Type the word and wait. You can make th
 document.querySelectorAll('.seg:not(#tool)').forEach(fillSeg); setTool(tool); setLevel(1);
 (async () => {
   update(); const s = new URLSearchParams(location.search), t = s.get('lang'), a = s.get('word'), q = a && (TONGUES[t] && t !== 'en' ? `${t}: ${plain(a)}` : plain(a)); if (q) { put(q); if (!judge(input.value).ok) input.value = ''; update(); }
-  if (job) { put(job.word); job.number ? drawWork('start', 0) : drawWait(); poll(); }
-  await loadList(); if (q && !job && input.value && ready.has(libName(q))) showReady(libName(q), q); else if (!job && panel.hidden) update();
+  if (job && Date.now() - job.sent > 108e5) { job = null; store.set(null); }        // three hours: that run is over, whatever happened to it
+  if (job && !q) { put(job.word); job.number ? drawWork('start', 0) : drawWait(); poll(); }
+  await loadList(); if (job && ready.has(libName(job.word))) { const w = job.word; clearTimeout(timer); job = null; store.set(null); if (!q) return showReady(libName(w), w); }
+  if (q && input.value && ready.has(libName(q))) showReady(libName(q), q); else if (job && q) { put(job.word); job.number ? drawWork('start', 0) : drawWait(); poll(); } else if (!job && panel.hidden) update();
 })();
