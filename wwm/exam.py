@@ -116,3 +116,18 @@ def verdict(x):
     if sum(h) / 3 < 75: out.append(f'Over the three rooms (quiet, TV on, 3 m away) it heard only {sum(h) / 3:.0f} of 100 tries. It needs 75.')
     if wrong > .08: out.append(f'Similar phrases woke it up {s["wrong"][1]} of {s["phrases"]} times.')
     return out
+
+
+def count(x, limits):
+    """the same exam, counted again for other limits"""
+    s = x['scores']; o = np.array(s['similar']); b = x['texts']
+    return dict(x, heard={r: [round(float((np.array(s[r]) >= t).mean() * 100), 1) for t in limits] for r in x['heard']},
+                similar=dict(phrases=len(o), wrong=[int((o >= t).sum()) for t in limits], which=sorted({b[i][:-1] for i in np.flatnonzero(o >= limits[1])})))
+
+
+def settle(x, limits):
+    """A word that hears well but is too eager gets its own STRICT limit as NORMAL, when that passes the whole exam. Never the other way round."""
+    if verdict(x):
+        one = [limits[0] + (limits[0] - limits[1]) / 2, limits[0], limits[1]]; y = count(x, one)
+        if not verdict(y): return y, one, True
+    return x, limits, False
