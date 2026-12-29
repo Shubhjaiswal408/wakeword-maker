@@ -10,10 +10,10 @@ def check_name(p):
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9 ]{2,69}",p): sys.exit('The library name needs at least 3 English letters.')
     return p
 def main():
-    a=argparse.ArgumentParser(); a.add_argument('phrase'); a.add_argument('--steps',type=int,default=800); a.add_argument('--voices',type=int,default=1800); a.add_argument('--lang',default='en',help='language of the word: en, hi, es, ...'); a.add_argument('--name',help='library name in English letters, needed when the word is written in another script'); a.add_argument('--out',default=R+'/out'); a.add_argument('--tries',type=int,default=2); a.add_argument('--workers',type=int,default=os.cpu_count()); o=a.parse_args(); from wwm import languages; other=o.lang!='en'; phrase=languages.check(o.phrase,o.lang) if other else check(o.phrase); libname=check_name(o.name or (languages.scripts.library(o.lang,phrase) if other else phrase)); low=phrase.lower(); t0=time.time(); say=lambda *x:print(f'[{time.time()-t0:5.0f}s]',*x,flush=True); os.makedirs(o.out,exist_ok=True)
+    a=argparse.ArgumentParser(); a.add_argument('phrase'); a.add_argument('--steps',type=int,default=800); a.add_argument('--voices',type=int,default=1800); a.add_argument('--lang',default='en',help='language of the word: en, hi, es, ...'); a.add_argument('--name',help='library name in English letters, needed when the word is written in another script'); a.add_argument('--out',default=R+'/out'); a.add_argument('--tries',type=int,default=2); a.add_argument('--scenes',type=int,default=4000); a.add_argument('--packs',default='3',help='voice packs for the training, for experiments'); a.add_argument('--workers',type=int,default=os.cpu_count()); o=a.parse_args(); os.environ['WW_PACKS']=o.packs; from wwm import languages; other=o.lang!='en'; phrase=languages.check(o.phrase,o.lang) if other else check(o.phrase); libname=check_name(o.name or (languages.scripts.library(o.lang,phrase) if other else phrase)); low=phrase.lower(); t0=time.time(); say=lambda *x:print(f'[{time.time()-t0:5.0f}s]',*x,flush=True); os.makedirs(o.out,exist_ok=True)
     from wwm import voices
     lx=languages.data(o.lang) if other else None; alike=languages.sound_alikes(low,lx['words']) if other else voices.sound_alikes(low); say('sounds similar:',', '.join(dict.fromkeys(alike[:12]))); sp=languages.spellings(low,o.lang) if other else voices.spellings(low)
-    pos,adv,test=voices.speak([(sp,o.voices,1,'train'),(alike,900,2,'train'),(sp,600,5,'test')],o.workers,o.lang); say(len(pos),'wake word clips,',len(adv),'sound-alikes,',len(test),'test clips')
+    daily=[] if other else voices.neighbours(low); pos,adv,day,test=voices.speak([(sp,o.voices,1,'train'),(alike,900,2,'train'),(daily or alike,400 if daily else 1,3,'train'),(sp,600,5,'test')],o.workers,o.lang); adv+=day; say(len(pos),'wake word clips,',len(adv),'sound-alikes,',len(test),'test clips')
     import numpy as np, torch, glob, export_c, pack; from wwm.train import BASE, SR, FRAME, Aug, FT, Fast, Top, average, events, fit, limit, make, opus, stream; from wwm.core import Packed; from wwm.look import WEIGHT, judge, train_second
     torch.set_num_threads(o.workers); ix=json.load(open(BASE+'index.json')); calls={}; [calls.update(json.load(open(f))) for f in glob.glob(BASE+'calls*.json')]; calls.update(lx['calls'] if other else {}); ws=set(low.split()); one=len(ws)==1
     def neg(name):                                                          # leave out places where people really say this word
@@ -23,9 +23,9 @@ def main():
             if f' {low} ' in f' {said} ': h[a:b]=0; k+=1
         if k: say('left out',k,'places that contain the word in',name)
         return h
-    F=Fast(); fl=opus('ctx'); ctx=lambda rng,L:(lambda a:fl[a:a+L].astype('float32')/32767)(int(rng.integers(0,len(fl)-L)))
+    F=Fast(); fl=opus('ctx'); fl,tv=fl[:-SR*1200],fl[-SR*1200:]; ctx=lambda rng,L:(lambda a:fl[a:a+L].astype('float32')/32767)(int(rng.integers(0,len(fl)-L)))
     gen=opus('generic'); go=np.load(BASE+'generic_off.npy'); generic=[gen[go[i]:go[i+1]] for i in range(len(go)-1)]
-    Hp,Ep=make(pos,4000 if o.voices>=1000 else 500,1,False,F,ctx,over=.4); Ha,_=make(adv+generic,2400 if o.voices>=1000 else 300,3,True,F,ctx,over=.4); say('training scenes ready')
+    Hp,Ep=make(pos,o.scenes if o.voices>=1000 else 500,1,False,F,ctx,over=.4); Ha,_=make(adv+generic,(2800 if daily else 2400) if o.voices>=1000 else 300,3,True,F,ctx,over=.4); say('training scenes ready')
     names=sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'tr_*.npz')}); negs=[neg(n) for n in names]; real=[(k,b) for k,n in enumerate(names) for w in ([] if other else voices.real_alikes(low)) for a,b in ix.get(n,{}).get(w,[]) if b-a<60]; say(len(real),'places where real people say sound-alikes'); say('shared data loaded:',round(sum(map(len,negs))*.08/3600,1),'hours of other sounds')
     # talking that only sets the limits; for other languages also two hours of that language
     dev=['test','convtest']+sorted({os.path.basename(f).rsplit('_',1)[0] for f in glob.glob(BASE+'dev22*.npz')}); groups=[([neg(n) for n in dev],(.05,.3,1))]+([([neg('langlim')],(.5,1,2))] if other else [])
@@ -56,13 +56,18 @@ def main():
     with torch.no_grad(): h=F.lower(torch.from_numpy(x.astype('float32')/32767)[None])[0].numpy()
     d=judge(stream(best,h),h,*look); d=d[-len(c):]; c=c[-len(d):]
     # the median: where the first half is close to its start, one of the two may ask for the second look and the other not
-    e=np.abs(c[75:]-d[75:]); diff=float(np.median(e)); agree=float(((c>=lim[1])==(d>=lim[1])).mean()); [os.remove(b+e) for e in('','.pcm','.f32')]; assert diff<.3 and agree>.98,f'C++ engine differs by {diff}, {agree}'; say('C++ engine matches, usual difference',round(diff,3),'same answer in',round(agree*100,2),'%')
-    fa=[events(ln,t) for t in lim]; more=''; local=None
+    e=np.abs(c[75:]-d[75:]); diff=float(np.median(e)); agree=float(((c>=lim[1])==(d>=lim[1])).mean()); [os.remove(b+e) for e in('.pcm','.f32')]; assert diff<.3 and agree>.98,f'C++ engine differs by {diff}, {agree}'; say('C++ engine matches, usual difference',round(diff,3),'same answer in',round(agree*100,2),'%')
+    fa=[events(ln,t) for t in lim]; more=''; local=None; ex=None; fail=[]
+    if not other:                                                           # the exam: voices of another maker, their numbers are the ones people see
+        from wwm import exam; ex=exam.take(low,b,lim,tv,o.workers); ex.pop('voices'); say('exam:',ex['heard'],'similar phrases',ex['similar']['wrong'],'of',ex['similar']['phrases'],ex['similar']['which']); mine,res=res,ex['heard']; say('voices like those in the training:',mine)
+        fail=exam.verdict(ex); say('PASSED' if not fail else 'NOT PASSED: '+' '.join(fail))
+    os.remove(b)
     if other: l=scores(m,fresh,look); fb=[events(l,t) for t in lim]; local=dict(hours=round(len(fresh)*.08/3600,2),wrong=fb); more=f'\n| Wrong triggers in {len(fresh)*.08/3600:.1f} hours of {languages.NAME[o.lang]} talking, not used for anything else | '+' | '.join(map(str,fb))+' |'
-    rows='\n'.join(f'| {n} | '+' | '.join(f'{v}%' for v in r)+' |' for n,r in res.items()); rep=f'Heard, out of {len(test)//2} clips by computer-made voices that training never used. Real people and real rooms can score lower.\n\n| | STRICT | NORMAL | SENSITIVE |\n|---|---|---|---|\n{rows}\n| Wrong triggers in {H:.1f} hours of talking (the limits were set on it) | '+' | '.join(map(str,fa))+' |'+more
+    rows='\n'.join(f'| {n} | '+' | '.join(f'{v}%' for v in r)+' |' for n,r in res.items()); rep=f'Heard, out of {ex["clips"] if ex else len(test)//2} recordings of computer-made voices that training never used. Real people and real rooms can score lower.\n\n| | STRICT | NORMAL | SENSITIVE |\n|---|---|---|---|\n{rows}\n| Wrong triggers in {H:.1f} hours of talking (the limits were set on it) | '+' | '.join(map(str,fa))+' |'+more
+    if ex: more+=f'\n| Woken up by {ex["similar"]["phrases"]} similar phrases | '+' | '.join(map(str,ex['similar']['wrong']))+' |'; rep+=more
     z,c=pack.pack(libname,f,lim,rep,o.out,phrase); os.remove(f); warn=[]
-    if res['quiet room'][1]<90: warn.append('This word is hard to hear reliably. Try a longer one, or put "hey" in front.')
+    if res['quiet room'][1]<85: warn.append('This word is hard to hear reliably. Try a longer one, or put "hey" in front.')
     if not other and len(re.sub('[^aeiouy]+',' ',low).split())<3: warn.append('Short words cause more mistakes. Three or more syllables work best.')
-    json.dump(dict(phrase=phrase,name=libname,lang=o.lang,zip=os.path.basename(z),limits=lim,heard=res,wrong=fa,hours=H,local=local,bytes=size,seconds=round(time.time()-t0),warnings=warn),open(f'{o.out}/report.json','w'),indent=1)
+    json.dump(dict(passed=not fail,why=fail,exam=ex and dict(ex,trained_like=mine),phrase=phrase,name=libname,lang=o.lang,zip=os.path.basename(z),limits=lim,heard=res,wrong=fa,hours=H,local=local,bytes=size,seconds=round(time.time()-t0),warnings=warn),open(f'{o.out}/report.json','w'),indent=1)
     open(f'{o.out}/report.md','w').write(f'# {phrase}\n\n{rep}\n\n'+''.join(f'**Note:** {w}\n\n' for w in warn)); say('done:',z); print(rep); [print('NOTE:',w) for w in warn]
 if __name__=='__main__': main()
