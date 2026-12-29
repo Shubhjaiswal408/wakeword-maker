@@ -57,6 +57,7 @@ For other languages, `wwm/languages.py` picks the voices and the sound-alikes. `
 
 - Base model: [LiveKit WakeWord](https://github.com/livekit/livekit-wakeword), Apache License 2.0. Parts of its code are in `wwm/lkt`, changed for this project.
 - Voices, through [Piper](https://github.com/rhasspy/piper): LibriTTS-R and VCTK (CC BY 4.0), L2-ARCTIC ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).
+- Voices for the exam only, never for training: [Kokoro v1.0](https://huggingface.co/hexgrad/Kokoro-82M) (Apache License 2.0). Noise for the exam: background sounds of [Speech Commands](https://arxiv.org/abs/1804.03209) by Google ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 - Voices for other languages: [Supertonic 3](https://github.com/supertone-inc/supertonic) by Supertone (code MIT, model OpenRAIL-M). Piper voices: Pratham and Priyamvada ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)), Rohan (IndicTTS, IIT Madras), Sharvard (CC BY 3.0), Claude (Apache 2.0), Ald (Unlicense), Daniela (CC BY-SA 4.0), Thorsten (CC0), UPMC (CC BY-SA 4.0), SIWIS (CC BY 4.0).
 - The `lang-..` branches hold features calculated from FLEURS by Google (CC BY 4.0).
 - The `data` branch holds sounds and features cut, mixed or calculated from:
