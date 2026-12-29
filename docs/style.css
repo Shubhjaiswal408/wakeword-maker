@@ -112,6 +112,7 @@ body:not([data-mood=asleep]) .open{display:inline}
 .try .seg,.try .seg button+button{border-color:#6a72b8}.try .seg [aria-checked=true]{background:#fff;color:var(--ink)}
 .trytext .segnote{margin:.6rem 0 1.5rem;color:#c2c8f0;font-size:1rem;min-height:1.6em}
 .trytext .dl{width:100%}
+.trytext .tell{margin:1.1rem 0 0;color:#c2c8f0;font-size:1rem}.tell a{color:#fff}
 .scope{background:#0e1138;border-radius:14px;padding:1.5rem;display:flex;flex-direction:column;min-width:0;transition:background .25s}
 .hit .scope{background:#2c2f7d}
 .scopetop{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}#heard{font:700 clamp(1.5rem,2.6vw,2.1rem)/1.15 var(--display)}#count{color:#c2c8f0;font-variant-numeric:tabular-nums}

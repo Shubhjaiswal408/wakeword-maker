@@ -1,6 +1,7 @@
 'use strict';
 const REPO = 'Shubhjaiswal408/wakeword-maker';
 const HELPER = 'https://wakeword-helper.jaiswalshubh408.workers.dev';   // helper/worker.js; empty = visitors send the request with their own GitHub account
+const FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLSdnXNWKQdScZnSy_R2mYFOt2a5v3dgMzQVxz3-cjQXXjF7orA/viewform';
 const API = `https://api.github.com/repos/${REPO}/`, RAW = `https://raw.githubusercontent.com/${REPO}/main/libraries/`;
 const STAGES = [['start', 'Getting a computer ready'], ['voices', 'Hundreds of voices say it'], ['mix', 'Adding rooms, noise and chatter'], ['train', 'Learning your word'], ['test', 'Taking the test']];
 const COMMON = new Set('hello hey okay yes no stop start music alarm light lights computer phone open close the and what time today please thanks'.split(' '));
@@ -123,7 +124,7 @@ async function showReady(name, w) {
   const link = el('button', { type: 'button', className: 'plainbtn', onclick: async () => { try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}?word=${encodeURIComponent(bare(w))}${split(w)[0] === 'en' ? '' : '&lang=' + split(w)[0]}`); link.textContent = 'Link copied'; } catch { link.textContent = 'Copying is blocked here'; } } }, 'Copy link');
   show(el('h2', {}, `"${bare(w)}" is ready`), seg, stats,
     el('div', { className: 'row' }, el('a', { className: 'dl', href: `${RAW}${name}.zip` }, 'Download the library'), web.has(name) && el('button', { type: 'button', className: 'dl second', onclick: () => tryWord(name) }, 'Try it here')),
-    el('div', { className: 'row under' }, el('a', { href: '#board' }, 'How to install it'), link));
+    el('div', { className: 'row under' }, el('a', { href: '#board' }, 'How to install it'), link, el('a', { href: FEEDBACK, target: '_blank', rel: 'noopener' }, 'Tell us how it went')));
   if (!r) { r = await report(name); fill(); }
 }
 async function report(name) { if (!reports.has(name)) try { reports.set(name, await get(`${RAW}${name}.json`)); } catch {} return reports.get(name); }
