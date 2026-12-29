@@ -1,0 +1,86 @@
+{
+ "passed": false,
+ "why": [
+  "In a quiet room it heard only 38 of 100 tries. It needs 85.",
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 30 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    17.9,
+    38.4,
+    85.7
+   ],
+   "TV on": [
+    9.8,
+    36.6,
+    83.0
+   ],
+   "3 m away": [
+    2.7,
+    14.3,
+    79.5
+   ]
+  },
+  "similar": {
+   "phrases": 110,
+   "wrong": [
+    0,
+    0,
+    0
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    90.3,
+    98.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    72.3,
+    89.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey siri",
+ "name": "hey siri",
+ "lang": "en",
+ "zip": "HeySiri_WakeWord.zip",
+ "limits": [
+  7.61950756072998,
+  5.416189918518066,
+  -1.3422026038097101
+ ],
+ "heard": {
+  "quiet room": [
+   17.9,
+   38.4,
+   85.7
+  ],
+  "TV on": [
+   9.8,
+   36.6,
+   83.0
+  ],
+  "3 m away": [
+   2.7,
+   14.3,
+   79.5
+  ]
+ },
+ "wrong": [
+  0,
+  0,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1107,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front."
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    99.1,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    92.9,
+    96.4,
+    98.2
+   ],
+   "3 m away": [
+    92.0,
+    96.4,
+    96.4
+   ]
+  },
+  "similar": {
+   "phrases": 110,
+   "wrong": [
+    1,
+    3,
+    4
+   ],
+   "which": [
+    "her cosmo",
+    "hey come here",
+    "hey how are you"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.7,
+    98.3,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hey cosmo",
+ "name": "hey cosmo",
+ "lang": "en",
+ "zip": "HeyCosmo_WakeWord.zip",
+ "limits": [
+  2.3834948635101316,
+  0.7872300839424133,
+  -1.0436625385284424
+ ],
+ "heard": {
+  "quiet room": [
+   99.1,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   92.9,
+   96.4,
+   98.2
+  ],
+  "3 m away": [
+   92.0,
+   96.4,
+   96.4
+  ]
+ },
+ "wrong": [
+  1,
+  2,
+  4
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1141,
+ "warnings": []
+}

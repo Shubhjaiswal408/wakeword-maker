@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    84.8,
+    92.0,
+    97.3
+   ],
+   "TV on": [
+    73.2,
+    88.4,
+    97.3
+   ],
+   "3 m away": [
+    54.5,
+    86.6,
+    95.5
+   ]
+  },
+  "similar": {
+   "phrases": 118,
+   "wrong": [
+    2,
+    5,
+    10
+   ],
+   "which": [
+    "hey baby",
+    "hey brother",
+    "hey buttered",
+    "hey honey"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.7,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey buddy",
+ "name": "hey buddy",
+ "lang": "en",
+ "zip": "HeyBuddy_WakeWord.zip",
+ "limits": [
+  2.3116158247194107,
+  0.7230172848701477,
+  -0.986290922164917
+ ],
+ "heard": {
+  "quiet room": [
+   84.8,
+   92.0,
+   97.3
+  ],
+  "TV on": [
+   73.2,
+   88.4,
+   97.3
+  ],
+  "3 m away": [
+   54.5,
+   86.6,
+   95.5
+  ]
+ },
+ "wrong": [
+  1,
+  3,
+  17
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1771,
+ "warnings": []
+}
