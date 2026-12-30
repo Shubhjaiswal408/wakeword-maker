@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    87.5,
+    97.3,
+    100.0
+   ],
+   "TV on": [
+    67.9,
+    86.6,
+    93.8
+   ],
+   "3 m away": [
+    71.4,
+    93.8,
+    96.4
+   ]
+  },
+  "similar": {
+   "phrases": 114,
+   "wrong": [
+    1,
+    4,
+    8
+   ],
+   "which": [
+    "her kora",
+    "hey cline",
+    "hey crosstown",
+    "that kora"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    95.3,
+    99.0,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hey kora",
+ "name": "hey kora",
+ "lang": "en",
+ "zip": "HeyKora_WakeWord.zip",
+ "limits": [
+  3.3872981166839597,
+  0.8601378297805786,
+  -1.2222202920913696
+ ],
+ "heard": {
+  "quiet room": [
+   87.5,
+   97.3,
+   100.0
+  ],
+  "TV on": [
+   67.9,
+   86.6,
+   93.8
+  ],
+  "3 m away": [
+   71.4,
+   93.8,
+   96.4
+  ]
+ },
+ "wrong": [
+  1,
+  3,
+  17
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1461,
+ "warnings": []
+}
