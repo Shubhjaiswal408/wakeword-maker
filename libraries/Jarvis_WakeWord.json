@@ -39,5 +39,9 @@
  "local": null,
  "bytes": 286400,
  "seconds": 0,
- "warnings": []
+ "warnings": [],
+ "similar": {
+  "wrong": 3,
+  "phrases": 44
+ }
 }

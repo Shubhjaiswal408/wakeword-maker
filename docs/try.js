@@ -3,7 +3,9 @@
 const STEP = 1280, RATE = 16000, SHOWN = 90, LOW = -9, HIGH = 16;
 const TAP = 'tap.js';
 const engines = new Map(), canvas = $('trace'), pen = canvas.getContext('2d');
-let live = null, turn = 0, scores = [], marks = [], hits = 0, test = null;
+/* the example on the display: real scores of the hey nova library while two computer voices say it */
+const SAMPLE = [-9.4,-9.2,-9,-8.8,-10.2,-12,-11.9,-11.5,-9.4,-9,-9.4,-4.4,-4.4,7.4,8.8,9.2,9.1,9,8.6,8.3,6.8,4.6,3.5,1.8,-1.4,-4.2,-9.2,-10.4,-11.7,-12.5,-12,-12.4,-11.4,-10.4,-9.7,-9.4,-9.1,-9.5,-9.2,-9.2,-9.2,-9.3,-9.4,-9.5,-9.5,-9.3,-9.1,-9.2,-9.3,-9.2,-9,-8.8,-8.9,-10.9,-11.3,-11.7,-10.6,-10,-10.7,-10.2,-9.5,-11,-11.1,-5.5,-4.4,-4.4,3.4,5.1,5.4,5.3,5.4,5.1,5.1,4.2,2,0.9,-1.6,-3.2,-6,-7.8,-8.6,-9.6,-9.6,-9.4,-9.9,-9.7,-9.4,-9.1,-8.9,-8.5], SAMPLE_LIMIT = [2.82,0.04,-3.80];
+let demo = 0, live = null, turn = 0, scores = [], marks = [], hits = 0, test = null;
 
 async function engine(name) {
   if (!engines.has(name)) {
@@ -35,7 +37,7 @@ function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight, d = devicePixelRatio || 1; if (!w) return;
   if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
   pen.setTransform(d, 0, 0, d, 0, 0); pen.clearRect(0, 0, w, h);
-  const y = s => h - 6 - (Math.min(HIGH, Math.max(LOW, s)) - LOW) / (HIGH - LOW) * (h - 12), gap = w / SHOWN, line = y(live ? live.limit(level) : [6, 3.2, 2.2][level]);
+  const y = s => h - 6 - (Math.min(HIGH, Math.max(LOW, s)) - LOW) / (HIGH - LOW) * (h - 12), gap = w / SHOWN, line = y(live ? live.limit(level) : demo ? SAMPLE_LIMIT[level] : [6, 3.2, 2.2][level]);
   for (let i = 0; i < SHOWN; i++) {
     const s = scores[scores.length - SHOWN + i], x = i * gap, top = s === undefined ? h - 8 : Math.min(h - 8, y(s));
     pen.fillStyle = s === undefined ? '#a7b299' : top <= line ? '#1d2519' : '#6b775f'; pen.beginPath(); pen.roundRect(x + gap * .18, top, gap * .64, h - top, 2); pen.fill();
@@ -51,7 +53,7 @@ function stop(text = 'Not listening', note) {
 }
 
 async function start(ten) {
-  const name = $('tryword').value, word = ready.has(name) && bare(ready.get(name)), mine = ++turn; if (!word) return;
+  endDemo(); const name = $('tryword').value, word = ready.has(name) && bare(ready.get(name)), mine = ++turn; if (!word) return;
   if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode || !window.WebAssembly) return status('Not possible here', 'This browser cannot use the microphone. Try a current Chrome, Edge, Firefox or Safari.');
   $('listen').disabled = $('test10').disabled = true; $('listen').textContent = 'Getting ready'; pips([]); status('Getting ready', 'Your browser may ask for permission to use the microphone.');
   let stream, audio;
@@ -109,11 +111,26 @@ $('listen').onclick = () => { pips([]); live ? stop() : start(); };
 $('tryword').onchange = () => { chosen = true; code(ready.get($('tryword').value)); if (live) { stop(); start(); } };
 let chosen = false;
 window.pickWord = n => { chosen = true; if (live && $('tryword').value !== n) stop(); $('tryword').value = n; };
-window.onLevel = draw;
+window.onLevel = () => { if (demo) markDemo(); draw(); };
 window.onWords = () => {
   const s = $('tryword'), old = s.value, list = [...ready].filter(([n]) => web.has(n)).sort((a, b) => a[1].localeCompare(b[1]));
   if (!list.length) return s.replaceChildren(el('option', { value: '' }, 'No words loaded'));
-  s.replaceChildren(...list.map(([n, w]) => el('option', { value: n }, bare(w)))); s.value = web.has(old) && chosen ? old : web.has(wanted) ? wanted : web.has('HeyLuna_WakeWord') ? 'HeyLuna_WakeWord' : list[0][0];
+  s.replaceChildren(...list.map(([n, w]) => el('option', { value: n }, bare(w)))); s.value = web.has(old) && chosen ? old : web.has(wanted) ? wanted : web.has('HeyNova_WakeWord') ? 'HeyNova_WakeWord' : list[0][0];
 };
-function tryWord(name) { if (live) stop(); pips([]); pickWord(name); status('Not listening', `Start, then say "${bare(ready.get(name))}".`); code(ready.get(name)); $('try').scrollIntoView(); $('listen').focus({ preventScroll: true }); }
+function tryWord(name) { endDemo(); if (live) stop(); pips([]); pickWord(name); status('Not listening', `Start, then say "${bare(ready.get(name))}".`); code(ready.get(name)); $('try').scrollIntoView(); $('listen').focus({ preventScroll: true }); }
+
+/* ---------- the example: plays once when the display comes into view ---------- */
+function markDemo() { let hold = 0; marks = scores.map(s => { if (hold) { hold--; return false; } if (s >= SAMPLE_LIMIT[level]) { hold = 25; return true; } return false; }); }
+function showDemo(n) {
+  scores = SAMPLE.slice(0, n); markDemo(); const last = marks.lastIndexOf(true), awake = n < SAMPLE.length && last >= 0 && n - last < 14;
+  $('try').classList.toggle('hit', awake); $('count').textContent = awake ? 'Wakes up' : ''; draw();
+}
+function endDemo() { if (!demo) return; clearInterval(demo); demo = 0; scores = []; marks = []; $('count').textContent = ''; $('try').classList.remove('hit'); draw(); }
+function playDemo() {
+  if (live || turn || demo) return;
+  status('Example: "hey nova"', 'Two computer voices say it. Each time a bar crosses the line, the board wakes up. Now try it with your own voice.');
+  let n = matchMedia('(prefers-reduced-motion: reduce)').matches ? SAMPLE.length : 0;
+  demo = setInterval(() => { if (n < SAMPLE.length) showDemo(++n); else clearInterval(demo); }, 80); showDemo(n);
+}
 addEventListener('resize', draw); draw(); pips([]); onWords();
+new IntersectionObserver((seen, o) => { if (seen.some(x => x.isIntersecting)) { o.disconnect(); playDemo(); } }, { threshold: .6 }).observe(canvas);

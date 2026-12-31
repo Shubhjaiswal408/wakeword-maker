@@ -74,10 +74,10 @@ function code(w) {
   shown = w || '';
   const c = w ? libName(w) : 'HeyNova_WakeWord', p = w ? plain(bare(w)) : 'hey nova', set = level === 1 ? '' : `  wake.setSensitivity(${c}::${LEVELS[level][0].toUpperCase()});\n`, how = $('how'), b = t => el('b', {}, t);
   if (tool) {
-    $('code').textContent = `#include <stdio.h>\n#include "${c}.h"\n\nstatic ${c} wake;\n\nextern "C" void app_main() {\n  wake.begin();\n${set}  wake.startMic(4, 5, 6);   // SCK, WS, SD\n\n  while (true) {\n    if (wake.heard()) {\n      printf("Heard ${p}!\\n");\n      // your code here\n    }\n    vTaskDelay(pdMS_TO_TICKS(10));\n  }\n}`;
+    $('code').textContent = `#include <stdio.h>\n#include "${c}.h"\n\nstatic ${c} wake;\n\nextern "C" void app_main() {\n  wake.begin();\n${set}  // SCK, WS, SD\n  wake.startMic(4, 5, 6);\n\n  while (true) {\n    if (wake.heard()) {\n      printf("Heard ${p}!\\n");\n      // your code here\n    }\n    vTaskDelay(pdMS_TO_TICKS(10));\n  }\n}`;
     how.replaceChildren('Unzip the library into the ', b('components'), ' folder of your project and add ', b(c), ' to REQUIRES in main/CMakeLists.txt. Use this code as main.cpp. A complete project is in the ZIP under ', b('extras'), '. Works with ESP-IDF 5.1 or newer.');
   } else {
-    $('code').textContent = `#include <${c}.h>\n\n${c} wake;\n\nvoid setup() {\n  Serial.begin(115200);\n  wake.begin();\n${set}  wake.startMic(4, 5, 6);   // SCK, WS, SD\n}\n\nvoid loop() {\n  if (wake.heard()) {\n    Serial.println("Heard ${p}!");\n    // your code here\n  }\n  delay(10);\n}`;
+    $('code').textContent = `#include <${c}.h>\n\n${c} wake;\n\nvoid setup() {\n  Serial.begin(115200);\n  wake.begin();\n${set}  // SCK, WS, SD\n  wake.startMic(4, 5, 6);\n}\n\nvoid loop() {\n  if (wake.heard()) {\n    Serial.println("Heard ${p}!");\n    // your code here\n  }\n  delay(10);\n}`;
     how.replaceChildren('In the Arduino IDE choose ', b('Sketch > Include Library > Add .ZIP Library'), '. Then open the ', b('Listen'), ' example, or use this code.');
   }
 }
@@ -169,18 +169,19 @@ async function send(w) {                          // no account needed: the help
 /* ---------- list ---------- */
 function put(w) { const [l, p] = split(w); $('lang').value = l; input.value = p; input.lang = l; input.placeholder = EXAMPLE[l]; }
 function pick(n, w) { put(w); if (job) { job = null; store.set(null); clearTimeout(timer); } showReady(n, w); scrollTo({ top: 0 }); }
+const rank = n => { const r = reports.get(n); return !r ? -2 : r.lang && r.lang !== 'en' ? -1 : Math.min(...Object.values(r.heard).map(v => v[1])); };   // the weakest room decides; other languages had an easier test
 function drawList(all) {
   const l = $('list'), q = plain($('find').value); $('find').hidden = ready.size < 9; window.onWords?.();
   if (!ready.size) return l.replaceChildren(el('span', { className: 'quiet' }, listed ? 'No words yet. Yours can be the first.' : 'The list could not be loaded. Please try again later.'));
-  const found = [...ready].filter(([n, w]) => w.includes(q) || n.toLowerCase().includes(q.replace(/ /g, ''))).sort((a, b) => a[1].localeCompare(b[1])), some = all ? found : found.slice(0, 12);
+  const found = [...ready].filter(([n, w]) => w.includes(q) || n.toLowerCase().includes(q.replace(/ /g, ''))).sort((a, b) => rank(b[0]) - rank(a[0]) || a[1].localeCompare(b[1])), some = all ? found : found.slice(0, matchMedia('(max-width:640px)').matches ? 5 : 10);
   if (!found.length) return l.replaceChildren(el('span', { className: 'quiet' }, `Nobody made "${q}" yet. Type it at the top to be the first.`));
   const rows = some.map(([n, w]) => {
-    const cell = t => el('td', { 'data-t': t }), a = cell('Quiet room'), b = cell('Noisy or far'), c = cell('Tested with');
-    report(n).then(r => { if (!r) return; const [first, ...rest] = Object.values(r.heard).map(v => v[1]); a.textContent = Math.round(first) + '%'; b.textContent = rest.length ? Math.round(Math.min(...rest)) + '%' : ''; c.textContent = r.source ? 'Real people' : 'Computer voices'; });
-    return el('tr', {}, el('th', { scope: 'row' }, el('button', { type: 'button', onclick: () => pick(n, w) }, bare(w), split(w)[0] !== 'en' && el('span', { className: 'tongue' }, TONGUES[split(w)[0]]))), a, b, c,
+    const tag = el('span', { className: 'tongue' }, split(w)[0] !== 'en' ? TONGUES[split(w)[0]] : ''), cell = t => el('td', { 'data-t': t }), a = cell('Quiet room'), b = cell('Noisy or far'), c = cell('Similar phrases that woke it');
+    report(n).then(r => { if (!r) return; const [first, ...rest] = Object.values(r.heard).map(v => v[1]); a.textContent = Math.round(first) + '%'; b.textContent = rest.length ? Math.round(Math.min(...rest)) + '%' : ''; const s = r.exam?.similar || r.similar; c.textContent = s ? `${s.wrong[1] ?? s.wrong} of ${s.phrases}` : 'Not tested yet'; if (r.source) tag.textContent = 'tested with real people'; });
+    return el('tr', {}, el('th', { scope: 'row' }, el('button', { type: 'button', onclick: () => pick(n, w) }, bare(w), tag)), a, b, c,
       el('td', { className: 'act' }, web.has(n) && el('button', { type: 'button', className: 'plainbtn', onclick: () => tryWord(n) }, 'Try'), el('a', { href: `${RAW}${n}.zip`, 'aria-label': `Download ${bare(w)}` }, 'Download')));
   });
-  l.replaceChildren(el('table', { className: 'lib' }, el('thead', {}, el('tr', {}, ...['Word', 'Quiet room', 'Noisy or far', 'Tested with', ''].map(t => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...rows)));
+  l.replaceChildren(el('table', { className: 'lib' }, el('thead', {}, el('tr', {}, ...['Word', 'Quiet room', 'Noisy or far', 'Similar phrases that woke it', ''].map(t => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...rows)));
   if (found.length > some.length) l.append(el('button', { type: 'button', className: 'plainbtn', onclick: () => drawList(true) }, `Show all ${found.length} words`));
 }
 $('find').addEventListener('input', () => drawList());
@@ -194,7 +195,7 @@ async function loadList() {
       const t = Object.keys(TONGUES).find(k => k !== 'en' && w.endsWith(' ' + TONGUES[k].toLowerCase())); if (!t) continue;
       const r = await report(n); if (r?.lang === t) ready.set(n, `${t}: ${r.phrase}`);
     }
-    listed = true;
+    window.onWords?.(); await Promise.all([...ready.keys()].map(report)); listed = true;
   } catch {}
   drawList();
 }
