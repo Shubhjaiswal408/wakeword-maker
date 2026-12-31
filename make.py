@@ -52,11 +52,11 @@ def main():
     look=train_second(m,Hp,Ha,negs); del negs; ln,lim,S=exam(m,look); say('second look ready, it starts at',round(look[0],2),'limits',[round(x,2) for x in lim])
     lim=[max(x,look[0]+.1) for x in lim]                                    # below its start the second look never spoke
     first=list(lim); g=np.zeros(0)
-    if gauge:                                                               # "hey guys" is not "hey jarvis": 15 of 100 of these very similar phrases may pass NORMAL, 3 STRICT, 30 SENSITIVE, or more when the word itself would then be missed. Measured on 11 words x 3 models: a harder rule loses far more real calls than it stops mistakes
+    if gauge:                                                               # "hey guys" is not "hey jarvis": 15 of 100 of these very similar phrases may pass NORMAL, 7 STRICT, 30 SENSITIVE, or more when the word itself would then be missed. Measured on 11 words x 3 models: a harder rule loses far more real calls than it stops mistakes
         rng=np.random.default_rng(11); X=[]
         for c in near: x=np.zeros(SR*5,'float32'); c=c.astype('float32')/32767*.4; s=SR*2+int(rng.integers(0,FRAME)); x[s:s+len(c)]=c; X.append(x+rng.normal(0,2e-4,len(x)).astype('float32'))
         with torch.no_grad(): g=np.concatenate([clips(m,F.lower(torch.from_numpy(np.stack(X[i:i+50]))),look) for i in range(0,len(X),50)])
-        top=S['quiet room'][::2]; old,lim=lim,[max(a,min(float(np.quantile(g,q))+.01,float(np.quantile(top,h)))) for a,q,h in zip(lim,(.97,.85,.7),(.1,.02,.005))]; say('limits after',len(g),'everyday phrases',[round(x,2) for x in lim],'before',[round(x,2) for x in old])
+        top=S['quiet room'][::2]; old,lim=lim,[max(a,min(float(np.quantile(g,q))+.01,float(np.quantile(top,h)))) for a,q,h in zip(lim,(.93,.85,.7),(.03,.02,.005))]; say('limits after',len(g),'everyday phrases',[round(x,2) for x in lim],'before',[round(x,2) for x in old])
     res={n:[round(float((s[1::2]>=t).mean()*100),1) for t in lim] for n,s in S.items()}
     f=f'{o.out}/ww_model.h'; size=export_c.export(F,best,f,dict(note=f'Wake word: {libname}'),export_c.calibration(test,fl),look=(look[1],look[0],WEIGHT))
     # the C++ in the library must give nearly the same scores as the trained model (it rounds to whole numbers); the pauses let every word start a new moment
