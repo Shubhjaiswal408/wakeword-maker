@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    65.2,
+    89.3,
+    95.5
+   ],
+   "TV on": [
+    42.0,
+    71.4,
+    86.6
+   ],
+   "3 m away": [
+    42.9,
+    67.0,
+    81.2
+   ]
+  },
+  "similar": {
+   "phrases": 44,
+   "wrong": [
+    0,
+    1,
+    8
+   ],
+   "which": [
+    "lush"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    94.7,
+    98.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "lumos",
+ "name": "lumos",
+ "lang": "en",
+ "zip": "Lumos_WakeWord.zip",
+ "limits": [
+  3.387283444435525,
+  0.4695174843436689,
+  -1.6573669314038852
+ ],
+ "heard": {
+  "quiet room": [
+   65.2,
+   89.3,
+   95.5
+  ],
+  "TV on": [
+   42.0,
+   71.4,
+   86.6
+  ],
+  "3 m away": [
+   42.9,
+   67.0,
+   81.2
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1738,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

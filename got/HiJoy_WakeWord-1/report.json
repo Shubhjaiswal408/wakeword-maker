@@ -1,0 +1,99 @@
+{
+ "passed": false,
+ "why": [
+  "Similar phrases woke it up 16 of 180 times."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    86.6,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    70.5,
+    94.6,
+    96.4
+   ],
+   "3 m away": [
+    53.6,
+    93.8,
+    97.3
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    3,
+    16,
+    27
+   ],
+   "which": [
+    "hi carol",
+    "hi claire",
+    "hi come here",
+    "hi computer",
+    "hi eric",
+    "hi eva",
+    "hi frank",
+    "hi gary",
+    "hi julie",
+    "hi peter",
+    "hi sally",
+    "hi sunil",
+    "hi trevor"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    98.3,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.0,
+    99.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hi joy",
+ "name": "hi joy",
+ "lang": "en",
+ "zip": "HiJoy_WakeWord.zip",
+ "limits": [
+  2.258659482031362,
+  -2.2970088720012427,
+  -3.483244061426376
+ ],
+ "heard": {
+  "quiet room": [
+   86.6,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   70.5,
+   94.6,
+   96.4
+  ],
+  "3 m away": [
+   53.6,
+   93.8,
+   97.3
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1639,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}
