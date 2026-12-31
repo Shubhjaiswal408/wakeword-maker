@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    96.4,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    76.8,
+    88.4,
+    94.6
+   ],
+   "3 m away": [
+    78.6,
+    88.4,
+    98.2
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    3,
+    6
+   ],
+   "which": [
+    "her orbit",
+    "hey quarter",
+    "no orbit"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.0,
+    98.3,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hey orbit",
+ "name": "hey orbit",
+ "lang": "en",
+ "zip": "HeyOrbit_WakeWord.zip",
+ "limits": [
+  1.9904552102434536,
+  0.694888025536784,
+  -1.346154868560916
+ ],
+ "heard": {
+  "quiet room": [
+   96.4,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   76.8,
+   88.4,
+   94.6
+  ],
+  "3 m away": [
+   78.6,
+   88.4,
+   98.2
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1563,
+ "warnings": []
+}
