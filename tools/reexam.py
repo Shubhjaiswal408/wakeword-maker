@@ -1,5 +1,5 @@
 """Old or new? Gives the library on main and the one from "Trial builds" the same exam, at each setting.   python tools/reexam.py HeyMarvin_WakeWord [trial branch]"""
-import io, json, os, re, subprocess, sys, urllib.request, zipfile
+import io, json, os, re, subprocess, sys, urllib.error, urllib.request, zipfile
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R, R + '/tools']
 RAW = f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', 'Shubhjaiswal408/wakeword-maker')}/"
 
@@ -10,6 +10,10 @@ def main():
     name, talk, out = sys.argv[1], opus('ctx')[-SR * 1200:], {}
     for which, path in ('old', f'main/libraries/{name}'), ('new', f'{sys.argv[2] if len(sys.argv) > 2 else "trial-main-en"}/got/{name}'):
         get = lambda e: urllib.request.urlopen(RAW + path + e).read()
+        try: get('.json')
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and which == 'new': continue               # not remade: only the old one
+            raise
         phrase, z, d = json.loads(get('.json'))['phrase'], zipfile.ZipFile(io.BytesIO(get('.zip'))), f'{R}/out/{which}'
         os.makedirs(d)
         for f in 'ww_engine.h', 'ww_engine.cpp', 'ww_model.h', 'ww_limits.h': open(f'{d}/{f}', 'wb').write(z.read(f'{name}/src/{f}'))
