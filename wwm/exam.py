@@ -95,7 +95,7 @@ def phrases(phrase, n=60):
     return [str(x) for x in np.random.default_rng(5).permutation(sorted(set(q)))[:n]]
 
 
-def take(phrase, engine, limits, talk, workers, near=60):
+def take(phrase, engine, limits, talk, workers, near=90):
     a = [(text(phrase) + e, s, v) for s in range(28) for e, v in WAYS]
     P = phrases(phrase, near)
     b = [(t + '.', (i * 11 + j * 13) % 28, 1.) for i, t in enumerate(P) for j in range(2)]
