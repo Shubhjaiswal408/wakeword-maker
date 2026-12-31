@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    71.4,
+    90.2,
+    97.3
+   ],
+   "TV on": [
+    55.4,
+    79.5,
+    98.2
+   ],
+   "3 m away": [
+    30.4,
+    70.5,
+    92.9
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    1,
+    3,
+    20
+   ],
+   "which": [
+    "her telly",
+    "hi helen",
+    "hi karan"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    92.7,
+    97.3,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    80.0,
+    91.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hi telly",
+ "name": "hi telly",
+ "lang": "en",
+ "zip": "HiTelly_WakeWord.zip",
+ "limits": [
+  6.017021774644163,
+  3.684187898635864,
+  -0.9814798533807334
+ ],
+ "heard": {
+  "quiet room": [
+   71.4,
+   90.2,
+   97.3
+  ],
+  "TV on": [
+   55.4,
+   79.5,
+   98.2
+  ],
+  "3 m away": [
+   30.4,
+   70.5,
+   92.9
+  ]
+ },
+ "wrong": [
+  0,
+  0,
+  6
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1454,
+ "warnings": []
+}

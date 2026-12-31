@@ -1,0 +1,90 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    96.4,
+    99.1,
+    100.0
+   ],
+   "TV on": [
+    91.1,
+    92.9,
+    97.3
+   ],
+   "3 m away": [
+    90.2,
+    95.5,
+    100.0
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    6,
+    13,
+    27
+   ],
+   "which": [
+    "her robin",
+    "hey bob",
+    "hey brother",
+    "hey evan",
+    "hey harbor",
+    "hey ravi",
+    "hey rob",
+    "hey roy"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.7,
+    98.0,
+    99.7
+   ]
+  }
+ },
+ "phrase": "hey robin",
+ "name": "hey robin",
+ "lang": "en",
+ "zip": "HeyRobin_WakeWord.zip",
+ "limits": [
+  2.052758812924367,
+  0.31093432010493416,
+  -1.8036881089028611
+ ],
+ "heard": {
+  "quiet room": [
+   96.4,
+   99.1,
+   100.0
+  ],
+  "TV on": [
+   91.1,
+   92.9,
+   97.3
+  ],
+  "3 m away": [
+   90.2,
+   95.5,
+   100.0
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1580,
+ "warnings": []
+}

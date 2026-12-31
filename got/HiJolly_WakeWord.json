@@ -1,0 +1,90 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    79.5,
+    97.3,
+    100.0
+   ],
+   "TV on": [
+    63.4,
+    90.2,
+    97.3
+   ],
+   "3 m away": [
+    53.6,
+    85.7,
+    93.8
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    8,
+    27
+   ],
+   "which": [
+    "hi come here",
+    "hi commune",
+    "hi fiona",
+    "hi guys",
+    "hi jenny",
+    "hi joseph",
+    "hi starters",
+    "hi trevor"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    96.0,
+    99.0,
+    99.7
+   ]
+  }
+ },
+ "phrase": "hi jolly",
+ "name": "hi jolly",
+ "lang": "en",
+ "zip": "HiJolly_WakeWord.zip",
+ "limits": [
+  3.4940481281280515,
+  -0.7875178158155904,
+  -2.947259783713889
+ ],
+ "heard": {
+  "quiet room": [
+   79.5,
+   97.3,
+   100.0
+  ],
+  "TV on": [
+   63.4,
+   90.2,
+   97.3
+  ],
+  "3 m away": [
+   53.6,
+   85.7,
+   93.8
+  ]
+ },
+ "wrong": [
+  0,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1095,
+ "warnings": []
+}

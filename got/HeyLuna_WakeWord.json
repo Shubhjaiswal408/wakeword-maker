@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    91.1,
+    99.1,
+    100.0
+   ],
+   "TV on": [
+    75.9,
+    90.2,
+    95.5
+   ],
+   "3 m away": [
+    67.9,
+    94.6,
+    98.2
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    1,
+    5,
+    15
+   ],
+   "which": [
+    "hey let us go",
+    "hey luke",
+    "hey max",
+    "hey neil"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    94.0,
+    99.3,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey luna",
+ "name": "hey luna",
+ "lang": "en",
+ "zip": "HeyLuna_WakeWord.zip",
+ "limits": [
+  3.086371541057815,
+  0.5479818880576204,
+  -1.650255620434109
+ ],
+ "heard": {
+  "quiet room": [
+   91.1,
+   99.1,
+   100.0
+  ],
+  "TV on": [
+   75.9,
+   90.2,
+   95.5
+  ],
+  "3 m away": [
+   67.9,
+   94.6,
+   98.2
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1814,
+ "warnings": []
+}

@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    98.2,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    90.2,
+    97.3,
+    99.1
+   ],
+   "3 m away": [
+    93.8,
+    98.2,
+    99.1
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    3,
+    5,
+    9
+   ],
+   "which": [
+    "her wanda",
+    "hey brother",
+    "hey enact",
+    "hey rob"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    99.0,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey wanda",
+ "name": "hey wanda",
+ "lang": "en",
+ "zip": "HeyWanda_WakeWord.zip",
+ "limits": [
+  0.764075309079999,
+  -1.041798770411333,
+  -2.4465185403823853
+ ],
+ "heard": {
+  "quiet room": [
+   98.2,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   90.2,
+   97.3,
+   99.1
+  ],
+  "3 m away": [
+   93.8,
+   98.2,
+   99.1
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1517,
+ "warnings": []
+}

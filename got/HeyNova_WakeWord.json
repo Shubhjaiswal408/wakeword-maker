@@ -1,0 +1,81 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    95.5,
+    98.2,
+    100.0
+   ],
+   "TV on": [
+    85.7,
+    92.0,
+    96.4
+   ],
+   "3 m away": [
+    77.7,
+    82.1,
+    92.0
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    0,
+    5
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    96.3,
+    97.7,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hey nova",
+ "name": "hey nova",
+ "lang": "en",
+ "zip": "HeyNova_WakeWord.zip",
+ "limits": [
+  2.1451274156606814,
+  0.9934144914313947,
+  -1.1146506666773348
+ ],
+ "heard": {
+  "quiet room": [
+   95.5,
+   98.2,
+   100.0
+  ],
+  "TV on": [
+   85.7,
+   92.0,
+   96.4
+  ],
+  "3 m away": [
+   77.7,
+   82.1,
+   92.0
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1168,
+ "warnings": []
+}
