@@ -90,7 +90,7 @@ def neighbours(phrase,exam=False,gauge=False):
     import cmudict
     D=cmudict.dict(); st=lambda t:[re.sub(r'\d','',x) for y in t.split() for x in D.get(y,[['?']])[0]]; first=letters.units(w[0]); rest=' '.join(w[1:]); rng=np.random.default_rng(sum(map(ord,phrase))); common=[x for x in json.load(open(R+'/base_small/common_words.json')) if x in D and len(x)>3]
     pick=lambda L:[x for x in L if kept(x)==exam and (exam or gauged(x)==gauge)]; far=lambda x: dist(st(x),st(rest))>=1.5 if rest in D or ' ' in rest else x!=rest
-    A=pick(AFTER)+pick([common[i] for i in rng.integers(0,len(common),60 if w[0] in GREET else 180)])+pick([x for x in NAMES if w[0] in GREET])
+    A=pick(AFTER)+pick([common[i] for i in rng.integers(0,len(common),(60 if w[0] in GREET else 180)*(1 if exam or gauge else 3**(int(os.environ.get('WW_MORE','1'))-1)))])+pick([x for x in NAMES if w[0] in GREET])
     return [spoken(first)+' '+x for x in A if far(x)]+[x+' '+spoken(U[len(first):]) for x in pick(BEFORE)]*2
 SAY={'mycroft':'my croft'}                                # words that the voices read wrongly, written the way they sound
 def spellings(phrase):

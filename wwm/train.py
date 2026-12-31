@@ -21,10 +21,10 @@ def make(cl,n,seed,neg,F,ctx,bs=64,over=0.):
     for k in range(0,n,bs):                              # every second batch has cleaner rooms
         b=[scene(rng,cl[int(rng.integers(len(cl)))],ctx,neg,over) for _ in range(min(bs,n-k))]; H[k:k+len(b)]=squeeze(F.lower(aus[k//bs%2](torch.from_numpy(np.stack([q[0] for q in b])))).numpy()); E[k:k+len(b)]=[q[1] for q in b]
     return torch.from_numpy(H),torch.from_numpy(E)
-def fit(ft,Hp,Ep,Ha,negs,steps=800,seed=0,lr=1e-3,log=100,np_=40,na=28,nn_=60,nh=36,K=24,ch=32,real=(),nr=14,scan=30000,keep=900,dev='cpu'):
-    """train the per-word half; np_ wake words, na sound-alikes, nn_ other speech per step (nh of them hard ones after mining); real: places (stream, last step) where real people say sound-alikes"""
+def fit(ft,Hp,Ep,Ha,negs,steps=800,seed=0,lr=1e-3,log=100,np_=40,na=28,nn_=60,nh=36,K=24,ch=32,real=(),nr=14,scan=30000,keep=900,dev='cpu',mine=0.):
+    """train the per-word half; np_ wake words, na sound-alikes, nn_ other speech per step (nh of them hard ones after mining); real: places (stream, last step) where real people say sound-alikes; mine: this share of the sound-alikes in every step are the ones that fool it most"""
     rng=np.random.default_rng(seed); torch.manual_seed(seed); ft.to(dev).train(); opt=torch.optim.AdamW(ft.parameters(),lr=lr,weight_decay=.001)
-    sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda s:min(1,(s+1)/50)*.5*(1+np.cos(np.pi*min(1,s/steps)))); ema=copy.deepcopy(ft); ends=(torch.arange(W-K,W)+1)*FRAME; sz=np.array([len(x) for x in negs],float); hard=None; t0=time.time(); cut=lambda q,a:negs[q][a:a+W]
+    sch=torch.optim.lr_scheduler.LambdaLR(opt,lambda s:min(1,(s+1)/50)*.5*(1+np.cos(np.pi*min(1,s/steps)))); ema=copy.deepcopy(ft); ends=(torch.arange(W-K,W)+1)*FRAME; sz=np.array([len(x) for x in negs],float); hard=None; worst=None; t0=time.time(); cut=lambda q,a:negs[q][a:a+W]
     for s in range(steps):
         if s in (int(steps*.3),int(steps*.6)):            # look for sounds that still fool it, and train on those
             ema.eval(); hs=[]
@@ -33,8 +33,13 @@ def fit(ft,Hp,Ep,Ha,negs,steps=800,seed=0,lr=1e-3,log=100,np_=40,na=28,nn_=60,nh
                 for z in np.argsort(-l)[:3000]:
                     if all(abs(z-u)>12 for u in used[-80:]): used.append(z); hs.append((l[z],qi,a+z))
                     if len(used)>=500: break
+            if mine:
+                with torch.no_grad(): a=torch.cat([ema(Ha[i:i+64].float(),last=K).amax(1) for i in range(0,len(Ha),64)]).numpy()
+                worst=np.argsort(-a)[:len(a)//8]; print(f'  sound-alikes, worst {a[worst[0]]:.1f} {a[worst[-1]]:.1f}',flush=True)
             hs.sort(reverse=True); hard=[(q,z) for _,q,z in hs[:keep]]; print(f'  mined, worst {hs[0][0]:.1f} {hs[300][0]:.1f} {hs[-1][0]:.1f} {time.time()-t0:.0f}s',flush=True)
-        n2=nh if hard else 0; n3=min(nr,len(real)); ip=torch.from_numpy(rng.integers(0,len(Hp),np_)); ia=torch.from_numpy(rng.integers(0,len(Ha),na)); r=[cut(q,int(rng.integers(0,len(negs[q])-W))) for q in rng.choice(len(negs),nn_-n2-n3,p=sz/sz.sum())]
+        n2=nh if hard else 0; n3=min(nr,len(real)); ip=torch.from_numpy(rng.integers(0,len(Hp),np_)); ia=rng.integers(0,len(Ha),na)
+        if worst is not None: k=int(na*mine); ia[:k]=worst[rng.integers(0,len(worst),k)]
+        ia=torch.from_numpy(ia); r=[cut(q,int(rng.integers(0,len(negs[q])-W))) for q in rng.choice(len(negs),nn_-n2-n3,p=sz/sz.sum())]
         for _ in range(n3): q,z=real[int(rng.integers(len(real)))]; r.append(cut(q,int(np.clip(z-W+1+int(rng.integers(-2,8)),0,len(negs[q])-W))))
         for _ in range(n2): q,z=hard[int(rng.integers(len(hard)))]; r.append(cut(q,int(np.clip(z-W+1+int(rng.integers(0,8)),0,len(negs[q])-W))))
         x=torch.cat([Hp[ip],Ha[ia],torch.from_numpy(np.stack(r))]).float(); y=torch.zeros(len(x),K); v=torch.ones(len(x),K); e=Ep[ip][:,None]; t=ends[None]
