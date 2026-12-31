@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    96.4,
+    98.2,
+    100.0
+   ],
+   "TV on": [
+    92.9,
+    94.6,
+    97.3
+   ],
+   "3 m away": [
+    94.6,
+    97.3,
+    97.3
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    4,
+    6,
+    10
+   ],
+   "which": [
+    "her simba",
+    "hi sandra",
+    "hi shenandoah",
+    "hi sita"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    99.7,
+    99.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hi simba",
+ "name": "hi simba",
+ "lang": "en",
+ "zip": "HiSimba_WakeWord.zip",
+ "limits": [
+  0.2043860629601113,
+  -0.6823812424681819,
+  -2.2766746282468375
+ ],
+ "heard": {
+  "quiet room": [
+   96.4,
+   98.2,
+   100.0
+  ],
+  "TV on": [
+   92.9,
+   94.6,
+   97.3
+  ],
+  "3 m away": [
+   94.6,
+   97.3,
+   97.3
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1531,
+ "warnings": []
+}

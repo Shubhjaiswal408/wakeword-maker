@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    85.7,
+    94.6,
+    100.0
+   ],
+   "3 m away": [
+    90.2,
+    95.5,
+    99.1
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    4,
+    4,
+    9
+   ],
+   "which": [
+    "a new chintu",
+    "hello computer",
+    "hello cynthia",
+    "no chintu"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    98.3,
+    99.0,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hello chintu",
+ "name": "hello chintu",
+ "lang": "en",
+ "zip": "HelloChintu_WakeWord.zip",
+ "limits": [
+  0.5898874700324086,
+  -1.0576075911285443,
+  -3.071328043934045
+ ],
+ "heard": {
+  "quiet room": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   85.7,
+   94.6,
+   100.0
+  ],
+  "3 m away": [
+   90.2,
+   95.5,
+   99.1
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1189,
+ "warnings": []
+}
