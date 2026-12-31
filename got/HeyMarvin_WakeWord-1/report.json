@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    89.3,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    76.8,
+    97.3,
+    99.1
+   ],
+   "3 m away": [
+    68.8,
+    97.3,
+    100.0
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    4,
+    8
+   ],
+   "which": [
+    "a new marvin",
+    "her marvin",
+    "hey bob"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    98.7,
+    99.7,
+    99.7
+   ],
+   "noise, echo or other voices": [
+    95.0,
+    99.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey marvin",
+ "name": "hey marvin",
+ "lang": "en",
+ "zip": "HeyMarvin_WakeWord.zip",
+ "limits": [
+  3.4511862993258546,
+  -0.5628672540024127,
+  -2.287413001040477
+ ],
+ "heard": {
+  "quiet room": [
+   89.3,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   76.8,
+   97.3,
+   99.1
+  ],
+  "3 m away": [
+   68.8,
+   97.3,
+   100.0
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1221,
+ "warnings": []
+}

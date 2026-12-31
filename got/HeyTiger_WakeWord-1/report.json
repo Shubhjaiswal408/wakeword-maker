@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    93.8,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    78.6,
+    96.4,
+    100.0
+   ],
+   "3 m away": [
+    75.0,
+    93.8,
+    93.8
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    4,
+    7
+   ],
+   "which": [
+    "hey kate",
+    "hey patrick",
+    "hey sidekick",
+    "hey trevor"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    98.3,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    94.7,
+    99.0,
+    99.7
+   ]
+  }
+ },
+ "phrase": "hey tiger",
+ "name": "hey tiger",
+ "lang": "en",
+ "zip": "HeyTiger_WakeWord.zip",
+ "limits": [
+  3.0605732202548097,
+  -0.5451965033626038,
+  -2.194937586746164
+ ],
+ "heard": {
+  "quiet room": [
+   93.8,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   78.6,
+   96.4,
+   100.0
+  ],
+  "3 m away": [
+   75.0,
+   93.8,
+   93.8
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1219,
+ "warnings": []
+}

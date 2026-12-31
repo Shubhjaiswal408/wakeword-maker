@@ -1,0 +1,92 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    82.1,
+    99.1,
+    100.0
+   ],
+   "TV on": [
+    62.5,
+    93.8,
+    98.2
+   ],
+   "3 m away": [
+    54.5,
+    95.5,
+    98.2
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    3,
+    11,
+    30
+   ],
+   "which": [
+    "hi carol",
+    "hi claire",
+    "hi eric",
+    "hi gary",
+    "hi julie",
+    "hi karan",
+    "hi peter",
+    "hi sally"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    96.3,
+    99.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hi joy",
+ "name": "hi joy",
+ "lang": "en",
+ "zip": "HiJoy_WakeWord.zip",
+ "limits": [
+  3.8165769672393797,
+  -0.748977988923798,
+  -3.054852604846019
+ ],
+ "heard": {
+  "quiet room": [
+   82.1,
+   99.1,
+   100.0
+  ],
+  "TV on": [
+   62.5,
+   93.8,
+   98.2
+  ],
+  "3 m away": [
+   54.5,
+   95.5,
+   98.2
+  ]
+ },
+ "wrong": [
+  0,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1198,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

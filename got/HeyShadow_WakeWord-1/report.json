@@ -1,0 +1,87 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    65.2,
+    96.4,
+    99.1
+   ],
+   "TV on": [
+    50.0,
+    96.4,
+    98.2
+   ],
+   "3 m away": [
+    33.0,
+    95.5,
+    96.4
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    5,
+    9
+   ],
+   "which": [
+    "a new shadow",
+    "her shadow",
+    "hey sunil",
+    "hey trevor",
+    "my shadow"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    96.3,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    95.3,
+    99.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey shadow",
+ "name": "hey shadow",
+ "lang": "en",
+ "zip": "HeyShadow_WakeWord.zip",
+ "limits": [
+  4.739230403900146,
+  -1.6576898693710973,
+  -2.866906285244113
+ ],
+ "heard": {
+  "quiet room": [
+   65.2,
+   96.4,
+   99.1
+  ],
+  "TV on": [
+   50.0,
+   96.4,
+   98.2
+  ],
+  "3 m away": [
+   33.0,
+   95.5,
+   96.4
+  ]
+ },
+ "wrong": [
+  0,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1106,
+ "warnings": []
+}

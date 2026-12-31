@@ -1,0 +1,84 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    96.4,
+    99.1,
+    100.0
+   ],
+   "TV on": [
+    99.1,
+    99.1,
+    99.1
+   ],
+   "3 m away": [
+    93.8,
+    97.3,
+    99.1
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    1,
+    3,
+    8
+   ],
+   "which": [
+    "start lynchings",
+    "that machine"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    98.7,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "start machine",
+ "name": "start machine",
+ "lang": "en",
+ "zip": "StartMachine_WakeWord.zip",
+ "limits": [
+  0.9280451035499573,
+  -1.1336353421211243,
+  -3.157719969722166
+ ],
+ "heard": {
+  "quiet room": [
+   96.4,
+   99.1,
+   100.0
+  ],
+  "TV on": [
+   99.1,
+   99.1,
+   99.1
+  ],
+  "3 m away": [
+   93.8,
+   97.3,
+   99.1
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1653,
+ "warnings": []
+}

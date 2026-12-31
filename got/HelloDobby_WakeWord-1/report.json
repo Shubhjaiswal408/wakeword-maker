@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    76.8,
+    96.4,
+    99.1
+   ],
+   "TV on": [
+    64.3,
+    93.8,
+    97.3
+   ],
+   "3 m away": [
+    40.2,
+    92.0,
+    99.1
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    5,
+    12
+   ],
+   "which": [
+    "a new dobby",
+    "hello doctor",
+    "hello going"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    94.7,
+    99.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hello dobby",
+ "name": "hello dobby",
+ "lang": "en",
+ "zip": "HelloDobby_WakeWord.zip",
+ "limits": [
+  5.339773902893066,
+  -1.264170160293579,
+  -3.830570101736157
+ ],
+ "heard": {
+  "quiet room": [
+   76.8,
+   96.4,
+   99.1
+  ],
+  "TV on": [
+   64.3,
+   93.8,
+   97.3
+  ],
+  "3 m away": [
+   40.2,
+   92.0,
+   99.1
+  ]
+ },
+ "wrong": [
+  0,
+  4,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1197,
+ "warnings": []
+}
