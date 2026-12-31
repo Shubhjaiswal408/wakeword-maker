@@ -15,11 +15,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .quiet,.small,.sub{color:var(--soft)}.small{font-size:.95rem}.sub{max-width:44em;margin:.75rem 0 1.75rem}
 .block{max-width:80rem;margin:auto;padding:clamp(3rem,6vw,5.5rem) var(--side)}
 
-.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--yellow);padding:1.1rem max(var(--side),calc((100vw - 80rem)/2 + var(--side)))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--yellow);padding:1.1rem max(var(--side),calc((100% - 80rem)/2 + var(--side)))}
 .brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:750;font-stretch:112%;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none}.brand img{display:block}
 .top nav{display:flex;gap:clamp(1rem,2.4vw,2.1rem)}.top nav a{text-decoration:none;font-weight:550;padding:.6rem 0}.top nav a:hover{text-decoration:underline}
 
-.hero{background:var(--yellow);padding:clamp(1.25rem,3vw,3rem) max(var(--side),calc((100vw - 80rem)/2 + var(--side))) clamp(3rem,5vw,4.5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem clamp(2rem,5vw,5rem);align-items:start}
+.hero{background:var(--yellow);padding:clamp(1.25rem,3vw,3rem) max(var(--side),calc((100% - 80rem)/2 + var(--side))) clamp(3rem,5vw,4.5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem clamp(2rem,5vw,5rem);align-items:start}
 .lead{font-size:clamp(1.1rem,1.5vw,1.25rem);line-height:1.45;margin:1.1rem 0 1.9rem;max-width:32em}
 form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
 .formtop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1rem}label{font-weight:650}
@@ -82,7 +82,7 @@ summary{padding:1rem 2.5rem 1rem 0;font-weight:650;font-size:1.15rem;cursor:poin
 summary::after{content:"";position:absolute;right:.4rem;top:1.45rem;width:.55rem;height:.55rem;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}[open]>summary::after{transform:translateY(.3rem) rotate(225deg)}
 details p{margin:0 0 1.25rem;max-width:42em}details table{margin-bottom:1.25rem}
 .tested{background:var(--yellow)}.tested p{max-width:40em;margin:0 0 1.1rem}.big{font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.4;font-weight:550}
-footer{background:var(--ink);color:#e6e8e4;padding:2.5rem max(var(--side),calc((100vw - 80rem)/2 + var(--side)));display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.25rem 3rem}footer p{margin:0;max-width:30em}footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-content:flex-start}footer a{padding:.4rem 0}footer :focus-visible{outline-color:#fff}
+footer{background:var(--ink);color:#e6e8e4;padding:2.5rem max(var(--side),calc((100% - 80rem)/2 + var(--side)));display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.25rem 3rem}footer p{margin:0;max-width:30em}footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-content:flex-start}footer a{padding:.4rem 0}footer :focus-visible{outline-color:#fff}
 
 /* results.html */
 .pagehead{background:var(--yellow)}.pagehead .block{padding-block:clamp(1.5rem,3vw,3rem) clamp(2.5rem,4vw,3.5rem)}.pagehead .lead{margin-bottom:0}
