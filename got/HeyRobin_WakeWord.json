@@ -1,0 +1,92 @@
+{
+ "old": {
+  "limits": [
+   0.6029,
+   -1.0666,
+   -3.7
+  ],
+  "heard": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    92.9,
+    96.4,
+    98.2
+   ],
+   "3 m away": [
+    92.0,
+    100.0,
+    100.0
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    12,
+    17,
+    41
+   ],
+   "which": [
+    "her robin",
+    "hey bob",
+    "hey brother",
+    "hey evan",
+    "hey harbor",
+    "hey hilton",
+    "hey jenny",
+    "hey ravi",
+    "hey rob",
+    "hey roy",
+    "hey travis"
+   ]
+  },
+  "why": [
+   "Similar phrases woke it up 17 of 180 times."
+  ]
+ },
+ "new": {
+  "limits": [
+   2.0528,
+   0.3109,
+   -1.8037
+  ],
+  "heard": {
+   "quiet room": [
+    96.4,
+    99.1,
+    100.0
+   ],
+   "TV on": [
+    89.3,
+    92.9,
+    97.3
+   ],
+   "3 m away": [
+    88.4,
+    96.4,
+    100.0
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    8,
+    12,
+    26
+   ],
+   "which": [
+    "her robin",
+    "hey brother",
+    "hey evan",
+    "hey harbor",
+    "hey ravi",
+    "hey rob",
+    "hey roy"
+   ]
+  },
+  "why": []
+ }
+}

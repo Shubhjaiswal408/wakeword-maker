@@ -1,0 +1,90 @@
+{
+ "old": {
+  "limits": [
+   1.6417,
+   0.1122,
+   -2.8
+  ],
+  "heard": {
+   "quiet room": [
+    93.8,
+    95.5,
+    99.1
+   ],
+   "TV on": [
+    88.4,
+    92.9,
+    97.3
+   ],
+   "3 m away": [
+    76.8,
+    84.8,
+    95.5
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    11,
+    19,
+    41
+   ],
+   "which": [
+    "her telly",
+    "hi carol",
+    "hi claire",
+    "hi come here",
+    "hi helen",
+    "hi jake",
+    "hi jenny",
+    "hi karan",
+    "hi kate",
+    "hi kavita",
+    "hi michael",
+    "hi team",
+    "hi tom"
+   ]
+  },
+  "why": [
+   "Similar phrases woke it up 19 of 180 times."
+  ]
+ },
+ "new": {
+  "limits": [
+   6.017,
+   3.6842,
+   -0.9815
+  ],
+  "heard": {
+   "quiet room": [
+    74.1,
+    91.1,
+    98.2
+   ],
+   "TV on": [
+    54.5,
+    80.4,
+    99.1
+   ],
+   "3 m away": [
+    25.0,
+    70.5,
+    93.8
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    2,
+    3,
+    19
+   ],
+   "which": [
+    "her telly",
+    "hi helen",
+    "hi karan"
+   ]
+  },
+  "why": []
+ }
+}

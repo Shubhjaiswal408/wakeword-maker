@@ -1,0 +1,86 @@
+{
+ "old": {
+  "limits": [
+   0.9219,
+   -0.7535,
+   -2.25
+  ],
+  "heard": {
+   "quiet room": [
+    94.6,
+    98.2,
+    98.2
+   ],
+   "TV on": [
+    88.4,
+    93.8,
+    97.3
+   ],
+   "3 m away": [
+    87.5,
+    95.5,
+    97.3
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    9,
+    12,
+    25
+   ],
+   "which": [
+    "her buddy",
+    "hey baby",
+    "hey brother",
+    "hey dilution",
+    "hey evan",
+    "hey honey",
+    "hey louis",
+    "hey punished",
+    "hey ravi"
+   ]
+  },
+  "why": []
+ },
+ "new": {
+  "limits": [
+   3.2897,
+   0.0804,
+   -1.7969
+  ],
+  "heard": {
+   "quiet room": [
+    83.9,
+    97.3,
+    100.0
+   ],
+   "TV on": [
+    67.9,
+    92.0,
+    98.2
+   ],
+   "3 m away": [
+    37.5,
+    95.5,
+    97.3
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    3,
+    7,
+    14
+   ],
+   "which": [
+    "her buddy",
+    "hey baby",
+    "hey brother",
+    "hey evan",
+    "hey honey"
+   ]
+  },
+  "why": []
+ }
+}

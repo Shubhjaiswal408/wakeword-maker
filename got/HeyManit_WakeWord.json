@@ -1,0 +1,79 @@
+{
+ "old": {
+  "limits": [
+   3.8722,
+   0.801,
+   -1.0658
+  ],
+  "heard": {
+   "quiet room": [
+    78.6,
+    95.5,
+    97.3
+   ],
+   "TV on": [
+    62.5,
+    89.3,
+    93.8
+   ],
+   "3 m away": [
+    49.1,
+    87.5,
+    93.8
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    5,
+    7
+   ],
+   "which": [
+    "her manit",
+    "hey ben",
+    "hey maggie",
+    "hey mary",
+    "hey matt"
+   ]
+  },
+  "why": []
+ },
+ "new": {
+  "limits": [
+   1.9299,
+   0.8792,
+   -0.6725
+  ],
+  "heard": {
+   "quiet room": [
+    86.6,
+    89.3,
+    94.6
+   ],
+   "TV on": [
+    74.1,
+    84.8,
+    92.0
+   ],
+   "3 m away": [
+    64.3,
+    79.5,
+    88.4
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    2,
+    2,
+    3
+   ],
+   "which": [
+    "hey amit",
+    "hey matt"
+   ]
+  },
+  "why": []
+ }
+}

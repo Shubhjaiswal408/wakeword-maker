@@ -1,0 +1,89 @@
+{
+ "old": {
+  "limits": [
+   1.7809,
+   -0.4959,
+   -3.8
+  ],
+  "heard": {
+   "quiet room": [
+    90.2,
+    97.3,
+    100.0
+   ],
+   "TV on": [
+    75.0,
+    92.9,
+    97.3
+   ],
+   "3 m away": [
+    78.6,
+    90.2,
+    98.2
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    3,
+    13,
+    38
+   ],
+   "which": [
+    "hi affords",
+    "hi carol",
+    "hi claire",
+    "hi eric",
+    "hi frank",
+    "hi julie",
+    "hi karan",
+    "hi lily",
+    "hi peter",
+    "hi tweed"
+   ]
+  },
+  "why": []
+ },
+ "new": {
+  "limits": [
+   5.5888,
+   -0.2468,
+   -2.6728
+  ],
+  "heard": {
+   "quiet room": [
+    53.6,
+    95.5,
+    100.0
+   ],
+   "TV on": [
+    37.5,
+    88.4,
+    96.4
+   ],
+   "3 m away": [
+    6.2,
+    83.9,
+    94.6
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    1,
+    9,
+    30
+   ],
+   "which": [
+    "hi affords",
+    "hi carol",
+    "hi claire",
+    "hi eric",
+    "hi frank",
+    "hi julie",
+    "hi karan"
+   ]
+  },
+  "why": []
+ }
+}
