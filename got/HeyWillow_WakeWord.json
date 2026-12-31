@@ -1,0 +1,43 @@
+{
+ "old": {
+  "limits": [
+   0.9698,
+   0.1889,
+   -3.25
+  ],
+  "heard": {
+   "quiet room": [
+    96.4,
+    98.2,
+    100.0
+   ],
+   "TV on": [
+    83.0,
+    85.7,
+    93.8
+   ],
+   "3 m away": [
+    74.1,
+    83.9,
+    97.3
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    1,
+    6,
+    23
+   ],
+   "which": [
+    "her willow",
+    "hey brother",
+    "hey let us go",
+    "hey luke",
+    "hey matt",
+    "hey neil"
+   ]
+  },
+  "why": []
+ }
+}

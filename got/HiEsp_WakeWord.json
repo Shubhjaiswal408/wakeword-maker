@@ -1,0 +1,40 @@
+{
+ "old": {
+  "limits": [
+   2.561,
+   -0.7257,
+   -2.6433
+  ],
+  "heard": {
+   "quiet room": [
+    75.9,
+    97.3,
+    100.0
+   ],
+   "TV on": [
+    65.2,
+    88.4,
+    98.2
+   ],
+   "3 m away": [
+    65.2,
+    89.3,
+    97.3
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    5,
+    9
+   ],
+   "which": [
+    "hi it is me",
+    "hi reused",
+    "my ee ess pee"
+   ]
+  },
+  "why": []
+ }
+}

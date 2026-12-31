@@ -1,0 +1,47 @@
+{
+ "old": {
+  "limits": [
+   0.854,
+   -0.4515,
+   -2.0803
+  ],
+  "heard": {
+   "quiet room": [
+    93.8,
+    97.3,
+    99.1
+   ],
+   "TV on": [
+    88.4,
+    91.1,
+    94.6
+   ],
+   "3 m away": [
+    84.8,
+    93.8,
+    97.3
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    9,
+    12,
+    23
+   ],
+   "which": [
+    "her comet",
+    "hey alex",
+    "hey chris",
+    "hey come here",
+    "hey connor",
+    "hey ella",
+    "hey honey",
+    "hey punished",
+    "hey tom",
+    "hey travis"
+   ]
+  },
+  "why": []
+ }
+}

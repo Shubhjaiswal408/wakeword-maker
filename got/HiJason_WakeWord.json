@@ -1,0 +1,42 @@
+{
+ "old": {
+  "limits": [
+   3.1863,
+   -0.7043,
+   -3.25
+  ],
+  "heard": {
+   "quiet room": [
+    72.3,
+    95.5,
+    98.2
+   ],
+   "TV on": [
+    59.8,
+    83.0,
+    94.6
+   ],
+   "3 m away": [
+    54.5,
+    87.5,
+    96.4
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    2,
+    7,
+    17
+   ],
+   "which": [
+    "her jason",
+    "hi computer",
+    "hi kate",
+    "hi kids",
+    "hi tins"
+   ]
+  },
+  "why": []
+ }
+}

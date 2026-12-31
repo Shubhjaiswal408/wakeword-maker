@@ -1,0 +1,42 @@
+{
+ "old": {
+  "limits": [
+   6.0,
+   3.2,
+   2.2
+  ],
+  "heard": {
+   "quiet room": [
+    83.0,
+    97.3,
+    98.2
+   ],
+   "TV on": [
+    56.2,
+    82.1,
+    86.6
+   ],
+   "3 m away": [
+    27.7,
+    62.5,
+    73.2
+   ]
+  },
+  "similar": {
+   "phrases": 44,
+   "wrong": [
+    2,
+    4,
+    5
+   ],
+   "which": [
+    "chavez",
+    "jargon",
+    "tavis"
+   ]
+  },
+  "why": [
+   "Similar phrases woke it up 4 of 44 times."
+  ]
+ }
+}
