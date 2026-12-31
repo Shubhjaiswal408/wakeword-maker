@@ -89,5 +89,5 @@ def publish():
         if i == 4: sys.exit('could not save the library')
     say('done', f'"{os.environ["WORD"]}" is ready.\n\n' + done_text(n) + open(f'{d}/{n}.md').read() + f'\n\n[Open it on the website]({SITE}?word={quote(os.environ["WORD"])}{"&lang=" + os.environ["WLANG"] if os.environ.get("WLANG", "en") != "en" else ""})'); close(True)
 
-def failed(): say('failed', 'Something went wrong while making this word. It is not your fault, the log is in the Actions tab.')
+def failed(): say('failed', 'Something went wrong while making this word. It is not your fault. Please ask for it again.'); close(False)      # an open request would block a new one for the same word
 if __name__ == '__main__': {'check': check, 'build': build, 'publish': publish, 'failed': failed, 'index': index}[sys.argv[1]]()

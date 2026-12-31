@@ -80,7 +80,7 @@
       <table class="pins"><thead><tr><th scope="col">Microphone</th><th scope="col">ESP32-S3</th></tr></thead><tbody>
         <tr><th scope="row"><i class="w1"></i>VDD</th><td>3V3</td></tr><tr><th scope="row"><i class="w2"></i>SCK</th><td>GPIO 4</td></tr><tr><th scope="row"><i class="w3"></i>WS</th><td>GPIO 5</td></tr><tr><th scope="row"><i class="w4"></i>SD</th><td>GPIO 6</td></tr><tr><th scope="row"><i class="w5"></i>GND and L/R</th><td>GND</td></tr>
       </tbody></table>
-      <p class="quiet">Go by the names printed on your parts. Their order can differ from the drawing.</p></div>
+      <p class="quiet">Go by the names printed on your parts. Their order can differ from the drawing. On the first ESP32 use GPIO 26, 25 and 33 for SCK, WS and SD, because GPIO 6 belongs to its flash chip.</p></div>
     <div class="code"><div class="codetop"><div class="seg" id="tool" role="radiogroup" aria-label="Your tool"></div><button type="button" id="copy">Copy</button></div><pre><code id="code"></code></pre></div>
   </div>
   </div>
@@ -89,7 +89,7 @@
 <section id="help" class="block split">
   <h2>Not working?</h2>
   <div>
-  <details open><summary>The board hears nothing at all</summary><p>Open the "Listen" example and the Serial Monitor. Every two seconds it prints "loudness". If that number stays near 0 while you talk, no sound is reaching the board. Check that VDD goes to 3V3, that L/R goes to GND, and that SCK, WS and SD sit on GPIO 4, 5 and 6. Then check the solder joints.</p></details>
+  <details open><summary>The board hears nothing at all</summary><p>Open the "Listen" example and the Serial Monitor. Every two seconds it prints "loudness". If that number stays near 0 while you talk, no sound is reaching the board. Check that VDD goes to 3V3, that L/R goes to GND, and that SCK, WS and SD sit on GPIO 4, 5 and 6 (26, 25 and 33 on the first ESP32). Then check the solder joints.</p></details>
   <details><summary>Loudness jumps, but it misses my word</summary><p>Stand within a metre and say the whole word without a pause in the middle. Then switch to the Sensitive setting with <code>wake.setSensitivity(...)</code>, shown in the code above when you choose it. If it still misses you, take the 10-times test on this page: if that works, the microphone on the board is the difference.</p></details>
   <details><summary>It wakes up when nobody called it</summary><p>Use the Strict setting. If that is not enough, choose a longer or rarer word. "Hey" in front of a name helps.</p></details>
   <details><summary>The website does not hear my microphone</summary><p>Allow the microphone with the icon in the address bar, and check in your browser's settings that the right one is chosen. It works in current versions of Chrome, Edge, Firefox and Safari.</p></details>

@@ -77,7 +77,7 @@ jobs:
             out/*.wasm
             out/report.md
             out/report.json
-      - if: failure()
+      - if: failure() || cancelled()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: python3 tools/request.py failed
   save:
@@ -101,5 +101,5 @@ jobs:
         with: { name: library, path: out }
       - name: Save it and post the link
         run: python3 tools/request.py publish
-      - if: failure()
+      - if: failure() || cancelled()
         run: python3 tools/request.py failed

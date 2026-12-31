@@ -158,7 +158,9 @@ void @CLASS@::stopMic() {
 #if defined(ESP_PLATFORM) || defined(ARDUINO_ARCH_RP2040)
 bool @CLASS@::listen() {
   int32_t raw[160]; int16_t pcm[160]; bool any = false;
-  while (size_t n = static_cast<Mic *>(mic_)->read(raw, 160)) {
+  for (int k = 0; k < 16; k++) {               // at most 160 ms of sound at once, so that a slow chip still comes back to your loop()
+    const size_t n = static_cast<Mic *>(mic_)->read(raw, 160);
+    if (!n) break;
     any = true;
     for (size_t i = 0; i < n; i++) {           // remove the microphone's constant offset (kept in 1/16384), then the boost
       const int32_t x = raw[i] >> 8;

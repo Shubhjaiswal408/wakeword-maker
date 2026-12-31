@@ -56,9 +56,9 @@ function judge(raw) {
   if (l !== 'en') { const k = (roman(p).match(/[aeiouy]+/g) || []).length; return { ok: true, text: k < 3 ? 'Very short words cause mistakes. Two words together work better.' : `Good. Learning a ${TONGUES[l]} word takes a little longer than an English one.` }; }
   if (p.split(' ').some(short)) return { ok: true, text: `We will say it as "${letters(p)}", letter by letter. Should it be one word? Write it the way it sounds.` };
   const n = syllables(w), hey = p.startsWith('hey ') ? `hey ${p.slice(4)} one` : `hey ${p}`;
-  if (p.split(' ').every(x => COMMON.has(x))) return { ok: true, text: `People say "${p}" all day, so the chip may wake up by mistake. A rarer word is better.` };
-  if (n < 2) return { ok: true, text: `Very short words cause mistakes. Try "${hey}".` };
-  if (n === 2) return { ok: true, text: `Fine. "${hey}" would be safer, longer words cause fewer mistakes.` };
+  if (p.split(' ').every(x => COMMON.has(x)) && !/^(hey|hello|okay) (computer|phone)$/.test(p)) return { ok: true, text: `People say "${p}" all day, so the chip may wake up by mistake. A rarer word is better.` };
+  if (!p.includes(' ')) return { ok: true, text: `One word alone often fails our test. "${hey}" has a much better chance.` };
+  if (n < 3) return { ok: true, text: `Fine, but short. A longer name causes fewer mistakes.` };
   return { ok: true, text: 'Good pick. Long enough to be clear.' };
 }
 
@@ -74,10 +74,10 @@ function code(w) {
   shown = w || '';
   const c = w ? libName(w) : 'HeyNova_WakeWord', p = w ? plain(bare(w)) : 'hey nova', set = level === 1 ? '' : `  wake.setSensitivity(${c}::${LEVELS[level][0].toUpperCase()});\n`, how = $('how'), b = t => el('b', {}, t);
   if (tool) {
-    $('code').textContent = `#include <stdio.h>\n#include "${c}.h"\n\nstatic ${c} wake;\n\nextern "C" void app_main() {\n  wake.begin();\n${set}  // SCK, WS, SD\n  wake.startMic(4, 5, 6);\n\n  while (true) {\n    if (wake.heard()) {\n      printf("Heard ${p}!\\n");\n      // your code here\n    }\n    vTaskDelay(pdMS_TO_TICKS(10));\n  }\n}`;
+    $('code').textContent = `#include <stdio.h>\n#include "${c}.h"\n\nstatic ${c} wake;\n\nextern "C" void app_main() {\n  wake.begin();\n${set}  // SCK, WS, SD (first ESP32: 26, 25, 33)\n  wake.startMic(4, 5, 6);\n\n  while (true) {\n    if (wake.heard()) {\n      printf("Heard ${p}!\\n");\n      // your code here\n    }\n    vTaskDelay(pdMS_TO_TICKS(10));\n  }\n}`;
     how.replaceChildren('Unzip the library into the ', b('components'), ' folder of your project and add ', b(c), ' to REQUIRES in main/CMakeLists.txt. Use this code as main.cpp. A complete project is in the ZIP under ', b('extras'), '. Works with ESP-IDF 5.1 or newer.');
   } else {
-    $('code').textContent = `#include <${c}.h>\n\n${c} wake;\n\nvoid setup() {\n  Serial.begin(115200);\n  wake.begin();\n${set}  // SCK, WS, SD\n  wake.startMic(4, 5, 6);\n}\n\nvoid loop() {\n  if (wake.heard()) {\n    Serial.println("Heard ${p}!");\n    // your code here\n  }\n  delay(10);\n}`;
+    $('code').textContent = `#include <${c}.h>\n\n${c} wake;\n\nvoid setup() {\n  Serial.begin(115200);\n  wake.begin();\n${set}  // SCK, WS, SD (first ESP32: 26, 25, 33)\n  wake.startMic(4, 5, 6);\n}\n\nvoid loop() {\n  if (wake.heard()) {\n    Serial.println("Heard ${p}!");\n    // your code here\n  }\n  delay(10);\n}`;
     how.replaceChildren('In the Arduino IDE choose ', b('Sketch > Include Library > Add .ZIP Library'), '. Then open the ', b('Listen'), ' example, or use this code.');
   }
 }
@@ -130,7 +130,7 @@ function drawWork(stage, pct, note) {
     el('p', { className: 'small' }, `Started ${min < 1 ? 'just now' : min + ' min ago'}. You can close this page and come back.`),
     note && el('p', { className: 'small' }, note), el('a', { href: `https://github.com/${REPO}/issues/${job.number}`, target: '_blank', rel: 'noopener' }, 'See the request on GitHub'));
 }
-function drawStop(title, text) { mood('asleep'); show(el('h2', {}, title), el('p', {}, text), el('div', { className: 'row' }, el('a', { href: `https://github.com/${REPO}/issues/${job.number}`, target: '_blank', rel: 'noopener' }, 'See the request on GitHub'), el('button', { type: 'button', className: 'plainbtn', onclick: cancel }, 'Choose another word'))); }
+function drawStop(title, text) { mood('asleep'); show(el('h2', {}, title), ...text.split(/\n+/).map(t => el('p', {}, t.replace(/^- /, ''))), el('div', { className: 'row' }, el('a', { href: `https://github.com/${REPO}/issues/${job.number}`, target: '_blank', rel: 'noopener' }, 'See the request on GitHub'), el('button', { type: 'button', className: 'plainbtn', onclick: cancel }, 'Choose another word'))); }
 function cancel() { clearTimeout(timer); job = null; store.set(null); body.classList.remove('open-panel'); panel.hidden = true; input.value = ''; update(); input.focus(); }
 function next(s) { clearTimeout(timer); timer = setTimeout(poll, s * 1000); }
 async function poll() {
@@ -196,6 +196,7 @@ async function loadList() {
       const r = await report(n); if (r?.lang === t) ready.set(n, `${t}: ${r.phrase}`);
     }
     window.onWords?.(); await Promise.all([...ready.keys()].map(report)); listed = true;
+    for (const [n, w] of ready) { const r = reports.get(n); if (split(w)[0] === 'en' && r?.phrase && libName(r.phrase) === n) ready.set(n, plain(r.phrase)); }      // "hey x bot" cannot be read from the file name
   } catch {}
   drawList();
 }
