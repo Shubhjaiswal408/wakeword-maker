@@ -1,0 +1,14 @@
+esp32:esp32:esp32: OK Sketch uses 634045 bytes (48%) of program storage space Global variables use 25968 bytes (7%) of dynamic memory, leaving 301712 bytes for local variables
+
+esp32:esp32:esp32s2: OK Sketch uses 605418 bytes (46%) of program storage space Global variables use 20332 bytes (6%) of dynamic memory, leaving 307348 bytes for local variables
+
+esp32:esp32:esp32s3: OK Sketch uses 650033 bytes (49%) of program storage space Global variables use 25392 bytes (7%) of dynamic memory, leaving 302288 bytes for local variables
+
+esp32:esp32:esp32c3: OK Sketch uses 668871 bytes (51%) of program storage space Global variables use 17244 bytes (5%) of dynamic memory, leaving 310436 bytes for local variables
+
+esp32:esp32:esp32c5: OK Sketch uses 681670 bytes (52%) of program storage space Global variables use 20580 bytes (6%) of dynamic memory, leaving 307100 bytes for local variables
+
+esp32:esp32:esp32c6: OK Sketch uses 647580 bytes (49%) of program storage space Global variables use 17664 bytes (5%) of dynamic memory, leaving 310016 bytes for local variables
+
+esp32:esp32:esp32p4: OK Sketch uses 687110 bytes (52%) of program storage space Global variables use 24472 bytes (7%) of dynamic memory, leaving 303208 bytes for local variables
+

@@ -1,0 +1,4 @@
+STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F446RE: OK Sketch uses 329228 bytes (62%) of program storage space Global variables use 3880 bytes (2%) of dynamic memory, leaving 127192 bytes for local variables
+
+STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2: OK Sketch uses 339336 bytes (16%) of program storage space Global variables use 4076 bytes (0%) of dynamic memory, leaving 520212 bytes for local variables
+
