@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    98.2,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    82.1,
+    89.3,
+    95.5
+   ],
+   "3 m away": [
+    83.0,
+    92.0,
+    96.4
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    2,
+    8,
+    14
+   ],
+   "which": [
+    "ok google",
+    "ok laura",
+    "ok nobel",
+    "with robot"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    99.3,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "ok robot",
+ "name": "ok robot",
+ "lang": "en",
+ "zip": "OkRobot_WakeWord.zip",
+ "limits": [
+  -0.6432370841321244,
+  -2.3618978261492884,
+  -4.100027322756432
+ ],
+ "heard": {
+  "quiet room": [
+   98.2,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   82.1,
+   89.3,
+   95.5
+  ],
+  "3 m away": [
+   83.0,
+   92.0,
+   96.4
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1555,
+ "warnings": []
+}

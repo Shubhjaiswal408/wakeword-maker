@@ -1,0 +1,90 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    72.3,
+    97.3,
+    100.0
+   ],
+   "TV on": [
+    58.9,
+    88.4,
+    96.4
+   ],
+   "3 m away": [
+    37.5,
+    80.4,
+    92.9
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    3,
+    12,
+    14
+   ],
+   "which": [
+    "a new my croft",
+    "her my croft",
+    "hey max",
+    "hey michael",
+    "hey my friend",
+    "my my croft",
+    "no my croft",
+    "with my croft"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    98.7,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey mycroft",
+ "name": "hey mycroft",
+ "lang": "en",
+ "zip": "HeyMycroft_WakeWord.zip",
+ "limits": [
+  2.485873818413893,
+  -0.5521570741802861,
+  -3.3882073163749737
+ ],
+ "heard": {
+  "quiet room": [
+   72.3,
+   97.3,
+   100.0
+  ],
+  "TV on": [
+   58.9,
+   88.4,
+   96.4
+  ],
+  "3 m away": [
+   37.5,
+   80.4,
+   92.9
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1752,
+ "warnings": []
+}

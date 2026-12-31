@@ -1,0 +1,89 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    92.0,
+    99.1,
+    100.0
+   ],
+   "TV on": [
+    74.1,
+    87.5,
+    95.5
+   ],
+   "3 m away": [
+    76.8,
+    91.1,
+    99.1
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    4,
+    8,
+    16
+   ],
+   "which": [
+    "a new lumos",
+    "her lumos",
+    "hey boss",
+    "hey laura",
+    "hey matt",
+    "hey mound",
+    "hey rose"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    99.3,
+    99.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey lumos",
+ "name": "hey lumos",
+ "lang": "en",
+ "zip": "HeyLumos_WakeWord.zip",
+ "limits": [
+  2.4091585874703014,
+  0.511489599948618,
+  -2.1736379861704336
+ ],
+ "heard": {
+  "quiet room": [
+   92.0,
+   99.1,
+   100.0
+  ],
+  "TV on": [
+   74.1,
+   87.5,
+   95.5
+  ],
+  "3 m away": [
+   76.8,
+   91.1,
+   99.1
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1091,
+ "warnings": []
+}

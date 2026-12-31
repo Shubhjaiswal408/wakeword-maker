@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    82.1,
+    95.5,
+    100.0
+   ],
+   "TV on": [
+    63.4,
+    88.4,
+    94.6
+   ],
+   "3 m away": [
+    64.3,
+    92.9,
+    99.1
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    1,
+    5,
+    7
+   ],
+   "which": [
+    "a new robot",
+    "her robot",
+    "hey google",
+    "hey rob"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    96.7,
+    99.0,
+    99.3
+   ]
+  }
+ },
+ "phrase": "hey robot",
+ "name": "hey robot",
+ "lang": "en",
+ "zip": "HeyRobot_WakeWord.zip",
+ "limits": [
+  2.575241684944558,
+  -0.5172273814605433,
+  -2.354314207987045
+ ],
+ "heard": {
+  "quiet room": [
+   82.1,
+   95.5,
+   100.0
+  ],
+  "TV on": [
+   63.4,
+   88.4,
+   94.6
+  ],
+  "3 m away": [
+   64.3,
+   92.9,
+   99.1
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1532,
+ "warnings": []
+}
