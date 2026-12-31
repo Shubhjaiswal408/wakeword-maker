@@ -1,0 +1,86 @@
+{
+ "passed": false,
+ "why": [
+  "In a quiet room it heard only 77 of 100 tries. It needs 85.",
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 51 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    21.4,
+    76.8,
+    96.4
+   ],
+   "TV on": [
+    14.3,
+    57.1,
+    85.7
+   ],
+   "3 m away": [
+    0.9,
+    20.5,
+    77.7
+   ]
+  },
+  "similar": {
+   "phrases": 120,
+   "wrong": [
+    0,
+    0,
+    1
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    81.0,
+    98.3,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    55.0,
+    93.7,
+    99.7
+   ]
+  }
+ },
+ "phrase": "hey shadow",
+ "name": "hey shadow",
+ "lang": "en",
+ "zip": "HeyShadow_WakeWord.zip",
+ "limits": [
+  8.517623672485351,
+  5.386852989196777,
+  2.043937931060791
+ ],
+ "heard": {
+  "quiet room": [
+   21.4,
+   76.8,
+   96.4
+  ],
+  "TV on": [
+   14.3,
+   57.1,
+   85.7
+  ],
+  "3 m away": [
+   0.9,
+   20.5,
+   77.7
+  ]
+ },
+ "wrong": [
+  0,
+  0,
+  0
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1159,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front."
+ ]
+}

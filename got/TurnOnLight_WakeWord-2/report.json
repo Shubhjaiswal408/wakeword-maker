@@ -1,0 +1,84 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    42.9,
+    91.1,
+    100.0
+   ],
+   "TV on": [
+    66.1,
+    85.7,
+    96.4
+   ],
+   "3 m away": [
+    30.4,
+    85.7,
+    100.0
+   ]
+  },
+  "similar": {
+   "phrases": 120,
+   "wrong": [
+    0,
+    3,
+    10
+   ],
+   "which": [
+    "that on light",
+    "turn mites"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    96.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    89.0,
+    98.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "turn on light",
+ "name": "turn on light",
+ "lang": "en",
+ "zip": "TurnOnLight_WakeWord.zip",
+ "limits": [
+  5.032668361663818,
+  2.4890053367614744,
+  -1.7477297186542273
+ ],
+ "heard": {
+  "quiet room": [
+   42.9,
+   91.1,
+   100.0
+  ],
+  "TV on": [
+   66.1,
+   85.7,
+   96.4
+  ],
+  "3 m away": [
+   30.4,
+   85.7,
+   100.0
+  ]
+ },
+ "wrong": [
+  0,
+  1,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1908,
+ "warnings": []
+}

@@ -1,0 +1,87 @@
+{
+ "passed": false,
+ "why": [
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 67 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    42.0,
+    88.4,
+    99.1
+   ],
+   "TV on": [
+    36.6,
+    70.5,
+    84.8
+   ],
+   "3 m away": [
+    15.2,
+    41.1,
+    68.8
+   ]
+  },
+  "similar": {
+   "phrases": 28,
+   "wrong": [
+    0,
+    2,
+    2
+   ],
+   "which": [
+    "beecroft"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    98.3,
+    99.7,
+    99.7
+   ]
+  }
+ },
+ "phrase": "mycroft",
+ "name": "mycroft",
+ "lang": "en",
+ "zip": "Mycroft_WakeWord.zip",
+ "limits": [
+  4.435576677342397,
+  0.29220785202596744,
+  -2.241153359382224
+ ],
+ "heard": {
+  "quiet room": [
+   42.0,
+   88.4,
+   99.1
+  ],
+  "TV on": [
+   36.6,
+   70.5,
+   84.8
+  ],
+  "3 m away": [
+   15.2,
+   41.1,
+   68.8
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1160,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

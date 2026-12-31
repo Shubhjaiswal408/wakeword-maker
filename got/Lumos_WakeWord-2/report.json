@@ -1,0 +1,91 @@
+{
+ "passed": false,
+ "why": [
+  "Similar phrases woke it up 5 of 44 times."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    78.6,
+    92.9,
+    98.2
+   ],
+   "TV on": [
+    60.7,
+    81.2,
+    87.5
+   ],
+   "3 m away": [
+    63.4,
+    83.0,
+    91.1
+   ]
+  },
+  "similar": {
+   "phrases": 44,
+   "wrong": [
+    0,
+    5,
+    9
+   ],
+   "which": [
+    "amos",
+    "loss",
+    "lush",
+    "numerous",
+    "tumors"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    94.0,
+    98.7,
+    99.7
+   ]
+  }
+ },
+ "phrase": "lumos",
+ "name": "lumos",
+ "lang": "en",
+ "zip": "Lumos_WakeWord.zip",
+ "limits": [
+  4.079272985500211,
+  1.4839153886259737,
+  -0.12809585775357846
+ ],
+ "heard": {
+  "quiet room": [
+   78.6,
+   92.9,
+   98.2
+  ],
+  "TV on": [
+   60.7,
+   81.2,
+   87.5
+  ],
+  "3 m away": [
+   63.4,
+   83.0,
+   91.1
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1177,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

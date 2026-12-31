@@ -1,0 +1,83 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    97.3,
+    100.0,
+    100.0
+   ],
+   "TV on": [
+    89.3,
+    95.5,
+    96.4
+   ],
+   "3 m away": [
+    85.7,
+    93.8,
+    98.2
+   ]
+  },
+  "similar": {
+   "phrases": 118,
+   "wrong": [
+    0,
+    1,
+    6
+   ],
+   "which": [
+    "a new friday"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    99.3,
+    99.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "ok friday",
+ "name": "ok friday",
+ "lang": "en",
+ "zip": "OkFriday_WakeWord.zip",
+ "limits": [
+  1.5301004052435019,
+  -1.0257596373503475,
+  -3.1166499852770357
+ ],
+ "heard": {
+  "quiet room": [
+   97.3,
+   100.0,
+   100.0
+  ],
+  "TV on": [
+   89.3,
+   95.5,
+   96.4
+  ],
+  "3 m away": [
+   85.7,
+   93.8,
+   98.2
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1256,
+ "warnings": []
+}

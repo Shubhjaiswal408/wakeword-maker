@@ -1,0 +1,87 @@
+{
+ "passed": false,
+ "why": [
+  "In a quiet room it heard only 74 of 100 tries. It needs 85.",
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 63 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    62.5,
+    74.1,
+    91.1
+   ],
+   "TV on": [
+    47.3,
+    63.4,
+    83.0
+   ],
+   "3 m away": [
+    25.9,
+    52.7,
+    82.1
+   ]
+  },
+  "similar": {
+   "phrases": 120,
+   "wrong": [
+    0,
+    0,
+    1
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    94.7,
+    97.7,
+    99.0
+   ],
+   "noise, echo or other voices": [
+    87.3,
+    93.7,
+    98.0
+   ]
+  }
+ },
+ "phrase": "hey priya",
+ "name": "hey priya",
+ "lang": "en",
+ "zip": "HeyPriya_WakeWord.zip",
+ "limits": [
+  5.282213459014892,
+  3.6006414985656736,
+  0.8571449613571167
+ ],
+ "heard": {
+  "quiet room": [
+   62.5,
+   74.1,
+   91.1
+  ],
+  "TV on": [
+   47.3,
+   63.4,
+   83.0
+  ],
+  "3 m away": [
+   25.9,
+   52.7,
+   82.1
+  ]
+ },
+ "wrong": [
+  0,
+  0,
+  5
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1634,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front.",
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

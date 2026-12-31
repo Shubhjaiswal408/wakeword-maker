@@ -1,0 +1,88 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    92.9,
+    95.5,
+    97.3
+   ],
+   "TV on": [
+    79.5,
+    88.4,
+    95.5
+   ],
+   "3 m away": [
+    89.3,
+    95.5,
+    98.2
+   ]
+  },
+  "similar": {
+   "phrases": 104,
+   "wrong": [
+    5,
+    6,
+    9
+   ],
+   "which": [
+    "her max",
+    "hey alexa",
+    "hey masts",
+    "that max"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    99.7,
+    100.0,
+    100.0
+   ]
+  }
+ },
+ "phrase": "hey max",
+ "name": "hey max",
+ "lang": "en",
+ "zip": "HeyMax_WakeWord.zip",
+ "limits": [
+  0.49502284826303367,
+  -0.8959328830042068,
+  -2.592344641670934
+ ],
+ "heard": {
+  "quiet room": [
+   92.9,
+   95.5,
+   97.3
+  ],
+  "TV on": [
+   79.5,
+   88.4,
+   95.5
+  ],
+  "3 m away": [
+   89.3,
+   95.5,
+   98.2
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1208,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

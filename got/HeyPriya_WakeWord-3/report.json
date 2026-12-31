@@ -1,0 +1,85 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    82.1,
+    90.2,
+    95.5
+   ],
+   "TV on": [
+    67.0,
+    74.1,
+    84.8
+   ],
+   "3 m away": [
+    56.2,
+    75.0,
+    84.8
+   ]
+  },
+  "similar": {
+   "phrases": 120,
+   "wrong": [
+    0,
+    1,
+    2
+   ],
+   "which": [
+    "hey peter"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    92.3,
+    95.7,
+    98.3
+   ]
+  }
+ },
+ "phrase": "hey priya",
+ "name": "hey priya",
+ "lang": "en",
+ "zip": "HeyPriya_WakeWord.zip",
+ "limits": [
+  3.117487311401419,
+  1.393682370185852,
+  -0.31372960448265075
+ ],
+ "heard": {
+  "quiet room": [
+   82.1,
+   90.2,
+   95.5
+  ],
+  "TV on": [
+   67.0,
+   74.1,
+   84.8
+  ],
+  "3 m away": [
+   56.2,
+   75.0,
+   84.8
+  ]
+ },
+ "wrong": [
+  1,
+  3,
+  10
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1562,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

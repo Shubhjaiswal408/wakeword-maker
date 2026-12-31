@@ -1,0 +1,87 @@
+{
+ "passed": false,
+ "why": [
+  "In a quiet room it heard only 49 of 100 tries. It needs 85.",
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 41 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    8.0,
+    49.1,
+    82.1
+   ],
+   "TV on": [
+    17.9,
+    43.8,
+    74.1
+   ],
+   "3 m away": [
+    5.4,
+    29.5,
+    51.8
+   ]
+  },
+  "similar": {
+   "phrases": 28,
+   "wrong": [
+    0,
+    0,
+    1
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.3,
+    99.0,
+    99.7
+   ]
+  }
+ },
+ "phrase": "mycroft",
+ "name": "mycroft",
+ "lang": "en",
+ "zip": "Mycroft_WakeWord.zip",
+ "limits": [
+  4.7798221111679595,
+  0.1300208643260703,
+  -2.699519753441564
+ ],
+ "heard": {
+  "quiet room": [
+   8.0,
+   49.1,
+   82.1
+  ],
+  "TV on": [
+   17.9,
+   43.8,
+   74.1
+  ],
+  "3 m away": [
+   5.4,
+   29.5,
+   51.8
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1335,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front.",
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

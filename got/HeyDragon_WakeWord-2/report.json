@@ -1,0 +1,84 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    88.4,
+    92.0,
+    93.8
+   ],
+   "TV on": [
+    83.9,
+    86.6,
+    91.1
+   ],
+   "3 m away": [
+    74.1,
+    82.1,
+    86.6
+   ]
+  },
+  "similar": {
+   "phrases": 110,
+   "wrong": [
+    1,
+    2,
+    3
+   ],
+   "which": [
+    "her dragon",
+    "hey grandma"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    96.0,
+    97.3,
+    98.3
+   ]
+  }
+ },
+ "phrase": "hey dragon",
+ "name": "hey dragon",
+ "lang": "en",
+ "zip": "HeyDragon_WakeWord.zip",
+ "limits": [
+  3.874833831787109,
+  2.82193208694458,
+  1.5574920272827149
+ ],
+ "heard": {
+  "quiet room": [
+   88.4,
+   92.0,
+   93.8
+  ],
+  "TV on": [
+   83.9,
+   86.6,
+   91.1
+  ],
+  "3 m away": [
+   74.1,
+   82.1,
+   86.6
+  ]
+ },
+ "wrong": [
+  1,
+  2,
+  2
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1160,
+ "warnings": []
+}

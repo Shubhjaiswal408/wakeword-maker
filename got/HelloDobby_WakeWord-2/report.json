@@ -1,0 +1,86 @@
+{
+ "passed": false,
+ "why": [
+  "In a quiet room it heard only 69 of 100 tries. It needs 85.",
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 49 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    45.5,
+    68.8,
+    84.8
+   ],
+   "TV on": [
+    29.5,
+    52.7,
+    65.2
+   ],
+   "3 m away": [
+    9.8,
+    26.8,
+    44.6
+   ]
+  },
+  "similar": {
+   "phrases": 120,
+   "wrong": [
+    0,
+    0,
+    0
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    97.3,
+    99.3,
+    99.7
+   ],
+   "noise, echo or other voices": [
+    82.7,
+    91.7,
+    95.0
+   ]
+  }
+ },
+ "phrase": "hello dobby",
+ "name": "hello dobby",
+ "lang": "en",
+ "zip": "HelloDobby_WakeWord.zip",
+ "limits": [
+  8.136364707946777,
+  6.636382350921631,
+  5.458930740356445
+ ],
+ "heard": {
+  "quiet room": [
+   45.5,
+   68.8,
+   84.8
+  ],
+  "TV on": [
+   29.5,
+   52.7,
+   65.2
+  ],
+  "3 m away": [
+   9.8,
+   26.8,
+   44.6
+  ]
+ },
+ "wrong": [
+  0,
+  0,
+  0
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1789,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front."
+ ]
+}

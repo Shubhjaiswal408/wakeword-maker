@@ -1,0 +1,87 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    93.8,
+    98.2,
+    99.1
+   ],
+   "TV on": [
+    84.8,
+    95.5,
+    98.2
+   ],
+   "3 m away": [
+    84.8,
+    92.9,
+    96.4
+   ]
+  },
+  "similar": {
+   "phrases": 112,
+   "wrong": [
+    0,
+    6,
+    12
+   ],
+   "which": [
+    "her arjun",
+    "hey captain",
+    "hey doctor",
+    "hey how are you",
+    "hey i am here"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    98.0,
+    99.3,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    95.0,
+    99.7,
+    99.7
+   ]
+  }
+ },
+ "phrase": "hey arjun",
+ "name": "hey arjun",
+ "lang": "en",
+ "zip": "HeyArjun_WakeWord.zip",
+ "limits": [
+  2.914437413237465,
+  -0.13386536180973052,
+  -1.9882843399047851
+ ],
+ "heard": {
+  "quiet room": [
+   93.8,
+   98.2,
+   99.1
+  ],
+  "TV on": [
+   84.8,
+   95.5,
+   98.2
+  ],
+  "3 m away": [
+   84.8,
+   92.9,
+   96.4
+  ]
+ },
+ "wrong": [
+  1,
+  5,
+  17
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1791,
+ "warnings": []
+}

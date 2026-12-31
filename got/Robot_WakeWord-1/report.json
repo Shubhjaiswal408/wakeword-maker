@@ -1,0 +1,90 @@
+{
+ "passed": false,
+ "why": [
+  "In a quiet room it heard only 84 of 100 tries. It needs 85.",
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 72 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    68.8,
+    83.9,
+    88.4
+   ],
+   "TV on": [
+    47.3,
+    74.1,
+    80.4
+   ],
+   "3 m away": [
+    29.5,
+    57.1,
+    67.0
+   ]
+  },
+  "similar": {
+   "phrases": 48,
+   "wrong": [
+    0,
+    2,
+    4
+   ],
+   "which": [
+    "reuben",
+    "rupert"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.0,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    92.0,
+    97.7,
+    99.0
+   ]
+  }
+ },
+ "phrase": "robot",
+ "name": "robot",
+ "lang": "en",
+ "zip": "Robot_WakeWord.zip",
+ "limits": [
+  4.133898496666006,
+  0.6630641520405334,
+  -0.8948763310581853
+ ],
+ "heard": {
+  "quiet room": [
+   68.8,
+   83.9,
+   88.4
+  ],
+  "TV on": [
+   47.3,
+   74.1,
+   80.4
+  ],
+  "3 m away": [
+   29.5,
+   57.1,
+   67.0
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1086,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front.",
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}
