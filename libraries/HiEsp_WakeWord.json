@@ -5,31 +5,31 @@
   "clips": 112,
   "heard": {
    "quiet room": [
-    74.1,
+    75.9,
     97.3,
     100.0
    ],
    "TV on": [
-    67.0,
-    87.5,
-    96.4
+    65.2,
+    88.4,
+    98.2
    ],
    "3 m away": [
-    63.4,
+    65.2,
     89.3,
-    96.4
+    97.3
    ]
   },
   "similar": {
-   "phrases": 120,
+   "phrases": 180,
    "wrong": [
     0,
-    3,
-    6
+    5,
+    9
    ],
    "which": [
-    "her ee ess pee",
-    "hi is anyone there",
+    "hi it is me",
+    "hi reused",
     "my ee ess pee"
    ]
   },
@@ -645,19 +645,19 @@
  ],
  "heard": {
   "quiet room": [
-   74.1,
+   75.9,
    97.3,
    100.0
   ],
   "TV on": [
-   67.0,
-   87.5,
-   96.4
+   65.2,
+   88.4,
+   98.2
   ],
   "3 m away": [
-   63.4,
+   65.2,
    89.3,
-   96.4
+   97.3
   ]
  },
  "wrong": [
@@ -671,5 +671,13 @@
  "seconds": 1482,
  "warnings": [
   "Short words cause more mistakes. Three or more syllables work best."
- ]
+ ],
+ "similar": {
+  "phrases": 180,
+  "wrong": [
+   0,
+   5,
+   9
+  ]
+ }
 }

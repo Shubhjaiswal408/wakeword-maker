@@ -1,54 +1,99 @@
 {
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    79.5,
+    99.1,
+    99.1
+   ],
+   "TV on": [
+    62.5,
+    89.3,
+    95.5
+   ],
+   "3 m away": [
+    57.1,
+    83.9,
+    94.6
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    0,
+    9,
+    21
+   ],
+   "which": [
+    "hi come here",
+    "hi commune",
+    "hi connor",
+    "hi fiona",
+    "hi google",
+    "hi jenny",
+    "hi joseph",
+    "hi starters",
+    "hi trevor"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    96.0,
+    99.0,
+    99.7
+   ]
+  }
+ },
  "phrase": "hi jolly",
  "name": "hi jolly",
  "lang": "en",
  "zip": "HiJolly_WakeWord.zip",
  "limits": [
-  0.6088514626117103,
-  -0.5869334637918655,
-  -3.500000000000016
+  3.4940481281280515,
+  -0.7875178158155904,
+  -2.947259783713889
  ],
  "heard": {
   "quiet room": [
-   87.5,
-   91.1,
-   97.3
+   79.5,
+   99.1,
+   99.1
   ],
   "TV on": [
-   67.0,
-   76.8,
-   92.0
+   62.5,
+   89.3,
+   95.5
   ],
   "3 m away": [
-   75.0,
-   82.1,
-   95.5
+   57.1,
+   83.9,
+   94.6
   ]
  },
  "wrong": [
   0,
-  1,
-  12
+  6,
+  22
  ],
- "hours": 12.924111111111111,
+ "hours": 22.747666666666667,
  "local": null,
  "bytes": 286400,
- "seconds": 1355,
+ "seconds": 1095,
  "warnings": [],
- "trained_like": {
-  "quiet room": [
-   100.0,
-   100.0,
-   100.0
-  ],
-  "noise, echo or other voices": [
-   97.0,
-   98.7,
-   100.0
-  ]
- },
  "similar": {
-  "wrong": 8,
-  "phrases": 110
+  "phrases": 180,
+  "wrong": [
+   0,
+   9,
+   21
+  ]
  }
 }

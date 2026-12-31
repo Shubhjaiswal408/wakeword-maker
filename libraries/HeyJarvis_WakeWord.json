@@ -5,30 +5,31 @@
   "clips": 112,
   "heard": {
    "quiet room": [
-    85.7,
-    93.8,
-    94.6
-   ],
-   "TV on": [
-    61.6,
-    80.4,
-    84.8
-   ],
-   "3 m away": [
-    84.8,
+    83.9,
     94.6,
     96.4
+   ],
+   "TV on": [
+    67.0,
+    78.6,
+    83.0
+   ],
+   "3 m away": [
+    86.6,
+    93.8,
+    95.5
    ]
   },
   "similar": {
-   "phrases": 114,
+   "phrases": 180,
    "wrong": [
     2,
-    2,
-    4
+    4,
+    7
    ],
    "which": [
-    "her jarvis"
+    "her jarvis",
+    "hey travis"
    ]
   },
   "trained_like": {
@@ -55,19 +56,19 @@
  ],
  "heard": {
   "quiet room": [
-   85.7,
-   93.8,
-   94.6
-  ],
-  "TV on": [
-   61.6,
-   80.4,
-   84.8
-  ],
-  "3 m away": [
-   84.8,
+   83.9,
    94.6,
    96.4
+  ],
+  "TV on": [
+   67.0,
+   78.6,
+   83.0
+  ],
+  "3 m away": [
+   86.6,
+   93.8,
+   95.5
   ]
  },
  "wrong": [
@@ -79,5 +80,13 @@
  "local": null,
  "bytes": 286400,
  "seconds": 1223,
- "warnings": []
+ "warnings": [],
+ "similar": {
+  "phrases": 180,
+  "wrong": [
+   2,
+   4,
+   7
+  ]
+ }
 }

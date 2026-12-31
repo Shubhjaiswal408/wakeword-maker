@@ -1,54 +1,97 @@
 {
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    96.4,
+    99.1,
+    100.0
+   ],
+   "TV on": [
+    89.3,
+    92.9,
+    97.3
+   ],
+   "3 m away": [
+    88.4,
+    96.4,
+    100.0
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    8,
+    12,
+    26
+   ],
+   "which": [
+    "her robin",
+    "hey brother",
+    "hey evan",
+    "hey harbor",
+    "hey ravi",
+    "hey rob",
+    "hey roy"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.7,
+    99.7,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.7,
+    98.0,
+    99.7
+   ]
+  }
+ },
  "phrase": "hey robin",
  "name": "hey robin",
  "lang": "en",
  "zip": "HeyRobin_WakeWord.zip",
  "limits": [
-  0.602945476775858,
-  -1.0665959715606732,
-  -3.7000000000000153
+  2.052758812924367,
+  0.31093432010493416,
+  -1.8036881089028611
  ],
  "heard": {
   "quiet room": [
-   100.0,
-   100.0,
+   96.4,
+   99.1,
    100.0
   ],
   "TV on": [
+   89.3,
    92.9,
-   97.3,
-   99.1
+   97.3
   ],
   "3 m away": [
-   92.0,
-   100.0,
+   88.4,
+   96.4,
    100.0
   ]
  },
  "wrong": [
-  0,
-  2,
-  12
+  1,
+  6,
+  22
  ],
- "hours": 12.924111111111111,
+ "hours": 22.747666666666667,
  "local": null,
  "bytes": 286400,
- "seconds": 1360,
+ "seconds": 1580,
  "warnings": [],
- "trained_like": {
-  "quiet room": [
-   99.7,
-   100.0,
-   100.0
-  ],
-  "noise, echo or other voices": [
-   97.3,
-   99.7,
-   100.0
-  ]
- },
  "similar": {
-  "wrong": 5,
-  "phrases": 108
+  "phrases": 180,
+  "wrong": [
+   8,
+   12,
+   26
+  ]
  }
 }

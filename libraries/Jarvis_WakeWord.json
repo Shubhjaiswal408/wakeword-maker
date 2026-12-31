@@ -41,7 +41,12 @@
  "seconds": 0,
  "warnings": [],
  "similar": {
-  "wrong": 3,
-  "phrases": 44
- }
+  "phrases": 44,
+  "wrong": [
+   2,
+   4,
+   5
+  ]
+ },
+ "exam": null
 }

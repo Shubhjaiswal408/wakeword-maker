@@ -5,33 +5,33 @@
   "clips": 112,
   "heard": {
    "quiet room": [
-    87.5,
-    97.3,
+    84.8,
+    96.4,
     100.0
    ],
    "TV on": [
-    67.9,
-    86.6,
+    67.0,
+    87.5,
     93.8
    ],
    "3 m away": [
-    71.4,
-    93.8,
+    69.6,
+    91.1,
     96.4
    ]
   },
   "similar": {
-   "phrases": 114,
+   "phrases": 180,
    "wrong": [
-    1,
+    0,
     4,
     8
    ],
    "which": [
     "her kora",
-    "hey cline",
-    "hey crosstown",
-    "that kora"
+    "hey bob",
+    "hey chris",
+    "hey claire"
    ]
   },
   "trained_like": {
@@ -58,18 +58,18 @@
  ],
  "heard": {
   "quiet room": [
-   87.5,
-   97.3,
+   84.8,
+   96.4,
    100.0
   ],
   "TV on": [
-   67.9,
-   86.6,
+   67.0,
+   87.5,
    93.8
   ],
   "3 m away": [
-   71.4,
-   93.8,
+   69.6,
+   91.1,
    96.4
   ]
  },
@@ -82,5 +82,13 @@
  "local": null,
  "bytes": 286400,
  "seconds": 1461,
- "warnings": []
+ "warnings": [],
+ "similar": {
+  "phrases": 180,
+  "wrong": [
+   0,
+   4,
+   8
+  ]
+ }
 }

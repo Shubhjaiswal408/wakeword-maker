@@ -112,8 +112,8 @@ def verdict(x):
     h = [v[1] for v in x['heard'].values()]
     s = x['similar']; wrong = s['wrong'][1] / max(1, s['phrases'])
     out = []
-    if h[0] < 85: out.append(f'In a quiet room it heard only {h[0]:.0f} of 100 tries. It needs 85.')
-    if sum(h) / 3 < 75: out.append(f'Over the three rooms (quiet, TV on, 3 m away) it heard only {sum(h) / 3:.0f} of 100 tries. It needs 75.')
+    if h[0] < 85: out.append(f'In a quiet room it heard only {h[0]:.1f} of 100 tries. It needs 85.')
+    if sum(h) / 3 < 75: out.append(f'Over the three rooms (quiet, TV on, 3 m away) it heard only {sum(h) / 3:.1f} of 100 tries. It needs 75.')
     if wrong > .08: out.append(f'Similar phrases woke it up {s["wrong"][1]} of {s["phrases"]} times.')
     return out
 
