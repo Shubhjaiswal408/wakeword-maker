@@ -12,6 +12,10 @@ const LEVELS = [['Strict', 'Fewest mistakes. You may have to say it twice.'], ['
 let level = 1, wanted = '', shown = '', lastReady = null; const reports = new Map(), web = new Set();
 let ready = new Map(), listed = false, job = store.get(), timer = 0, lastPoll = 0;
 
+/* Places where a visitor counter could listen. Nothing listens today and nothing is sent; the privacy page must change before that does. */
+const track = name => dispatchEvent(new CustomEvent('waketlist', { detail: name }));
+addEventListener('click', e => { if (e.target.closest?.('a[href$=".zip"]')) track('download'); });
+
 /* ---------- words ---------- */
 const tidy = s => s.trim().replace(/\s+/g, ' ');
 const plain = s => tidy(s).replace(/['’]/g, '').toLowerCase().normalize('NFC');
@@ -163,7 +167,7 @@ async function send(w) {                          // no account needed: the help
   if (full(input.value) !== w && !r.number) return;
   if (r.ready) { ready.set(libName(w), w); drawList(); return showReady(libName(w), w); }
   if (!r.number) { hint.textContent = r.error || 'That did not work. Please try again.'; return; }
-  job = { word: w, number: r.number, sent: Date.parse(r.created) }; put(w); store.set(job); drawWork('start', 0); next(20);
+  job = { word: w, number: r.number, sent: Date.parse(r.created) }; track('make'); put(w); store.set(job); drawWork('start', 0); next(20);
 }
 
 /* ---------- list ---------- */

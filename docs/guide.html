@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--head-->
+<title>Guide: install a wake word on an ESP32 | Waketlist</title>
+<meta name="description" content="How to wire an INMP441 microphone, add the library in the Arduino IDE or ESP-IDF, use it in your code, and fix common problems.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Waketlist">
+<meta property="og:title" content="Guide: install a wake word on an ESP32 | Waketlist">
+<meta property="og:description" content="How to wire an INMP441 microphone, add the library in the Arduino IDE or ESP-IDF, use it in your code, and fix common problems.">
+<meta property="og:url" content="https://shubhjaiswal408.github.io/wakeword-maker/guide.html">
+<meta property="og:image" content="https://shubhjaiswal408.github.io/wakeword-maker/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Waketlist. Make a wake word for your ESP32.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shubhjaiswal408.github.io/wakeword-maker/guide.html">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js?v=bab8c166"></script>
+<link rel="stylesheet" href="style.css?v=a14f0eb2">
+<!--/head-->
+</head>
+<body>
+<!--top-->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Waketlist, home"><svg class="wordmark" viewBox="69.3 11.35 187.45 34.15" aria-hidden="true"><path d="M76.85 45 69.33 18.89H76.36L80.3 33.61Q80.45 34.07 80.59 34.77Q80.74 35.47 80.89 36.19Q81.04 36.91 81.13 37.46H81.34Q81.42 37.03 81.51 36.51Q81.61 35.98 81.72 35.44Q81.82 34.9 81.92 34.42Q82.03 33.94 82.1 33.61L85.79 18.89H93.93L97.65 33.61Q97.77 34.05 97.92 34.74Q98.06 35.43 98.21 36.16Q98.35 36.89 98.44 37.46H98.65Q98.74 37.04 98.85 36.53Q98.97 36.01 99.08 35.48Q99.2 34.96 99.31 34.47Q99.43 33.99 99.53 33.61L103.45 18.89H109.87L102.33 45H94.6L90.5 29.3Q90.37 28.75 90.21 28.07Q90.05 27.38 89.93 26.72Q89.81 26.05 89.73 25.57H89.54Q89.46 26.09 89.32 26.79Q89.18 27.5 89.04 28.16Q88.9 28.82 88.77 29.3L84.73 45ZM118.35 45.46Q116.89 45.46 115.52 45.2Q114.16 44.94 113.07 44.31Q111.99 43.67 111.36 42.55Q110.74 41.42 110.74 39.68Q110.74 37.42 111.84 36.05Q112.95 34.67 114.99 33.97Q117.03 33.27 119.84 33.03Q122.64 32.78 126.04 32.78V31.74Q126.04 30.72 125.59 30.06Q125.14 29.39 124.22 29.07Q123.3 28.74 121.8 28.74Q120.57 28.74 119.61 28.97Q118.66 29.2 118.12 29.64Q117.59 30.07 117.59 30.71V31.08H111.53Q111.5 30.92 111.49 30.77Q111.48 30.62 111.48 30.42Q111.48 28.65 112.71 27.32Q113.94 25.98 116.28 25.25Q118.63 24.52 122 24.52Q125.21 24.52 127.47 25.19Q129.74 25.87 130.94 27.31Q132.14 28.75 132.14 31.08V39.6Q132.14 40.27 132.48 40.65Q132.81 41.03 133.42 41.03H135.04V44.78Q134.59 44.97 133.61 45.21Q132.63 45.44 131.38 45.44Q129.89 45.44 128.9 45.09Q127.91 44.73 127.36 44.1Q126.81 43.47 126.58 42.65H126.31Q125.42 43.49 124.24 44.13Q123.06 44.78 121.59 45.12Q120.13 45.46 118.35 45.46ZM120.26 41.22Q121.24 41.22 122.25 40.96Q123.26 40.71 124.12 40.22Q124.98 39.74 125.51 39.02Q126.04 38.3 126.04 37.38V36.22Q123.05 36.22 121 36.51Q118.95 36.81 117.9 37.46Q116.86 38.12 116.86 39.21Q116.86 39.96 117.32 40.4Q117.78 40.84 118.56 41.03Q119.34 41.22 120.26 41.22ZM136.75 45V17.48H142.85V33.29L151.03 24.97H158.36L150.67 32.9L158.65 45H151.56L146.33 36.76L142.85 39.63V45ZM171.54 45.46Q167.86 45.46 165.23 44.34Q162.6 43.22 161.19 40.9Q159.79 38.58 159.79 34.99Q159.79 31.44 161.17 29.12Q162.56 26.8 165.15 25.66Q167.74 24.52 171.33 24.52Q174.95 24.52 177.46 25.63Q179.98 26.75 181.28 29.01Q182.58 31.28 182.58 34.76V36.26H166.08Q166.15 37.94 166.77 39.06Q167.39 40.17 168.6 40.7Q169.81 41.24 171.58 41.24Q172.53 41.24 173.38 41.02Q174.24 40.8 174.91 40.38Q175.58 39.97 175.98 39.35Q176.38 38.74 176.41 37.94H182.53Q182.53 39.71 181.75 41.11Q180.97 42.51 179.52 43.47Q178.06 44.44 176.04 44.95Q174.02 45.46 171.54 45.46ZM166.11 32.76H176.2Q176.2 31.75 175.85 31Q175.51 30.25 174.88 29.75Q174.25 29.24 173.38 29Q172.52 28.75 171.48 28.75Q169.87 28.75 168.73 29.21Q167.58 29.67 166.94 30.57Q166.3 31.46 166.11 32.76ZM193.71 45.46Q191.54 45.46 190.12 44.85Q188.7 44.23 188.01 42.95Q187.31 41.67 187.31 39.67V29.4H184.11V24.97H187.52L188.73 19.12H193.41V24.97H198.03V29.4H193.41V38.56Q193.41 39.76 193.91 40.4Q194.4 41.03 195.82 41.03H198.03V44.8Q197.54 44.98 196.75 45.13Q195.97 45.28 195.15 45.37Q194.34 45.46 193.71 45.46ZM200.97 45V17.49H207.07V45ZM211.15 45V24.97H217.26V45ZM230.78 45.46Q228.65 45.46 226.76 45.06Q224.86 44.66 223.41 43.89Q221.96 43.11 221.13 41.95Q220.29 40.78 220.29 39.22Q220.29 39.06 220.31 38.92Q220.32 38.77 220.34 38.64H226.4Q226.38 38.73 226.38 38.83Q226.37 38.93 226.37 39Q226.4 39.87 227.03 40.41Q227.65 40.95 228.67 41.19Q229.69 41.43 230.86 41.43Q231.86 41.43 232.89 41.28Q233.92 41.14 234.62 40.73Q235.31 40.32 235.31 39.51Q235.31 38.64 234.44 38.23Q233.57 37.81 232.1 37.56Q230.63 37.3 228.8 36.98Q227.29 36.71 225.87 36.31Q224.45 35.9 223.32 35.24Q222.19 34.57 221.53 33.51Q220.86 32.44 220.86 30.86Q220.86 29.14 221.64 27.94Q222.42 26.74 223.8 25.98Q225.18 25.23 227.04 24.87Q228.9 24.52 231.07 24.52Q233.03 24.52 234.77 24.87Q236.51 25.22 237.86 25.92Q239.22 26.63 239.99 27.7Q240.77 28.76 240.77 30.18Q240.77 30.35 240.77 30.54Q240.76 30.73 240.73 30.82H234.72V30.57Q234.72 29.89 234.2 29.45Q233.69 29 232.84 28.77Q231.99 28.54 230.94 28.54Q230.4 28.54 229.71 28.61Q229.01 28.68 228.37 28.86Q227.73 29.04 227.32 29.36Q226.9 29.67 226.9 30.2Q226.9 30.88 227.62 31.24Q228.35 31.6 229.54 31.82Q230.74 32.03 232.14 32.29Q233.76 32.57 235.4 32.91Q237.04 33.25 238.38 33.88Q239.73 34.51 240.55 35.66Q241.37 36.81 241.37 38.72Q241.37 40.62 240.58 41.92Q239.79 43.22 238.36 44Q236.94 44.77 235 45.11Q233.07 45.46 230.78 45.46ZM252.38 45.46Q250.22 45.46 248.79 44.85Q247.37 44.23 246.68 42.95Q245.98 41.67 245.98 39.67V29.4H242.79V24.97H246.19L247.4 19.12H252.09V24.97H256.71V29.4H252.09V38.56Q252.09 39.76 252.58 40.4Q253.08 41.03 254.49 41.03H256.71V44.8Q256.21 44.98 255.42 45.13Q254.64 45.28 253.82 45.37Q253.01 45.46 252.38 45.46Z"/><path class="spot" d="M211.15 11.38h6.11v6.11h-6.11z"/></svg></a>
+  <nav id="nav" aria-label="Main"><a href="./#ready">Ready words</a><a href="guide.html" aria-current="page">Guide</a><a href="results.html">Test results</a><a href="contact.html">Contact</a></nav>
+  <button type="button" id="dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<!--/top-->
+
+<main id="main">
+<div class="pagehead"><div class="block"><h1>Guide</h1><p class="lead">From the ZIP file to a board that hears its name.</p></div></div>
+<div class="read">
+<nav class="toc" aria-label="On this page"><ul><li><a href="#wiring">Wiring</a></li><li><a href="#arduino">Arduino IDE</a></li><li><a href="#idf">ESP-IDF</a></li><li><a href="#code">Your own code</a></li><li><a href="#boards">Boards</a></li><li><a href="#problems">Problems</a></li></ul></nav>
+<div class="text">
+<section id="wiring"><h2>Wiring</h2>
+<p>You need an ESP32 board and an INMP441 microphone. Solder the pins, because loose ones are the usual reason for silence. L/R must go to GND.</p>
+<svg class="wires" viewBox="0 0 360 264" role="img" aria-label="Wiring: 3V3 to VDD, GPIO 4 to SCK, GPIO 5 to WS, GPIO 6 to SD, GND to GND and to L/R."><g class="box"><rect x="12" y="10" width="124" height="244" rx="5"/><rect x="224" y="10" width="124" height="244" rx="5"/></g><g class="line"><path d="M136 64H224"/><circle cx="136" cy="64" r="3.5"/><circle cx="224" cy="64" r="3.5"/><path d="M136 97H224"/><circle cx="136" cy="97" r="3.5"/><circle cx="224" cy="97" r="3.5"/><path d="M136 130H224"/><circle cx="136" cy="130" r="3.5"/><circle cx="224" cy="130" r="3.5"/><path d="M136 163H224"/><circle cx="136" cy="163" r="3.5"/><circle cx="224" cy="163" r="3.5"/><path d="M136 196H224"/><circle cx="136" cy="196" r="3.5"/><circle cx="224" cy="196" r="3.5"/><path d="M224 229H180V196"/><circle cx="224" cy="229" r="3.5"/></g><g class="name"><text x="24" y="34" font-weight="600">ESP32-S3</text><text x="236" y="34" font-weight="600">INMP441</text><text x="124" y="69" text-anchor="end">3V3</text><text x="236" y="69">VDD</text><text x="124" y="102" text-anchor="end">GPIO 4</text><text x="236" y="102">SCK</text><text x="124" y="135" text-anchor="end">GPIO 5</text><text x="236" y="135">WS</text><text x="124" y="168" text-anchor="end">GPIO 6</text><text x="236" y="168">SD</text><text x="124" y="201" text-anchor="end">GND</text><text x="236" y="201">GND</text><text x="236" y="234">L/R</text></g></svg>
+<table class="pins"><thead><tr><th scope="col">Microphone</th><th scope="col">ESP32-S3</th><th scope="col">First ESP32</th></tr></thead><tbody><tr><th scope="row">VDD</th><td>3V3</td><td>3V3</td></tr><tr><th scope="row">SCK</th><td>GPIO 4</td><td>GPIO 26</td></tr><tr><th scope="row">WS</th><td>GPIO 5</td><td>GPIO 25</td></tr><tr><th scope="row">SD</th><td>GPIO 6</td><td>GPIO 33</td></tr><tr><th scope="row">GND and L/R</th><td>GND</td><td>GND</td></tr></tbody></table>
+<p class="quiet">Go by the names printed on your parts. The first ESP32 needs other pins because GPIO 6 belongs to its flash chip. You can use other free pins if you change them in the code too.</p></section>
+
+<section id="arduino"><h2>Arduino IDE</h2>
+<ol><li>In Tools > Board > Boards Manager, install <b>esp32 by Espressif</b>, version 3.0 or newer.</li><li>Choose Sketch > Include Library > Add .ZIP Library and pick the downloaded ZIP. Do not unpack it.</li><li>Open File > Examples > your word > <b>Listen</b>.</li><li>Choose your board under Tools > Board and upload.</li><li>Open the Serial Monitor at 115200 baud and say your word.</li></ol></section>
+
+<section id="idf"><h2>ESP-IDF</h2>
+<p>The same ZIP works in ESP-IDF 5.1 or newer.</p>
+<ol><li>Unzip it into the <code>components</code> folder of your project.</li><li>Add its name, for example <code>HeyNova_WakeWord</code>, to REQUIRES in <code>main/CMakeLists.txt</code>.</li><li>Your main file must be C++, so rename <code>main.c</code> to <code>main.cpp</code> if needed.</li><li>In menuconfig, set the processor to its highest speed.</li></ol>
+<p>Or start from the finished project inside the ZIP:</p>
+<div class="code"><pre tabindex="0"><code>cd HeyNova_WakeWord/extras/esp-idf-example
+idf.py set-target esp32s3
+idf.py flash monitor</code></pre></div></section>
+
+<section id="code"><h2>Your own code</h2>
+<p>This sketch turns on a light for one second each time it hears the word.</p>
+<div class="code"><pre tabindex="0"><code>#include &lt;HeyNova_WakeWord.h>
+
+HeyNova_WakeWord wake;
+const int LIGHT = 2;  // your pin
+
+void setup() {
+  pinMode(LIGHT, OUTPUT);
+  wake.begin();
+  wake.setSensitivity(
+    HeyNova_WakeWord::NORMAL);
+  wake.startMic(4, 5, 6); // SCK,WS,SD
+}
+
+void loop() {
+  if (wake.heard()) {
+    digitalWrite(LIGHT, HIGH);
+    delay(1000);
+    digitalWrite(LIGHT, LOW);
+  }
+  delay(10);
+}</code></pre></div>
+<h3>Everything the library can do</h3>
+<div class="scroll"><table class="api"><thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><code>begin()</code></th><td>Starts the engine. Call it once. It answers false if there is not enough memory.</td></tr><tr><th scope="row"><code>startMic(SCK, WS, SD)</code></th><td>Listens to an I2S microphone such as the INMP441. Not available on STM32.</td></tr><tr><th scope="row"><code>stopMic()</code></th><td>Stops the microphone.</td></tr><tr><th scope="row"><code>heard()</code></th><td>Answers true once, each time the word was heard.</td></tr><tr><th scope="row"><code>setSensitivity(...)</code></th><td>STRICT, NORMAL or SENSITIVE. NORMAL is the start value.</td></tr><tr><th scope="row"><code>setGain(16)</code></th><td>Makes a quiet microphone louder. The start value is 8.</td></tr><tr><th scope="row"><code>level()</code></th><td>Loudness now, from 0 to 32767. Good for checking the wiring.</td></tr><tr><th scope="row"><code>score(), threshold()</code></th><td>How sure the engine is, and the line it has to cross.</td></tr><tr><th scope="row"><code>stepMicros()</code></th><td>Time the chip needs for each 80 ms of sound. It must stay below 80000.</td></tr><tr><th scope="row"><code>feed(samples, count)</code></th><td>Instead of startMic(): hand over your own sound, 16 kHz, mono, 16 bit.</td></tr></tbody></table></div>
+<p>For a microphone that startMic() cannot use, open the <b>OwnAudio</b> example. It shows how to hand over your own sound.</p></section>
+
+<section id="boards"><h2>Boards</h2>
+<p>We have run it on a real ESP32-S3 so far. For the others we only know that the library compiles.</p>
+<table><thead><tr><th scope="col">Board</th><th scope="col">Checked how</th><th scope="col">Microphone</th></tr></thead><tbody>
+      <tr><td>ESP32-S3</td><td>Real board, with our first engine</td><td>Built in</td></tr>
+      <tr><td>ESP32, S2, C3, C5, C6, P4</td><td>Compiles, not yet run on a real board</td><td>Built in</td></tr>
+      <tr><td>Raspberry Pi Pico 2</td><td>Compiles, not yet run on a real board</td><td>Built in</td></tr>
+      <tr><td>Raspberry Pi Pico</td><td>Compiles, probably too slow</td><td>Built in</td></tr>
+      <tr><td>STM32 F4 and H7</td><td>Compiles, not yet run on a real board</td><td>Your own code hands the sound over</td></tr>
+    </tbody></table>
+<p>It needs about 305 KB of flash and 50 KB of memory. PSRAM is not needed.</p></section>
+
+<section id="problems"><h2>Problems</h2>
+<details open><summary>The board hears nothing at all</summary><p>Open the "Listen" example and the Serial Monitor. Every two seconds it prints "loudness". If that number stays near 0 while you talk, no sound is reaching the board. Check that VDD goes to 3V3, that L/R goes to GND, and that SCK, WS and SD sit on GPIO 4, 5 and 6 (26, 25 and 33 on the first ESP32). Then check the solder joints.</p></details>
+  <details><summary>Loudness jumps, but it misses my word</summary><p>Stand within a metre and say the whole word without a pause in the middle. Then switch to the Sensitive setting with <code>wake.setSensitivity(...)</code>, as shown above. If it still misses you, take the <a href="./#try">10-times test</a> on the website: if that works, the microphone on the board is the difference.</p></details>
+  <details><summary>It wakes up when nobody called it</summary><p>Use the Strict setting. If that is not enough, choose a longer or rarer word. "Hey" in front of a name helps.</p></details>
+  <details><summary>The website does not hear my microphone</summary><p>Allow the microphone with the icon in the address bar, and check in your browser's settings that the right one is chosen. It works in current versions of Chrome, Edge, Firefox and Safari.</p></details>
+  <details><summary>The sketch does not compile</summary><p>In the Arduino IDE, choose your ESP32 board under Tools > Board, and add the ZIP with Sketch > Include Library > Add .ZIP Library without unpacking it. In ESP-IDF, use version 5.1 or newer. Still stuck? <a href="contact.html">Tell us the error message</a>.</p></details>
+  <details><summary>It says "Microphone did not start"</summary><p>Check that nothing else in your sketch uses the same pins or the same I2S port. Libraries downloaded before 1 January 2027 could also fail when PSRAM is turned on: download the library again, or set Tools > PSRAM to Disabled.</p></details>
+  <details><summary>The sketch is too big</summary><p>In the Arduino IDE, choose Tools > Partition Scheme > Huge APP. The model itself takes about 290 KB.</p></details></section>
+</div>
+</div>
+</main>
+
+<!--foot-->
+<footer>
+  <p><b>Waketlist</b> is an early, independent project by Shubh Jaiswal, not affiliated with Espressif. Built on LiveKit WakeWord.</p>
+  <nav aria-label="More"><a href="guide.html">Guide</a><a href="results.html">Test results</a><a href="contact.html">Contact</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdnXNWKQdScZnSy_R2mYFOt2a5v3dgMzQVxz3-cjQXXjF7orA/viewform" target="_blank" rel="noopener">Give feedback</a><a href="https://github.com/Shubhjaiswal408/wakeword-maker">Source code</a><a href="https://github.com/Shubhjaiswal408/wakeword-maker#credits-and-licences">Credits and licences</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+</footer>
+<!--/foot-->
+</body>
+</html>

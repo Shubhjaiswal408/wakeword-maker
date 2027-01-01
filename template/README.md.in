@@ -42,7 +42,7 @@ Or start from the ready project: `cd extras/esp-idf-example`, then `idf.py set-t
 
 **Wrong triggers:** use `wake.setSensitivity(@CLASS@::STRICT)`.
 
-**"Microphone did not start"** check that no other part of your sketch uses the same pins or the same I2S port. If that is not it, set Tools > PSRAM to Disabled, the library does not need it.
+**"Microphone did not start":** check that no other part of your sketch uses the same pins or the same I2S port. If that is not it, set Tools > PSRAM to Disabled, the library does not need it.
 
 If your sketch is too big, in the Arduino IDE choose Tools > Partition Scheme > Huge APP. The model takes about 290 KB.
 

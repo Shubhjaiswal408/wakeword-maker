@@ -1,0 +1,87 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    98.2,
+    99.1,
+    99.1
+   ],
+   "TV on": [
+    90.2,
+    96.4,
+    97.3
+   ],
+   "3 m away": [
+    86.6,
+    93.8,
+    98.2
+   ]
+  },
+  "similar": {
+   "phrases": 180,
+   "wrong": [
+    3,
+    6,
+    9
+   ],
+   "which": [
+    "her falcon",
+    "hey captain",
+    "hey famine",
+    "hey scotch",
+    "hey scotland"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.0,
+    99.3,
+    99.7
+   ]
+  }
+ },
+ "phrase": "hey falcon",
+ "name": "hey falcon",
+ "lang": "en",
+ "zip": "HeyFalcon_WakeWord.zip",
+ "limits": [
+  1.6861503219604492,
+  0.007547021168647916,
+  -1.326618254161076
+ ],
+ "heard": {
+  "quiet room": [
+   98.2,
+   99.1,
+   99.1
+  ],
+  "TV on": [
+   90.2,
+   96.4,
+   97.3
+  ],
+  "3 m away": [
+   86.6,
+   93.8,
+   98.2
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1201,
+ "warnings": []
+}

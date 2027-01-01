@@ -33,19 +33,21 @@ function resampler(from, out) {
   };
 }
 
+let ink = {}; const colours = () => { const s = getComputedStyle(document.documentElement); for (const k of ['ink', 'soft', 'line', 'mute', 'amber']) ink[k] = s.getPropertyValue('--' + k).trim(); };
+colours(); addEventListener('themechange', () => { colours(); draw(); });
 function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight, d = devicePixelRatio || 1; if (!w) return;
   if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
   pen.setTransform(d, 0, 0, d, 0, 0); pen.clearRect(0, 0, w, h);
   const y = s => h - 8 - (Math.min(HIGH, Math.max(LOW, s)) - LOW) / (HIGH - LOW) * (h - 30), left = 66, gap = (w - left) / SHOWN, line = y(live ? live.limit(level) : demo ? SAMPLE_LIMIT[level] : [6, 3.2, 2.2][level]);
-  pen.strokeStyle = '#e6eaee'; pen.lineWidth = 1; for (let k = 0; k < 5; k++) { const g = Math.round(22 + k * (h - 30) / 4) + .5; pen.beginPath(); pen.moveTo(left, g); pen.lineTo(w, g); pen.stroke(); }
+  pen.strokeStyle = ink.line; pen.lineWidth = 1; for (let k = 0; k < 5; k++) { const g = Math.round(22 + k * (h - 30) / 4) + .5; pen.beginPath(); pen.moveTo(left, g); pen.lineTo(w, g); pen.stroke(); }
   for (let i = 0; i < SHOWN; i++) {
     const s = scores[scores.length - SHOWN + i], x = left + i * gap, top = s === undefined ? h - 9 : Math.min(h - 10, y(s)); if (s === undefined) continue;
-    pen.fillStyle = top <= line ? '#1c2633' : '#a9b4c0'; pen.fillRect(x + gap * .2, top, gap * .6, h - 8 - top);
-    if (marks[marks.length - SHOWN + i]) { pen.fillStyle = '#f5b80f'; pen.strokeStyle = '#1c2633'; pen.lineWidth = 1; pen.beginPath(); pen.arc(x + gap / 2, Math.max(7, top - 11), 5, 0, 7); pen.fill(); pen.stroke(); }
+    pen.fillStyle = top <= line ? ink.ink : ink.mute; pen.fillRect(x + gap * .2, top, gap * .6, h - 8 - top);
+    if (marks[marks.length - SHOWN + i]) { pen.fillStyle = ink.amber; pen.strokeStyle = ink.ink; pen.lineWidth = 1; pen.beginPath(); pen.arc(x + gap / 2, Math.max(7, top - 11), 5, 0, 7); pen.fill(); pen.stroke(); }
   }
-  pen.strokeStyle = '#1c2633'; pen.lineWidth = 1; pen.setLineDash([4, 4]); pen.beginPath(); pen.moveTo(left, line); pen.lineTo(w, line); pen.stroke(); pen.setLineDash([]);
-  pen.font = '13px Archivo, sans-serif'; pen.fillStyle = '#566273'; pen.fillText('Wakes up', 0, line - 7); pen.fillText('Ignores', 0, line + 17);
+  pen.strokeStyle = ink.ink; pen.lineWidth = 1; pen.setLineDash([4, 4]); pen.beginPath(); pen.moveTo(left, line); pen.lineTo(w, line); pen.stroke(); pen.setLineDash([]);
+  pen.font = '13px Archivo, sans-serif'; pen.fillStyle = ink.soft; pen.fillText('Wakes up', 0, line - 7); pen.fillText('Ignores', 0, line + 17);
 }
 
 function status(text, note) { $('heard').textContent = text; if (note !== undefined) $('trynote').textContent = note; }
@@ -85,7 +87,7 @@ async function start(ten) {
     audio.createMediaStreamSource(stream).connect(tap);
     stream.getTracks()[0].onended = () => mine === turn && stop('Stopped', 'The microphone was disconnected.');
     live = { stream, audio, limit: i => e.limit(i) };
-    $('listen').disabled = $('test10').disabled = false; $('listen').textContent = 'Stop'; if (ten) begin(word); else status('Listening', `Say "${word}". Then talk about something else and see that it stays quiet.`); draw();
+    track('microphone'); $('listen').disabled = $('test10').disabled = false; $('listen').textContent = 'Stop'; if (ten) begin(word); else status('Listening', `Say "${word}". Then talk about something else and see that it stays quiet.`); draw();
   } catch (x) {
     quit(); if (mine !== turn) return;
     stop('Could not start', x.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it with the icon in the address bar, then try again.' : x.name === 'NotFoundError' ? 'No microphone was found on this device.' : x.name === 'NotReadableError' ? 'Another program is using the microphone. Close it, then try again.' : x.message === 'missing' ? 'This word has no browser version yet. The Arduino library still works.' : 'Something went wrong. Check your internet and the microphone, then try again.');
@@ -104,7 +106,7 @@ function round(hit, word) {
   t.at++; t.step = 0; t.heard = false; pips(t.done, t.at); $('count').textContent = `${t.at + 1} of 10`; status('Say it now', `Say "${word}" once.`);
 }
 function end(word) {
-  const done = test.done, n = done.filter(Boolean).length, strict = level < 2; stop(`Heard ${n} of 10`); pips(done); $('count').textContent = '';
+  const done = test.done, n = done.filter(Boolean).length, strict = level < 2; track('ten-times'); stop(`Heard ${n} of 10`); pips(done); $('count').textContent = '';
   $('trynote').replaceChildren(n >= 9 ? 'That works well. ' : n >= 7 ? 'Good. Closer to the microphone it may do better. ' : n ? strict ? 'Too few. Try the Sensitive setting, or stand closer. ' : 'Too few. Another word may suit you better. ' : 'It never heard you. Check which microphone your browser uses. ', el('a', { href: FEEDBACK, target: '_blank', rel: 'noopener' }, 'Send us this result'), ', it takes a minute.');
 }
 
