@@ -1,0 +1,83 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    96.4,
+    98.2,
+    99.1
+   ],
+   "TV on": [
+    88.4,
+    92.9,
+    98.2
+   ],
+   "3 m away": [
+    82.1,
+    94.6,
+    97.3
+   ]
+  },
+  "similar": {
+   "phrases": 44,
+   "wrong": [
+    0,
+    0,
+    1
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    99.7,
+    99.7
+   ],
+   "noise, echo or other voices": [
+    97.7,
+    98.7,
+    99.0
+   ]
+  }
+ },
+ "phrase": "sophia",
+ "name": "sophia",
+ "lang": "en",
+ "zip": "Sophia_WakeWord.zip",
+ "limits": [
+  2.061245799068274,
+  0.2244849279850314,
+  -1.1517001986430841
+ ],
+ "heard": {
+  "quiet room": [
+   96.4,
+   98.2,
+   99.1
+  ],
+  "TV on": [
+   88.4,
+   92.9,
+   98.2
+  ],
+  "3 m away": [
+   82.1,
+   94.6,
+   97.3
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1085,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

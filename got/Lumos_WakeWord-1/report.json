@@ -1,0 +1,87 @@
+{
+ "passed": false,
+ "why": [
+  "In a quiet room it heard only 69.6 of 100 tries. It needs 85.",
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 67.3 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    42.9,
+    69.6,
+    85.7
+   ],
+   "TV on": [
+    25.0,
+    68.8,
+    87.5
+   ],
+   "3 m away": [
+    15.2,
+    63.4,
+    77.7
+   ]
+  },
+  "similar": {
+   "phrases": 44,
+   "wrong": [
+    0,
+    0,
+    6
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    99.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    90.3,
+    98.7,
+    100.0
+   ]
+  }
+ },
+ "phrase": "lumos",
+ "name": "lumos",
+ "lang": "en",
+ "zip": "Lumos_WakeWord.zip",
+ "limits": [
+  5.541452646257312,
+  0.8726697862402943,
+  -1.2056649327132618
+ ],
+ "heard": {
+  "quiet room": [
+   42.9,
+   69.6,
+   85.7
+  ],
+  "TV on": [
+   25.0,
+   68.8,
+   87.5
+  ],
+  "3 m away": [
+   15.2,
+   63.4,
+   77.7
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1003,
+ "warnings": [
+  "This word is hard to hear reliably. Try a longer one, or put \"hey\" in front.",
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

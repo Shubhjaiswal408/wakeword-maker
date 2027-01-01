@@ -1,0 +1,83 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    78.6,
+    92.0,
+    93.8
+   ],
+   "TV on": [
+    58.0,
+    79.5,
+    90.2
+   ],
+   "3 m away": [
+    51.8,
+    78.6,
+    91.1
+   ]
+  },
+  "similar": {
+   "phrases": 46,
+   "wrong": [
+    0,
+    1,
+    2
+   ],
+   "which": [
+    "pewter"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    99.3,
+    99.3,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    98.3,
+    99.0,
+    99.3
+   ]
+  }
+ },
+ "phrase": "computer",
+ "name": "computer",
+ "lang": "en",
+ "zip": "Computer_WakeWord.zip",
+ "limits": [
+  3.499755024931801,
+  1.3053322434461734,
+  -0.7917244136206136
+ ],
+ "heard": {
+  "quiet room": [
+   78.6,
+   92.0,
+   93.8
+  ],
+  "TV on": [
+   58.0,
+   79.5,
+   90.2
+  ],
+  "3 m away": [
+   51.8,
+   78.6,
+   91.1
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1034,
+ "warnings": []
+}

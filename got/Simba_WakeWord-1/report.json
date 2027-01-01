@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    93.8,
+    97.3,
+    100.0
+   ],
+   "TV on": [
+    67.0,
+    81.2,
+    88.4
+   ],
+   "3 m away": [
+    42.9,
+    55.4,
+    78.6
+   ]
+  },
+  "similar": {
+   "phrases": 42,
+   "wrong": [
+    1,
+    3,
+    8
+   ],
+   "which": [
+    "kimball",
+    "sabre"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    97.3,
+    98.3,
+    99.0
+   ],
+   "noise, echo or other voices": [
+    86.7,
+    93.0,
+    97.7
+   ]
+  }
+ },
+ "phrase": "simba",
+ "name": "simba",
+ "lang": "en",
+ "zip": "Simba_WakeWord.zip",
+ "limits": [
+  3.611703276674234,
+  2.2109473943874036,
+  0.5492668450006022
+ ],
+ "heard": {
+  "quiet room": [
+   93.8,
+   97.3,
+   100.0
+  ],
+  "TV on": [
+   67.0,
+   81.2,
+   88.4
+  ],
+  "3 m away": [
+   42.9,
+   55.4,
+   78.6
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1460,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}

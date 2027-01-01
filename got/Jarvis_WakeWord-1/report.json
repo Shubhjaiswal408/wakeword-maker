@@ -1,0 +1,86 @@
+{
+ "passed": true,
+ "why": [],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    82.1,
+    89.3,
+    94.6
+   ],
+   "TV on": [
+    71.4,
+    80.4,
+    92.0
+   ],
+   "3 m away": [
+    51.8,
+    65.2,
+    85.7
+   ]
+  },
+  "similar": {
+   "phrases": 44,
+   "wrong": [
+    2,
+    3,
+    4
+   ],
+   "which": [
+    "chavez",
+    "tavis"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    97.3,
+    97.7,
+    98.7
+   ]
+  }
+ },
+ "phrase": "jarvis",
+ "name": "jarvis",
+ "lang": "en",
+ "zip": "Jarvis_WakeWord.zip",
+ "limits": [
+  2.658350348501699,
+  1.3234097361691965,
+  -1.0290345549219637
+ ],
+ "heard": {
+  "quiet room": [
+   82.1,
+   89.3,
+   94.6
+  ],
+  "TV on": [
+   71.4,
+   80.4,
+   92.0
+  ],
+  "3 m away": [
+   51.8,
+   65.2,
+   85.7
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1057,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}
