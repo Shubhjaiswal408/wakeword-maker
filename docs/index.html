@@ -40,6 +40,7 @@
       <button type="submit" id="go">Make it</button>
     </form>
     <p id="hint" class="hint" aria-live="polite"></p>
+    <a class="tryfirst" href="#try">Or try a ready word first</a>
     <div id="panel" class="panel" hidden aria-live="polite"></div>
     <p class="early">A new word takes 25 to 35 minutes to make. You can close the page and come back.</p>
     <p class="early">Free, no account needed. This is an early test version.</p>
@@ -67,6 +68,17 @@
   <div id="list"><span class="quiet">Loading the list</span></div>
 </section>
 
+<section class="tested">
+  <div class="block split">
+  <h2>Every new English word takes a test</h2>
+  <div>
+    <p class="big">28 computer voices that were not used in training say it 112 times in each of three rooms: a quiet one, one with a TV on, and from 3 metres away. Then we play up to 180 phrases that only sound similar.</p>
+    <p>A word that fails gets no download. Real people and real rooms can still score lower, so try it yourself before you build it in.</p>
+    <p><a class="btn" href="results.html">See the test results</a></p>
+  </div>
+  </div>
+</section>
+
 <section id="board" class="wide-block">
   <div class="block">
   <h2>Put it on your board</h2>
@@ -76,7 +88,7 @@
     <li><b>Upload and speak.</b> The Serial Monitor at 115200 baud shows when the board hears its word.</li>
   </ol>
   <div class="cols">
-    <div class="wiring"><svg class="wires" viewBox="0 0 560 286" role="img" aria-label="Wiring: 3V3 to VDD, GPIO 4 to SCK, GPIO 5 to WS, GPIO 6 to SD, GND to GND and to L/R."><g fill="none" stroke="#8894a3"><rect x="70" y="16" width="140" height="254" rx="5" fill="#f4f6f8"/><rect x="350" y="16" width="140" height="254" rx="5" fill="#f4f6f8"/></g><g fill="#1c2633" stroke="#1c2633" stroke-width="1.6"><path fill="none" d="M210 70H350" /><circle cx="210" cy="70" r="4"/><circle cx="350" cy="70" r="4"/><path fill="none" d="M210 104H350" /><circle cx="210" cy="104" r="4"/><circle cx="350" cy="104" r="4"/><path fill="none" d="M210 138H350" /><circle cx="210" cy="138" r="4"/><circle cx="350" cy="138" r="4"/><path fill="none" d="M210 172H350" /><circle cx="210" cy="172" r="4"/><circle cx="350" cy="172" r="4"/><path fill="none" d="M210 206H350" /><circle cx="210" cy="206" r="4"/><circle cx="350" cy="206" r="4"/><path fill="none" d="M350 240H300V206"/><circle cx="350" cy="240" r="4"/></g><g fill="#1c2633" font-size="15"><text x="84" y="42" font-weight="600">ESP32-S3</text><text x="364" y="42" font-weight="600">INMP441</text><text x="196" y="75" text-anchor="end">3V3</text><text x="364" y="75">VDD</text><text x="196" y="109" text-anchor="end">GPIO 4</text><text x="364" y="109">SCK</text><text x="196" y="143" text-anchor="end">GPIO 5</text><text x="364" y="143">WS</text><text x="196" y="177" text-anchor="end">GPIO 6</text><text x="364" y="177">SD</text><text x="196" y="211" text-anchor="end">GND</text><text x="364" y="211">GND</text><text x="364" y="245">L/R</text></g></svg>
+    <div class="wiring"><svg class="wires" viewBox="0 0 360 264" role="img" aria-label="Wiring: 3V3 to VDD, GPIO 4 to SCK, GPIO 5 to WS, GPIO 6 to SD, GND to GND and to L/R."><g fill="#f4f6f8" stroke="#8894a3"><rect x="12" y="10" width="124" height="244" rx="5"/><rect x="224" y="10" width="124" height="244" rx="5"/></g><g fill="#1c2633" stroke="#1c2633" stroke-width="1.4"><path fill="none" d="M136 64H224"/><circle cx="136" cy="64" r="3.5"/><circle cx="224" cy="64" r="3.5"/><path fill="none" d="M136 97H224"/><circle cx="136" cy="97" r="3.5"/><circle cx="224" cy="97" r="3.5"/><path fill="none" d="M136 130H224"/><circle cx="136" cy="130" r="3.5"/><circle cx="224" cy="130" r="3.5"/><path fill="none" d="M136 163H224"/><circle cx="136" cy="163" r="3.5"/><circle cx="224" cy="163" r="3.5"/><path fill="none" d="M136 196H224"/><circle cx="136" cy="196" r="3.5"/><circle cx="224" cy="196" r="3.5"/><path fill="none" d="M224 229H180V196"/><circle cx="224" cy="229" r="3.5"/></g><g fill="#1c2633" font-size="14"><text x="24" y="34" font-weight="600">ESP32-S3</text><text x="236" y="34" font-weight="600">INMP441</text><text x="124" y="69" text-anchor="end">3V3</text><text x="236" y="69">VDD</text><text x="124" y="102" text-anchor="end">GPIO 4</text><text x="236" y="102">SCK</text><text x="124" y="135" text-anchor="end">GPIO 5</text><text x="236" y="135">WS</text><text x="124" y="168" text-anchor="end">GPIO 6</text><text x="236" y="168">SD</text><text x="124" y="201" text-anchor="end">GND</text><text x="236" y="201">GND</text><text x="236" y="234">L/R</text></g></svg>
       <table class="pins"><thead><tr><th scope="col">Microphone</th><th scope="col">ESP32-S3</th><th scope="col">First ESP32</th></tr></thead><tbody><tr><th scope="row">VDD</th><td>3V3</td><td>3V3</td></tr><tr><th scope="row">SCK</th><td>GPIO 4</td><td>GPIO 26</td></tr><tr><th scope="row">WS</th><td>GPIO 5</td><td>GPIO 25</td></tr><tr><th scope="row">SD</th><td>GPIO 6</td><td>GPIO 33</td></tr><tr><th scope="row">GND and L/R</th><td>GND</td><td>GND</td></tr></tbody></table>
       <p class="quiet">Go by the names printed on your parts. The first ESP32 needs other pins because GPIO 6 belongs to its flash chip.</p></div>
     <div class="code"><div class="codetop"><div class="seg" id="tool" role="radiogroup" aria-label="Your tool"></div><button type="button" id="copy">Copy</button></div><pre><code id="code"></code></pre></div>
@@ -92,17 +104,6 @@
   <details><summary>It wakes up when nobody called it</summary><p>Use the Strict setting. If that is not enough, choose a longer or rarer word. "Hey" in front of a name helps.</p></details>
   <details><summary>The website does not hear my microphone</summary><p>Allow the microphone with the icon in the address bar, and check in your browser's settings that the right one is chosen. It works in current versions of Chrome, Edge, Firefox and Safari.</p></details>
   <details><summary>The sketch does not compile</summary><p>In the Arduino IDE, choose your ESP32 board under Tools > Board, and add the ZIP with Sketch > Include Library > Add .ZIP Library without unpacking it. In ESP-IDF, use version 5.1 or newer. Still stuck? <a href="https://github.com/Shubhjaiswal408/wakeword-maker/issues/new">Tell us the error message</a>.</p></details>
-  </div>
-</section>
-
-<section class="tested">
-  <div class="block split">
-  <h2>Every new English word takes a test</h2>
-  <div>
-    <p class="big">28 computer voices that were not used in training say it 112 times in each of three rooms: a quiet one, one with a TV on, and from 3 metres away. Then we play up to 180 phrases that only sound similar.</p>
-    <p>A word that fails gets no download. Real people and real rooms can still score lower, so try it yourself before you build it in.</p>
-    <p><a class="btn" href="results.html">See the test results</a></p>
-  </div>
   </div>
 </section>
 

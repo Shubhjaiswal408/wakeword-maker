@@ -94,7 +94,7 @@ async function start(ten) {
 
 /* ---------- the 10-times test: ten turns of four seconds, "say it now" at the start of each ---------- */
 const TURN = 50, SAY = 34;
-function pips(done, now) { $('ten').replaceChildren(...Array.from({ length: 10 }, (_, i) => el('li', { className: i < done.length ? (done[i] ? 'yes' : 'no') : i === now ? 'now' : '' }))); }
+function pips(done, now) { $('ten').replaceChildren(...Array.from({ length: 10 }, (_, i) => el('li', { className: i < done.length ? (done[i] ? 'yes' : 'no') : i === now ? 'now' : '' }, el('span', { className: 'hide' }, i < done.length ? (done[i] ? 'heard' : 'missed') : i === now ? 'now' : 'to come')))); }
 function begin(word) { test = { at: -1, step: TURN - 25, done: [], heard: false }; hits = 0; $('count').textContent = ''; $('test10').textContent = 'Stop the test'; pips([]); status('Get ready', `Each time the display says so, say "${word}" once in your normal voice.`); }
 function round(hit, word) {
   const t = test; if (hit && t.at >= 0) { t.heard = true; status('Heard it'); }
