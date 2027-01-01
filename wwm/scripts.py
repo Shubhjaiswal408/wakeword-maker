@@ -24,6 +24,14 @@ def ask(raw):
     return (lang, p) if len(re.sub('[^a-z]', '', roman(p))) >= 3 else None
 
 
+# the same lists as in helper/worker.js; this one also stops requests written directly on GitHub
+RUDE = re.compile(r'fuck|bitch|nigger|nigga|faggot|pussy|hitler|chutiy|madarch|bhench|behench|bhosd')
+RUDE_WORDS = re.compile(r'\b(shit|cunt|whore|slut|rape|porn|penis|vagina|dick|nazi|gaand|randi|lund|lauda|harami|cock|sex)\b|चूत|चुत|भोसड|मादर|लौड|लौंड|गांड|गाण्ड|गाँड|रंडी|रण्डी|हराम|\b(puta|puto|mierda|joder|scheisse|scheiße|fotze|hure|merde|putain|salope|connard|encule|enculé|nazi|hitler)(?![a-zà-ÿ])')
+
+
+def rude(p): return bool(RUDE.search(p.replace(' ', '')) or RUDE_WORDS.search(p))
+
+
 def roman(p):
     """नमस्ते रोबो -> namaste robo, grüezi -> gruezi"""
     out = []

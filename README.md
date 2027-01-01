@@ -4,7 +4,7 @@ Type a word, get a library that hears it offline on an ESP32-S3. It also compile
 
 ## Make one on the website
 
-Open **https://shubhjaiswal408.github.io/wakeword-maker/**, type a word and wait. No account is needed. The library is ready after about 25 minutes, and finished ones are in the `libraries` folder.
+Open **https://shubhjaiswal408.github.io/wakeword-maker/**, type a word and wait. No account is needed. The library is ready after 25 to 35 minutes, and finished ones are in the `libraries` folder.
 
 Without the website: open a new issue with the title `Wake word: hey nova`. The link appears in the issue.
 
@@ -33,7 +33,7 @@ python make.py "नमस्ते रोबो" --lang hi
 
 ## Good words
 
-Three or more syllables, such as "hey nova" or "jarvis one". Short words cause more mistakes. Languages other than English are newer and less tested.
+Two words, such as "hey nova" or "hi jolly". Many single words, such as "robot", do not pass the test and get no download; "hey robot" did. Languages other than English are newer and less tested.
 
 ## How it works
 

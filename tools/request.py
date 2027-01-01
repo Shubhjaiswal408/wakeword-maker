@@ -39,6 +39,8 @@ def check():
     w = clean(os.environ.get('RAW', ''))
     if not w:
         say('refused', 'This word cannot be used. Please use 3 to 30 letters of the chosen language and at most 3 words, for example "hey nova".'); close(False); return output('go', 'no')
+    if scripts.rude(w[1]):
+        say('refused', 'Please choose a friendlier word.'); close(False); return output('go', 'no')
     lang, w = w; name = cls(scripts.library(lang, w))
     if NUM and os.path.exists(f'{R}/libraries/{name}.zip'):
         say('done', f'"{w}" is already made.\n\n' + done_text(name)); close(True); return output('go', 'no')
@@ -49,7 +51,7 @@ def check():
         mine = [i for i in api(f'issues?creator={AUTHOR}&state=all&since={since}&per_page=100') if 'pull_request' not in i and i['created_at'] >= since]
         if len(mine) > PER_DAY:
             say('refused', f'You can make {PER_DAY} new words a day. Please try again tomorrow.'); close(False); return output('go', 'no')
-    say('start', f'Making **{w}**. This takes about {25 if lang == "en" else 30} minutes. You can close this page, the link will appear here.'); output('go', 'yes'); output('word', w); output('name', name); output('lang', lang)
+    say('start', f'Making **{w}**. This takes {"25 to 35" if lang == "en" else "30 to 40"} minutes. You can close this page, the link will appear here.'); output('go', 'yes'); output('word', w); output('name', name); output('lang', lang)
 
 def build():
     if os.path.exists(STATE): output('comment', open(STATE).read())        # the second job goes on in the same comment

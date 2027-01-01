@@ -37,13 +37,15 @@ function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight, d = devicePixelRatio || 1; if (!w) return;
   if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
   pen.setTransform(d, 0, 0, d, 0, 0); pen.clearRect(0, 0, w, h);
-  const y = s => h - 6 - (Math.min(HIGH, Math.max(LOW, s)) - LOW) / (HIGH - LOW) * (h - 12), gap = w / SHOWN, line = y(live ? live.limit(level) : demo ? SAMPLE_LIMIT[level] : [6, 3.2, 2.2][level]);
+  const y = s => h - 8 - (Math.min(HIGH, Math.max(LOW, s)) - LOW) / (HIGH - LOW) * (h - 30), left = 66, gap = (w - left) / SHOWN, line = y(live ? live.limit(level) : demo ? SAMPLE_LIMIT[level] : [6, 3.2, 2.2][level]);
+  pen.strokeStyle = '#e6eaee'; pen.lineWidth = 1; for (let k = 0; k < 5; k++) { const g = Math.round(22 + k * (h - 30) / 4) + .5; pen.beginPath(); pen.moveTo(left, g); pen.lineTo(w, g); pen.stroke(); }
   for (let i = 0; i < SHOWN; i++) {
-    const s = scores[scores.length - SHOWN + i], x = i * gap, top = s === undefined ? h - 8 : Math.min(h - 8, y(s));
-    pen.fillStyle = s === undefined ? '#a7b299' : top <= line ? '#1d2519' : '#6b775f'; pen.beginPath(); pen.roundRect(x + gap * .18, top, gap * .64, h - top, 2); pen.fill();
-    if (marks[marks.length - SHOWN + i]) { pen.fillStyle = '#c8321e'; pen.beginPath(); pen.arc(x + gap / 2, Math.max(7, top - 11), 5, 0, 7); pen.fill(); }
+    const s = scores[scores.length - SHOWN + i], x = left + i * gap, top = s === undefined ? h - 9 : Math.min(h - 10, y(s)); if (s === undefined) continue;
+    pen.fillStyle = top <= line ? '#1c2633' : '#a9b4c0'; pen.fillRect(x + gap * .2, top, gap * .6, h - 8 - top);
+    if (marks[marks.length - SHOWN + i]) { pen.fillStyle = '#f5b80f'; pen.strokeStyle = '#1c2633'; pen.lineWidth = 1; pen.beginPath(); pen.arc(x + gap / 2, Math.max(7, top - 11), 5, 0, 7); pen.fill(); pen.stroke(); }
   }
-  pen.strokeStyle = '#1d2519'; pen.lineWidth = 1.5; pen.setLineDash([6, 5]); pen.beginPath(); pen.moveTo(0, line); pen.lineTo(w, line); pen.stroke(); pen.setLineDash([]);
+  pen.strokeStyle = '#1c2633'; pen.lineWidth = 1; pen.setLineDash([4, 4]); pen.beginPath(); pen.moveTo(left, line); pen.lineTo(w, line); pen.stroke(); pen.setLineDash([]);
+  pen.font = '13px Archivo, sans-serif'; pen.fillStyle = '#566273'; pen.fillText('Wakes up', 0, line - 7); pen.fillText('Ignores', 0, line + 17);
 }
 
 function status(text, note) { $('heard').textContent = text; if (note !== undefined) $('trynote').textContent = note; }
@@ -53,7 +55,7 @@ function stop(text = 'Not listening', note) {
 }
 
 async function start(ten) {
-  endDemo(); const name = $('tryword').value, word = ready.has(name) && bare(ready.get(name)), mine = ++turn; if (!word) return;
+  endDemo(); const name = $('tryword').value, word = ready.has(name) && bare(ready.get(name)), mine = ++turn; if (!word) return status('No word to try', 'The list of words could not be loaded. Check your internet and reload the page.');
   if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode || !window.WebAssembly) return status('Not possible here', 'This browser cannot use the microphone. Try a current Chrome, Edge, Firefox or Safari.');
   $('listen').disabled = $('test10').disabled = true; $('listen').textContent = 'Getting ready'; pips([]); status('Getting ready', 'Your browser may ask for permission to use the microphone.');
   let stream, audio;
@@ -86,7 +88,7 @@ async function start(ten) {
     $('listen').disabled = $('test10').disabled = false; $('listen').textContent = 'Stop'; if (ten) begin(word); else status('Listening', `Say "${word}". Then talk about something else and see that it stays quiet.`); draw();
   } catch (x) {
     quit(); if (mine !== turn) return;
-    stop('Could not start', x.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it with the icon in the address bar, then try again.' : x.name === 'NotFoundError' ? 'No microphone was found on this device.' : x.message === 'missing' ? 'This word has no browser version yet. The Arduino library still works.' : 'Something went wrong. Check your internet and the microphone, then try again.');
+    stop('Could not start', x.name === 'NotAllowedError' ? 'The microphone is blocked. Allow it with the icon in the address bar, then try again.' : x.name === 'NotFoundError' ? 'No microphone was found on this device.' : x.name === 'NotReadableError' ? 'Another program is using the microphone. Close it, then try again.' : x.message === 'missing' ? 'This word has no browser version yet. The Arduino library still works.' : 'Something went wrong. Check your internet and the microphone, then try again.');
   }
 }
 
