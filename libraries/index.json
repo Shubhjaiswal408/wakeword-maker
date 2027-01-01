@@ -11,6 +11,8 @@
 "HeyComet_WakeWord.zip",
 "HeyCosmo_WakeWord.wasm",
 "HeyCosmo_WakeWord.zip",
+"HeyFalcon_WakeWord.wasm",
+"HeyFalcon_WakeWord.zip",
 "HeyHammock_WakeWord.wasm",
 "HeyHammock_WakeWord.zip",
 "HeyIvy_WakeWord.wasm",
@@ -62,5 +64,6 @@
 "NamasteRoboHindi_WakeWord.wasm",
 "NamasteRoboHindi_WakeWord.zip",
 "Sophia_WakeWord.wasm",
-"Sophia_WakeWord.zip"
+"Sophia_WakeWord.zip",
+"_WakeWord.zip"
 ]
