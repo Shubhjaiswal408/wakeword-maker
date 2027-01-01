@@ -1,0 +1,83 @@
+{
+ "passed": false,
+ "why": [
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 73.2 of 100 tries. It needs 75."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    82.1,
+    88.4,
+    95.5
+   ],
+   "TV on": [
+    54.5,
+    61.6,
+    75.9
+   ],
+   "3 m away": [
+    63.4,
+    69.6,
+    80.4
+   ]
+  },
+  "similar": {
+   "phrases": 46,
+   "wrong": [
+    0,
+    0,
+    1
+   ],
+   "which": []
+  },
+  "trained_like": {
+   "quiet room": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "noise, echo or other voices": [
+    99.0,
+    99.0,
+    99.3
+   ]
+  }
+ },
+ "phrase": "computer",
+ "name": "computer",
+ "lang": "en",
+ "zip": "Computer_WakeWord.zip",
+ "limits": [
+  2.232110857976295,
+  1.2742058634830755,
+  -0.7849486768191127
+ ],
+ "heard": {
+  "quiet room": [
+   82.1,
+   88.4,
+   95.5
+  ],
+  "TV on": [
+   54.5,
+   61.6,
+   75.9
+  ],
+  "3 m away": [
+   63.4,
+   69.6,
+   80.4
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 1822,
+ "warnings": []
+}

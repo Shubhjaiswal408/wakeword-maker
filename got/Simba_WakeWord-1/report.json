@@ -1,0 +1,89 @@
+{
+ "passed": false,
+ "why": [
+  "Over the three rooms (quiet, TV on, 3 m away) it heard only 73.2 of 100 tries. It needs 75.",
+  "Similar phrases woke it up 4 of 42 times."
+ ],
+ "exam": {
+  "clips": 112,
+  "heard": {
+   "quiet room": [
+    88.4,
+    96.4,
+    98.2
+   ],
+   "TV on": [
+    43.8,
+    65.2,
+    75.9
+   ],
+   "3 m away": [
+    29.5,
+    58.0,
+    77.7
+   ]
+  },
+  "similar": {
+   "phrases": 42,
+   "wrong": [
+    1,
+    4,
+    6
+   ],
+   "which": [
+    "kimball",
+    "sabre"
+   ]
+  },
+  "trained_like": {
+   "quiet room": [
+    98.7,
+    99.7,
+    99.7
+   ],
+   "noise, echo or other voices": [
+    92.3,
+    97.3,
+    99.0
+   ]
+  }
+ },
+ "phrase": "simba",
+ "name": "simba",
+ "lang": "en",
+ "zip": "Simba_WakeWord.zip",
+ "limits": [
+  4.228598833087744,
+  1.1785114407575747,
+  -1.0997541546385037
+ ],
+ "heard": {
+  "quiet room": [
+   88.4,
+   96.4,
+   98.2
+  ],
+  "TV on": [
+   43.8,
+   65.2,
+   75.9
+  ],
+  "3 m away": [
+   29.5,
+   58.0,
+   77.7
+  ]
+ },
+ "wrong": [
+  1,
+  6,
+  22
+ ],
+ "hours": 22.747666666666667,
+ "local": null,
+ "bytes": 286400,
+ "seconds": 2027,
+ "warnings": [
+  "Short words cause more mistakes. Three or more syllables work best."
+ ]
+}
