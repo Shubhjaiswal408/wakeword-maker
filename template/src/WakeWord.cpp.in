@@ -16,12 +16,24 @@ static inline uint32_t microsNow() { return 0; }
 #endif
 #if defined(ESP_PLATFORM) && defined(ARDUINO)
 #include <ESP_I2S.h>
+#include "esp_heap_caps.h"
 namespace {
 struct Mic {
   I2SClass i2s;
   bool begin(int bclk, int ws, int sd) {
+    // With PSRAM turned on, some versions of the ESP32 core put the microphone driver there and then refuse to start it.
+    // So the free PSRAM is taken for this moment and given back right after.
+    void *held[16];
+    int n = 0;
+    while (n < 16) {
+      size_t most = heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM);
+      if (most < 64 || !(held[n] = heap_caps_malloc(most, MALLOC_CAP_SPIRAM))) break;
+      n++;
+    }
     i2s.setPins(bclk, ws, -1, sd);
-    return i2s.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);
+    bool ok = i2s.begin(I2S_MODE_STD, 16000, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT);
+    while (n) heap_caps_free(held[--n]);
+    return ok;
   }
   size_t read(int32_t *to, size_t n) { return i2s.readBytes((char *)to, n * 4) / 4; }
   void end() { i2s.end(); }

@@ -5,7 +5,7 @@ sys.path[:0] = [R + '/tools']
 import pack
 
 FAMILY = {
-    'esp': ('esp32:esp32', ['esp32:esp32:' + b for b in ('esp32', 'esp32s2', 'esp32s3', 'esp32c3', 'esp32c5', 'esp32c6', 'esp32p4')], 'Listen'),
+    'esp': ('esp32:esp32', ['esp32:esp32:' + b for b in ('esp32', 'esp32s2', 'esp32s3', 'esp32c3', 'esp32c5', 'esp32c6', 'esp32p4')] + ['esp32:esp32:esp32s3:PSRAM=opi'], 'Listen'),
     'pico': ('rp2040:rp2040', ['rp2040:rp2040:rpipico2', 'rp2040:rp2040:rpipico'], 'Listen'),
     'stm': ('STMicroelectronics:stm32', ['STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F446RE', 'STMicroelectronics:stm32:Nucleo_144:pnum=NUCLEO_H743ZI2'], 'OwnAudio')}
 URLS = ('https://espressif.github.io/arduino-esp32/package_esp32_index.json,https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json,'
