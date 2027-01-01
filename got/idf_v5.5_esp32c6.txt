@@ -1,0 +1,4 @@
+v5.5 esp32c6 OK
+warning: unknown kconfig symbol 'ESP_DEFAULT_CPU_FREQ_MHZ_240' assigned to 'y' in /w/Jarvis_WakeWord/extras/esp-idf-example/sdkconfig.defaults
+Bootloader binary size 0x57e0 bytes. 0x2820 bytes (31%) free.
+listen.bin binary size 0x73a00 bytes. Smallest app partition is 0x100000 bytes. 0x8c600 bytes (55%) free.
