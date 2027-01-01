@@ -6,7 +6,7 @@ const API = `https://api.github.com/repos/${REPO}/`, RAW = `https://raw.githubus
 const STAGES = [['start', 'Getting a computer ready'], ['voices', 'Hundreds of voices say it'], ['mix', 'Adding rooms, noise and chatter'], ['train', 'Learning your word'], ['test', 'Taking the test']];
 const COMMON = new Set('hello hey okay yes no stop start music alarm light lights computer phone open close the and what time today please thanks'.split(' '));
 const $ = id => document.getElementById(id), body = document.body, input = $('word'), panel = $('panel'), hint = $('hint');
-const store = { get() { try { return JSON.parse(localStorage.getItem('ww')); } catch { return null; } }, set(v) { try { v ? localStorage.setItem('ww', JSON.stringify(v)) : localStorage.removeItem('ww'); } catch {} },
+const store = { get() { try { const j = JSON.parse(localStorage.getItem('ww')); return j && typeof j.word === 'string' && j.sent > 0 ? j : null; } catch { return null; } }, set(v) { try { v ? localStorage.setItem('ww', JSON.stringify(v)) : localStorage.removeItem('ww'); } catch {} },
   tool() { try { return +(localStorage.getItem('ww-tool') === '1'); } catch { return 0; } }, setTool(i) { try { localStorage.setItem('ww-tool', i); } catch {} } };
 const LEVELS = [['Strict', 'Fewest mistakes. You may have to say it twice.'], ['Normal', 'The best start for most rooms.'], ['Sensitive', 'Hears more, also from far away, and makes more mistakes.']];
 let level = 1, wanted = '', shown = '', lastReady = null; const reports = new Map(), web = new Set();
@@ -158,7 +158,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && jo
 
 async function send(w) {                          // no account needed: the helper opens the request
   const b = $('go'); b.disabled = true; b.textContent = 'Sending'; let r;
-  try { const a = await fetch(HELPER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ word: w }) }); r = await a.json(); } catch { r = { error: 'The request could not be sent. Check your internet and try again.' }; }
+  try { const a = await fetch(HELPER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ word: w }), signal: AbortSignal.timeout?.(30000) }); r = await a.json(); } catch { r = { error: 'The request could not be sent. Check your internet and try again.' }; }
   b.disabled = false; b.textContent = 'Make it';
   if (full(input.value) !== w && !r.number) return;
   if (r.ready) { ready.set(libName(w), w); drawList(); return showReady(libName(w), w); }
@@ -181,7 +181,7 @@ function drawList(all) {
     return el('tr', {}, el('th', { scope: 'row' }, el('button', { type: 'button', onclick: () => pick(n, w) }, bare(w), tag)), a, b, c,
       el('td', { className: 'act' }, web.has(n) && el('button', { type: 'button', className: 'plainbtn', onclick: () => tryWord(n) }, 'Try'), el('a', { href: `${RAW}${n}.zip`, 'aria-label': `Download ${bare(w)}` }, 'Download')));
   });
-  l.replaceChildren(el('table', { className: 'lib' }, el('thead', {}, el('tr', {}, ...['Word', 'Quiet room', 'Noisy or far', 'Similar phrases that woke it', ''].map(t => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...rows)));
+  l.replaceChildren(el('table', { className: 'lib' }, el('thead', {}, el('tr', {}, ...['Word', 'Quiet room', 'Noisy or far', 'Similar phrases that woke it', 'Get it'].map((t, i) => el('th', { scope: 'col' }, i < 4 ? t : el('span', { className: 'hide' }, t))))), el('tbody', {}, ...rows)));
   if (found.length > some.length) l.append(el('button', { type: 'button', className: 'plainbtn', onclick: () => drawList(true) }, `Show all ${found.length} words`));
 }
 $('find').addEventListener('input', () => drawList());
@@ -221,7 +221,7 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('c
 $('because').textContent = HELPER ? 'No. Type the word and wait. You can make three new words a day. GitHub\'s own computers do the training for free, and the words people ask for are public there.' : 'Yes, a free GitHub account. GitHub\'s own computers do the training, and your request is what starts them.';
 document.querySelectorAll('.seg:not(#tool)').forEach(fillSeg); setTool(tool); setLevel(1);
 (async () => {
-  update(); const s = new URLSearchParams(location.search), t = s.get('lang'), a = s.get('word'), q = a && (TONGUES[t] && t !== 'en' ? `${t}: ${plain(a)}` : plain(a)); if (q) { put(q); if (!judge(input.value).ok) input.value = ''; update(); }
+  update(); const s = new URLSearchParams(location.search), t = s.get('lang'), a = s.get('word'), q = a && (TONGUES[t] && t !== 'en' ? `${t}: ${plain(a)}` : plain(a)); if (q && q.length < 40) { put(q); if (!judge(input.value).ok) input.value = ''; update(); }
   if (job && Date.now() - job.sent > 108e5) { job = null; store.set(null); }        // three hours: that run is over, whatever happened to it
   if (job && !q) { put(job.word); job.number ? drawWork('start', 0) : drawWait(); poll(); }
   await loadList(); if (job && ready.has(libName(job.word))) { const w = job.word; clearTimeout(timer); job = null; store.set(null); if (!q) return showReady(libName(w), w); }
