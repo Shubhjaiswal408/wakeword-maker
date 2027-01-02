@@ -4,7 +4,7 @@ import clips as CL
 from longer import Fast2, set_piece, with_memory, mem
 from diag import talk
 T0 = time.time(); say = lambda *a: print(f'[{time.time() - T0:4.0f}s]', *a, flush=True)
-OPT = dict(name='base', seed=0, steps=800, tries=1, far=0., rir='', warp=0., mask=0., pos=4000, ha=3600, share=.3, loss='bce', lr=1e-3, packs='3', over=.4, second=0, extra='', keep=900, na=28, np=40, nn=60, nh=36, w=40, blend='0,0.5,0.75')
+OPT = dict(name='base', seed=0, steps=800, tries=1, far=0., rir='', warp=0., mask=0., pos=4000, ha=3600, share=.3, loss='bce', lr=1e-3, packs='3', over=.4, second=0, extra='', keep=900, na=28, np=40, nn=60, nh=36, w=40, fa=1., blend='0,0.5,0.75')
 
 
 def evaluation(F, low):
@@ -51,7 +51,7 @@ def fit2(ft, Hp, Ep, Ha, negs, o, real=(), K=24, ch=32, nr=14, hard=None, log=20
         for _ in range(n3): q, z = real[int(rng.integers(len(real)))]; r.append(cut(q, int(np.clip(z - W + 1 + int(rng.integers(-2, 8)), 0, len(negs[q]) - W))))
         for _ in range(n2): q, z = hard[int(rng.integers(len(hard)))]; r.append(cut(q, int(np.clip(z - W + 1 + int(rng.integers(0, 8)), 0, len(negs[q]) - W))))
         x = torch.cat([torch.from_numpy(np.asarray(Hp[ip])), torch.from_numpy(np.asarray(Ha[ia])), torch.from_numpy(np.stack(r))]).float(); y = torch.zeros(len(x), K); v = torch.ones(len(x), K); e = Ep[torch.from_numpy(ip)][:, None]; t = ends[None]
-        y[:np_] = ((t >= e) & (t <= e + .5 * SR)).float(); v[:np_] = ((y[:np_] > 0) | (t < e - .25 * SR)).float(); ps = (y * v).sum(); ns = ((1 - y) * v).sum(); w = 4 + 12 * s / steps; tot = 0.
+        y[:np_] = ((t >= e) & (t <= e + .5 * SR)).float(); v[:np_] = ((y[:np_] > 0) | (t < e - .25 * SR)).float(); ps = (y * v).sum(); ns = ((1 - y) * v).sum(); w = (4 + 12 * s / steps) * o['fa']; tot = 0.
         for q in range(0, len(x), ch):
             l = with_memory(ft, x[q:q + ch], K, W - 40) if W > 40 else ft(x[q:q + ch], last=K); yy, vv = y[q:q + ch], v[q:q + ch]; b = TF.binary_cross_entropy_with_logits(l, yy, reduction='none') * vv
             if o['loss'] == 'bce': loss = ((b * yy).sum() / ps + w * 2 * (b * (1 - yy)).sum() / ns) / (1 + w)
