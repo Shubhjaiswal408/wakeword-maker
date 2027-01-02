@@ -74,9 +74,16 @@ def mixed(m, start, a):
     return m.eval()
 
 
+class Piece:
+    """ten minutes of a recording that stay on the disk"""
+    def __init__(s, q, a): s.q, s.a, s.n = q, a, min(7500, len(q) - a)
+    def __len__(s): return s.n
+    def __getitem__(s, k): i, j, _ = k.indices(s.n); return s.q[s.a + i:s.a + j]
+
+
 def part(negs, share, rng):
     """a share of every recording in pieces of ten minutes, for the second look"""
-    return [q[a:a + 7500] for q in negs for a in range(0, len(q), 7500) if rng.random() < share and len(q) - a > 200]
+    return [Piece(q, a) for q in negs for a in range(0, len(q), 7500) if rng.random() < share and len(q) - a > 200]
 
 
 def operating(words, similar, talk_, hours, far_rate=.3, near_rate=.03):
